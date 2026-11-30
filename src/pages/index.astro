@@ -25,12 +25,20 @@ const books = getBooks()
 // Every visible book is reachable, including one with no author.
 const randomBookUrls = books.map((book: any) => book.href);
 
-// The cover wall: the newest books dealt round-robin into two rows. Kept small (each row
-// is drawn twice for the loop) because a big moving wall stutters on slower PCs.
+// The cover wall: a fresh random pick on every visit, one book per set (volumes, modern and
+// classic wordings, translations), so one collection can't fill it. The script below the wall
+// deals them into two rows. Kept small (each row is drawn twice for the loop) because a big
+// moving wall stutters on slower PCs.
 const ROWS = 2;
 const PER_ROW = 14;
-const wallRows: any[][] = Array.from({ length: ROWS }, () => []);
-books.slice(0, ROWS * PER_ROW).forEach((book: any, i: number) => wallRows[i % ROWS].push(book));
+const setKey = (book: any) => book.set ?? book.translationOf ?? book.versionOf ?? bookSlugFromPath(book.path);
+const wallSets = new Map<string, [string, string, string][]>();
+for (const book of books) {
+  const key = setKey(book);
+  if (!wallSets.has(key)) wallSets.set(key, []);
+  wallSets.get(key)!.push([book.href, book.thumb, book.title]);
+}
+const wallPool = JSON.stringify([...wallSets.values()]);
 
 const recent = books.slice(0, 12);
 
@@ -71,23 +79,28 @@ const links = [
       </div>
     </div>
 
-    <div class="wall">
-      {wallRows.map((row, r) => (
-        <div class={`wall-row wall-row-${r}`}>
-          {[0, 1].map(copy => row.map((book: any) => (
-            <a
-              href={book.href}
-              class="wall-cover"
-              title={book.title}
-              aria-hidden={copy ? 'true' : undefined}
-              tabindex={copy ? -1 : undefined}
-            >
-              <img src={book.thumb} alt={copy ? '' : book.title} width="120" height="180" decoding="async" />
-            </a>
-          )))}
-        </div>
-      ))}
+    <div class="wall" data-pool={wallPool} data-rows={ROWS} data-per-row={PER_ROW}>
+      {Array.from({ length: ROWS }, (_, r) => <div class={`wall-row wall-row-${r}`}></div>)}
     </div>
+    <script is:inline>
+      (() => {
+        const wall = document.currentScript.previousElementSibling;
+        const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+        const rows = [...wall.children], perRow = +wall.dataset.perRow;
+        const picks = shuffle(JSON.parse(wall.dataset.pool)).slice(0, rows.length * perRow)
+          .map(set => set[Math.floor(Math.random() * set.length)]);
+        rows.forEach((row, r) => {
+          const mine = picks.filter((_, i) => i % rows.length === r);
+          let html = '';
+          for (const copy of [0, 1]) for (const [href, thumb, title] of mine) {
+            const t = title.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+            html += `<a href="${href}" class="wall-cover" title="${t}"${copy ? ' aria-hidden="true" tabindex="-1"' : ''}>`
+              + `<img src="${thumb}" alt="${copy ? '' : t}" width="120" height="180" decoding="async" /></a>`;
+          }
+          row.innerHTML = html;
+        });
+      })();
+    </script>
   </section>
 
   <section class="home-section">
@@ -255,9 +268,9 @@ const links = [
   }
   .wall-row-1 { animation-direction: reverse; animation-duration: 170s; }
   .wall:hover .wall-row, .wall.is-offscreen .wall-row, .wall.is-scrolling .wall-row { animation-play-state: paused; }
-  .wall-cover { flex: none; display: block; border-radius: 4px; transition: transform 0.2s ease; }
-  .wall-cover:hover, .wall-cover:focus-visible { transform: translateY(-4px) scale(1.04); }
-  .wall-cover img {
+  .wall :global(.wall-cover) { flex: none; display: block; border-radius: 4px; transition: transform 0.2s ease; }
+  .wall :global(.wall-cover:hover), .wall :global(.wall-cover:focus-visible) { transform: translateY(-4px) scale(1.04); }
+  .wall :global(.wall-cover img) {
     display: block;
     width: 76px;
     height: 114px;
@@ -280,7 +293,7 @@ const links = [
     .wall { order: 0; padding: 1.75rem 0; gap: 1rem; }
     .wall-row { gap: 1rem; }
     /* No shadows here: on desktop they made the moving rows too heavy for slower PCs. */
-    .wall-cover img { width: 120px; height: 180px; box-shadow: none; outline: 1px solid rgba(0, 0, 0, 0.25); }
+    .wall :global(.wall-cover img) { width: 120px; height: 180px; box-shadow: none; outline: 1px solid rgba(0, 0, 0, 0.25); }
   }
 
   @media (prefers-reduced-motion: reduce) {
