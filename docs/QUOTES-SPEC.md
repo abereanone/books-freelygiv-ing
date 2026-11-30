@@ -170,6 +170,12 @@ ruins-01…02, winter-01…02, road-01. `quote-art/credits.json` has title, arti
 museum page and licence for each, for the credits line on `/quotes/`. `contact-sheet.jpg`
 shows them all. Candidate search results are kept in `quote-art/_candidates/`.
 
+2026-11-30: 111 more (Michael approved all; AIC and the Cleveland Museum of Art, all CC0), 189 in all:
+light-27…52, forest-13…33, sky-14…56, storm-11…26, mountain-09…11, winter-03…04. Fetched and screened in
+`C:\code\quote-cards\art` (`fetch.mjs`, `fetch-cma.mjs`); the catechism, teaching, TAU and mnet cards
+draw on this folder too, each card pinned to its painting in `quote-cards/pins/<site>.json`. Existing
+BFG cards keep theirs (each quote's `background:` in quotes.yaml); new quotes favour the least-used.
+
 ## 4b. Light cards (2026-11-22)
 
 Some cards are light: a bright sky painting washed pale, dark ink, deeper gold (`.card.light`
