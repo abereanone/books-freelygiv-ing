@@ -2,6 +2,13 @@
 Footnotes become pop-up notes (epub:type noteref/footnote). One file per chapter, part page, and matter."""
 import re, uuid, zipfile, datetime, copy, sys, json, os
 from lxml import html, etree
+
+def drop(e):
+    """Remove e but keep its tail (lxml's remove() throws the tail away with the element)."""
+    p, prev, t = e.getparent(), e.getprevious(), e.tail or ''
+    if prev is not None: prev.tail = (prev.tail or '') + t
+    else: p.text = (p.text or '') + t
+    p.remove(e)
 # Another language: book.config.json may hold an "epub" block overriding these (see es/book.config.json). Run from the edition's folder.
 E = {'lang': 'en', 'title': 'Meditations on Psalm 119', 'author': 'Michael A. Coughlin',
      'cover': 'C:/code/books-freelygiv-ing/data/src/books/meditations-on-psalm-119/content/cover.jpg',
@@ -67,10 +74,10 @@ for kind, i, el in secs:
     for lab in el.xpath('.//label[@class="fn-call"]'):
         n = lab.text
         inp = lab.getnext(); body = inp.getnext()
-        num = body.xpath('.//span[@class="fn-num"]')[0]; num.getparent().remove(num)
+        num = body.xpath('.//span[@class="fn-num"]')[0]; drop(num)   # drop() keeps num.tail: the note's text
         inner = (body.text or '') + ''.join(xml(c) + (c.tail or '') for c in body)
         notes.append('<aside epub:type="footnote" id="fn%s"><p><a href="#fnref%s">%s.</a> %s</p></aside>' % (n, n, n, inner.strip()))
-        a = etree.Element('a'); a.set('href', '#fn' + n); a.set('id', 'fnref' + n); a.set('class', 'fn-call'); a.set('data-noteref', '1'); a.text = n; a.tail = lab.tail
+        a = etree.Element('a'); a.set('href', '#fn' + n); a.set('id', 'fnref' + n); a.set('class', 'fn-call'); a.set('data-noteref', '1'); a.text = n; a.tail = (lab.tail or '') + (inp.tail or '') + (body.tail or '')   # the sentence continues after the note
         par = lab.getparent(); par.remove(inp); par.remove(body); par.replace(lab, a)
     for a in el.xpath('.//a[@href]'):
         h = a.get('href')
