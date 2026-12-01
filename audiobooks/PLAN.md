@@ -1,0 +1,103 @@
+# BFG Audiobooks — Plan
+
+Written 2026-12-01. Waiting on the ElevenLabs Impact Program (free Pro, via Goodstack).
+
+Goal: every book on books.freely.giving as an audiobook you can play on the site, subscribe to as a podcast, download, and watch on YouTube. Generation runs every night without anyone starting it.
+
+## 1. Order
+
+**Phase 1 (first): Michael's books, Joe's books, the BSB.**
+
+| # | Book | Size (chars) | Audio |
+|---|---|---|---|
+| 1 | On the Election of Infants (voice test book) | 21k | ~20 min |
+| 2 | Meditations on Psalm 119 | ~510k | ~8 h |
+| 3 | Our Sin, His Mercy (Joe Conkle) | ~190k | ~3 h |
+| 4 | Our Sin, His Mercy: Children's Devotions | ~60k | ~1 h |
+| 5 | Berean Standard Bible (modified BSB from `confession/shared/data/bsb.json`) | 3.81M | ~61 h |
+| 6 | Spanish: Sobre la elección de los infantes, Meditaciones sobre el Salmo 119, Nuestro pecado, Su misericordia (+ devocionales) | ~0.8M | ~13 h |
+
+Phase 1 total: ~5.4M chars, about 2.2 months of the Pro allowance (~2.475M chars a month), or ~$215 pay-as-you-go.
+
+The BSB is read from the modified text, the same text the site prints. Bob Souer's free BSB narration exists, but it reads the unmodified text.
+
+**Phase 2: short classics and reader favourites (modern wording where a pair exists).** Sinners in the Hands, Catechism of Suffering, All of Grace, Keeping the Heart, A Token for Mourners, Mortification of Sin, Of Temptation, Grace Abounding, The Crook in the Lot, Surest Way of Thriving, Glorious Feast, Christian Economy, Divine Cordial, Godly Man's Picture, Precious Remedies, Pilgrim's Progress, 1689 Confession.
+
+**Phase 3: long books.** Indwelling Sin, Secret Key of Heaven, Religious Affections, Death of Death, Doctrine of Law and Grace, Anatomy of Simon Magus, Domestical Duties (modern, 4 vols), Broadus on Sermons, Spurgeon Autobiography (4 vols), Calvin's Institutes (6 vols), Morning and Evening (also as a daily feed, see §5).
+
+**Skipped:** classic wording where a modern wording exists (one recording per pair), the 7 books that already have human-read audiobooks, the hymnbook. Books by other living authors (Jude, Poured Forth, These Five Anchors, Praying the Bible Together, Mark of a True Disciple, Cristina of Aspen Aisle) are CC0, but go after an email to each author.
+
+Whole English queue after skips: 52 books, ~13,200 pages, ~24M chars, ~380 hours, roughly 10 months of Pro.
+
+## 2. Making the audio (`audiobooks/` in this repo)
+
+1. **Text in.** The best source per book: Michael's Markdown sources, the BSB JSON, otherwise the book's EPUB (69 of 87 books have one), otherwise its Read Online HTML. Split into chapters.
+2. **Speech prep.** A script, with a cached model pass where rules can't do it, turns print into speech: footnotes and page furniture dropped, Scripture references spelled for reading ("Rom. 8:28" → "Romans 8, verse 28"; "1 John" → "First John"), Roman numerals, "&c.", Latin/Greek phrases. A pronunciation dictionary (ElevenLabs PLS lexicon) covers names (Sibbes, Boanerges, Melchizedek).
+3. **Generate.** ElevenLabs TTS API, chunks of ~2,500 chars on paragraph boundaries, with the neighbouring text passed for even prosody, `with-timestamps` for exact caption timing. Every chunk is cached by hash, so a re-run never pays twice.
+4. **Check.** Local Whisper transcribes each chunk and compares it to the text; skipped or garbled chunks are regenerated (budget ~5%).
+5. **Assemble.** Chunks → one MP3 per chapter, loudness-normalised (-16 LUFS), 64 kbps mono for the web. A full-book M4B with chapter marks for offline listening. 128 kbps masters kept with the book archive on Proton Drive, not in git.
+6. **Your ear.** Before anything is published: listen to the first chapter and three random spots, the same way as CHECK BY EAR for sermons.
+
+Voice: chosen by ear on book 1 (v4 Turbo vs v4 vs local Kokoro). One house voice for classics; for Michael's own books, consider a Professional Voice Clone of Michael from sermon audio (Pro includes it).
+
+## 3. R2 storage
+
+Same bucket and domain as the book files: `https://files.books.freelygiv.ing/<slug>/audio/`.
+
+```
+<slug>/audio/01-<chapter>.mp3 … NN-<chapter>.mp3
+<slug>/audio/<slug>.m4b
+<slug>/audio/feed.xml        (or generated at build, see §4)
+berean-standard-bible/audio/<book>/<book>-<chapter>.mp3   (1,189 chapters)
+```
+
+Size: ~29 MB per hour at 64 kbps; the full catalogue is ~11 GB, about $0.02 a month on R2, no egress fees. Nothing goes to R2 until a book (every volume of a set) is finished and passed by ear.
+
+A generated `data/src/books/<slug>/audio.json` (chapter titles, files, durations, bytes) is the manifest the site reads.
+
+## 4. Playback by book
+
+- Book page: the existing `audiobook` button becomes an "Audiobook" dropdown with two sources: "Listen (MP3)" → `/audio/<slug>/` and "YouTube" → the video (or the set's playlist). Two sources render as a dropdown already; until a book's video is up, it has the MP3 source alone and shows as a plain button.
+- `/audio/<slug>/`: one plain `<audio>` element and the chapter list, nothing else loaded. It remembers where you stopped (localStorage) and has speed buttons. Links to the M4B download and the podcast feed.
+- BSB: `/audio/berean-standard-bible/` picks book then chapter.
+- Podcast feed per book, built from `audio.json` at site build, all chapters at once (it's a book, not a show). Submitted to Podcast Index and Apple, so AntennaPod and the others find it.
+- Plays are counted in the site-stats archive (R2 audio path).
+
+## 5. YouTube
+
+- One video per book (per volume for sets; a playlist per set).
+- Look (decided 2026-12-01): no stock footage. Front cover on one side, book title on the other, and under it the current chapter title, changing at each chapter. Rendered with the macaudio `make_video.py` approach (about a minute per hour of audio).
+- Stock footage only for Shorts/promos: a strong quote from the book over footage, built from the quote cards.
+- Description: book blurb, BFG link, chapter timestamps (YouTube chapters).
+- Captions: an SRT straight from the ElevenLabs timestamps, no Whisper pass needed.
+- YouTube's limit is 12 hours a video, so anything longer is split (Morning and Evening, some Institutes volumes).
+- BSB: one video per Bible book (66; the longest, Psalms, is about 5 hours), chapter timestamps inside each, and three playlists: Whole Bible, Old Testament, New Testament, in canonical order. Not one 61-hour file (over the limit), not one video per chapter (1,189 manual uploads).
+- Morning and Evening: optionally one short daily video/episode per reading.
+- Uploads stay manual (an unaudited YouTube API project locks uploads to private). Each finished book leaves an upload kit: MP4 named as the title, thumbnail, description.txt, captions.srt.
+
+## 6. Running it continuously
+
+A nightly Windows scheduled task (like the Substack import), `audiobooks/nightly`:
+
+1. Ask ElevenLabs how many characters are left and when the allowance resets; spend at most (left − 5% reserve) ÷ days until reset, so the month's allowance is used evenly and never overrun.
+2. Take the next chunks from `queue.json` in order; generate, check, cache.
+3. When a book's last chunk is done: assemble the chapter MP3s, M4B, manifest and YouTube kit, and add the book to `READY.md` for listening.
+4. Log to `nightly.log`; write `PROBLEMS.md` only when something fails.
+
+After you pass a book by ear: upload to R2, add the `audiobook` entry to book.yaml, commit, and ask before pushing (later this can go automatic like the TAU import, if you want).
+
+The run is resumable: chunk cache plus queue position, so a missed night or a reboot loses nothing. It runs on one PC; the other PC gets the finished files, not a re-run.
+
+## 7. Cost
+
+| | Phase 1 (5.4M chars) | Whole catalogue (~30M) |
+|---|---|---|
+| Pro via Impact Program | free, ~2.2 months | free year covers ~30M |
+| Pay-as-you-go ($0.04/1k) | ~$215 | ~$1,200 |
+| R2 storage | pennies | ~$0.02/month |
+
+## 8. While we wait (no ElevenLabs needed)
+
+- Build steps 1, 2, 4 and 5 (text in, speech prep, Whisper check, assembly) and run the whole pipeline on Kokoro, free and local, for book 1.
+- Build `/audio/<slug>/` and the feed against the Kokoro test files.
+- When access comes: generate book 1 in ElevenLabs, pick the voice, start the nightly task.
