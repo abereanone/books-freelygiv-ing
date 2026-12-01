@@ -38,7 +38,10 @@ Whole English queue after skips: 52 books, ~13,200 pages, ~24M chars, ~380 hours
 5. **Assemble.** Chunks → one MP3 per chapter, loudness-normalised (-16 LUFS), 64 kbps mono for the web. A full-book M4B with chapter marks for offline listening. 128 kbps masters kept with the book archive on Proton Drive, not in git.
 6. **Your ear.** Before anything is published: listen to the first chapter and three random spots, the same way as CHECK BY EAR for sermons.
 
-Voice: chosen by ear on book 1 (v4 Turbo vs v4 vs local Kokoro). One house voice for classics; for Michael's own books, consider a Professional Voice Clone of Michael from sermon audio (Pro includes it).
+Voice: chosen by ear on book 1, same Election passage in each candidate.
+- Classics and the BSB: a voice made with Voice Design (described in words, owned by the account). Not a Voice Library voice: their owners can withdraw them mid-project.
+- Michael's books: option of a Professional Voice Clone from his sermon audio (Pro includes it; he verifies it himself).
+- Joe Conkle's books (and the Spanish editions): option of a Professional Voice Clone of Joe, with Joe's consent, ~30+ min of clean audio of Joe, and Joe reading ElevenLabs' verification phrase. Otherwise a designed voice.
 
 ## 3. R2 storage
 
