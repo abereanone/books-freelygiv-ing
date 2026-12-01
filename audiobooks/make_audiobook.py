@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 from ab import assemble, check, sources, speech, tts  # noqa: E402
 
-PRICE_PER_1K = 0.04       # ElevenLabs pay-as-you-go, Flash/Turbo (2026-11)
+MONTHLY_CHARS = 2_475_000  # ElevenLabs Pro allowance per month (inferred, 2026-11)
 CHARS_PER_HOUR = 62_000   # measured from the catalogue estimate (37M chars ~ 600 h)
 SEGMENT_LIMIT = 1800
 WORDS = {"en": ("By", "End of"), "es": ("Por", "Fin de")}
@@ -108,7 +108,7 @@ def main() -> None:
     chars = sum(len(s["text"]) for s in segs)
     write_script(book, segs, work / "script.txt")
     log(f"{book['title']} ({book['source']}): {len(book['chapters'])} chapters, {len(segs)} segments, "
-        f"{chars:,} chars, ~{chars / CHARS_PER_HOUR:.1f} h, ElevenLabs pay-as-you-go ~${chars / 1000 * PRICE_PER_1K:,.2f}")
+        f"{chars:,} chars, ~{chars / CHARS_PER_HOUR:.1f} h, {chars / MONTHLY_CHARS:.0%} of a month of Pro")
     if a.stage == "text":
         log(f"script: {work / 'script.txt'}")
         return
