@@ -83,7 +83,7 @@ A generated `data/src/books/<slug>/audio.json` (chapter titles, files, durations
 A nightly Windows scheduled task (like the Substack import), `audiobooks/nightly`:
 
 1. Ask ElevenLabs how many characters are left and when the allowance resets; spend at most (left − 5% reserve) ÷ days until reset, so the month's allowance is used evenly and never overrun.
-2. Take the next chunks from `queue.json` in order; generate, check, cache.
+2. Take the next chunks from `queue.yaml` in order; generate, check, cache.
 3. When a book's last chunk is done: assemble the chapter MP3s, M4B, manifest and YouTube kit, and add the book to `READY.md` for listening.
 4. Log to `nightly.log`; write `PROBLEMS.md` only when something fails.
 
@@ -99,8 +99,36 @@ The run is resumable: chunk cache plus queue position, so a missed night or a re
 | Pay-as-you-go ($0.04/1k) | ~$215 | ~$1,200 |
 | R2 storage | pennies | ~$0.02/month |
 
-## 8. While we wait (no ElevenLabs needed)
+## 8. Other apps (Spotify, Amazon, Apple, ...)
 
-- Build steps 1, 2, 4 and 5 (text in, speech prep, Whisper check, assembly) and run the whole pipeline on Kokoro, free and local, for book 1.
-- Build `/audio/<slug>/` and the feed against the Kokoro test files.
-- When access comes: generate book 1 in ElevenLabs, pick the voice, start the nightly task.
+**Free route (the plan):** the per-book podcast feeds from §4, submitted once each to:
+
+| Directory | Reaches |
+|---|---|
+| Apple Podcasts Connect | Apple Podcasts, and most apps that copy Apple's directory |
+| Spotify for Creators (add an RSS feed) | Spotify |
+| Amazon Music for Podcasters | Amazon Music and Audible (Audible picks which shows it carries) |
+| YouTube Studio (RSS ingestion) | YouTube Music; can also post each chapter to the channel automatically, with its own episode image |
+| Podcast Index | AntennaPod, Pocket Casts, Fountain and the other open apps |
+
+After the one submission, each app picks up new chapters by itself. About 50 books × 5 directories is a lot of one-time forms, so they go in batches as books finish, with a checklist (`directories.md`) of what's submitted where.
+
+**Store route (not now):** Spotify's audiobook store takes ElevenLabs-narrated books through Findaway Voices, but every book needs a list price; Google Play's AI-audiobook beta also works on priced books; Audible's own store (ACX) doesn't take outside AI narration. Selling is against Freely Giving, and the free feeds reach the same apps.
+
+## 9. To put in place before recording starts
+
+- **ElevenLabs:** Impact Program approval; usage-based billing off; API key in `.env`.
+- **Voices:** designed voice(s); Michael's clone (optional); Joe's clone (Joe's yes, recordings, verification).
+- **Square artwork:** podcast directories need square art (1400–3000 px); the covers are portrait. One generated square card per book (cover on a background, like the OG cards), plus one per chapter if YouTube ingestion is used.
+- **Feed details:** owner email (Apple and Amazon verify ownership by emailing the address in the feed, and it is public): a dedicated address, not a personal one. Category Religion & Spirituality › Christianity. Every description says "Narrated by an AI voice (ElevenLabs)".
+- **Permissions:** CC0/public domain covers the books; ask Joe (his books, his voice); tell Courtney before recording his modern editions (courtesy, he prepared them).
+- **Site:** `/audio/<slug>/` player, the Audiobook dropdown, feeds at build, audio plays in site-stats (add the audio path).
+- **YouTube:** which channel; whether RSS ingestion replaces the manual upload kits (§5).
+- **The nightly PC:** which computer runs it (awake at night), where masters are backed up (Proton Drive `My files/Books/...`).
+- **Corrections:** a fix in a book's text re-records only the changed paragraphs (cache); the feed and M4B rebuild; a fixed YouTube video needs a manual re-upload.
+
+## 10. While we wait (no ElevenLabs needed)
+
+- Done 2026-12-01: text in, speech prep, Whisper check, assembly, nightly runner; Election end to end on Kokoro.
+- Next: `/audio/<slug>/`, the feeds, square artwork, against the Kokoro test files.
+- When access comes: design voices, pick by ear on book 1, start the nightly task.
