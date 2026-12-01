@@ -40,6 +40,5 @@ heard and passed.
 
 ## Not done yet
 
-- Spanish Scripture references (Romanos 8:28) are read as printed.
 - ElevenLabs path is written but untested (waiting on the account).
 - Nightly runner, R2 upload, `/audio/SLUG/` player, podcast feeds, YouTube kit.
