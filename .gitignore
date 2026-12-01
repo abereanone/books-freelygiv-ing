@@ -28,3 +28,8 @@ quote-art
 !scripts/quotes/*.py
 public/static/quotes/
 !book-tools/**/*.py
+!audiobooks/**/*.py
+audiobooks/models/
+audiobooks/work/
+audiobooks/out/
+__pycache__/

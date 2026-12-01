@@ -1,0 +1,6 @@
+# Spanish edition, same layout as the English.
+source: pdf
+pdf:
+  skip_pages: [1, 2, 7]
+  chapter: '^(DEVOCI[OÓ]N(AL)?|CAP[IÍ]TULO)\s+\d+'
+  part: '^PARTE\s+\w+'

@@ -1,0 +1,45 @@
+# Audiobooks
+
+Turns a book on books.freely.giving into chapter MP3s, a whole-book M4B and a manifest the site
+reads. The plan, order and costs are in [PLAN.md](PLAN.md).
+
+```
+python audiobooks/make_audiobook.py SLUG --stage text     # spoken script + cost, no audio
+python audiobooks/make_audiobook.py SLUG                  # text, audio (Kokoro), Whisper check, build
+python audiobooks/make_audiobook.py SLUG --chapters 1-2   # a sample
+python audiobooks/make_audiobook.py SLUG --engine elevenlabs --voice VOICE_ID
+```
+
+Run from the repo root. Python 3.13 with `sherpa_onnx`, `faster_whisper`, `bs4`, `pymupdf`, `pyyaml`,
+`numpy`, and ffmpeg on the PATH. The Kokoro model goes in `models/kokoro-multi-lang-v1_0/`
+(from the sherpa-onnx `tts-models` release, ~350 MB; not in git). ElevenLabs needs
+`ELEVENLABS_API_KEY` in the repo's `.env`.
+
+## Steps
+
+1. **Text in** (`ab/sources.py`). Read Online HTML first, then EPUB, then PDF; the BSB comes
+   from `C:/code/confession/shared/data/bsb.json`. Footnotes, tables of contents, indexes,
+   title and copyright pages are left out. Per-book settings go in `books/SLUG.yaml`
+   (`source`, `skip_chapters`, `pdf: {skip_pages, chapter, part}`).
+   It warns when a book's EPUB and HTML disagree: the markdown-book EPUBs drop text after
+   footnote calls (Election -8%, Psalm 119 -19%, found 2026-12-01).
+2. **Speech prep** (`ab/speech.py`). Scripture references spelled for reading, `you+` → `you`,
+   shouted capitals lowered (LORD → Lord), Roman numerals in headings, abbreviations, URLs read
+   as the site name, `lexicon.yaml` respellings. **Read `work/SLUG/script.txt` before paying
+   for audio**: it is exactly what the narrator will say.
+3. **Audio** (`ab/tts.py`). One request per paragraph (long ones split at sentences), cached by
+   text, so a re-run or an edit only pays for what changed.
+4. **Check** (`ab/check.py`). Whisper listens back; skipped, garbled or padded segments go to
+   `work/SLUG/check.json`. `--fix` regenerates them once (ElevenLabs).
+5. **Build** (`ab/assemble.py`). Chapter MP3s (64 kbps mono, -16 LUFS), `SLUG.m4b` with chapter
+   marks and cover, `audio.json` (the site's manifest) and `timeline.json` (for captions) in
+   `out/SLUG/`.
+
+`work/`, `out/` and `models/` are not in git. Nothing goes to R2 until a book has been
+heard and passed.
+
+## Not done yet
+
+- Spanish Scripture references (Romanos 8:28) are read as printed.
+- ElevenLabs path is written but untested (waiting on the account).
+- Nightly runner, R2 upload, `/audio/SLUG/` player, podcast feeds, YouTube kit.

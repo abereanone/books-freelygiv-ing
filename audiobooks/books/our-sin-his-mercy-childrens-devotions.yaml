@@ -1,0 +1,4 @@
+# Only a PDF exists. Page 1 is blank, 2 is the copyright page, 7 is the contents.
+source: pdf
+pdf:
+  skip_pages: [1, 2, 7]

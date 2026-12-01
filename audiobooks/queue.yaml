@@ -1,0 +1,17 @@
+# The order books are recorded in by nightly.py (PLAN.md section 1).
+# A book may override engine/voice: - {slug: x, voice: VOICE_ID}
+defaults:
+  engine: elevenlabs
+  voice:            # ElevenLabs voice id, chosen by ear on book 1
+
+books:
+  # Phase 1: Michael's, Joe's, the BSB, then their Spanish editions
+  - on-the-election-of-infants
+  - meditations-on-psalm-119
+  - our-sin-his-mercy
+  - our-sin-his-mercy-childrens-devotions
+  - berean-standard-bible
+  - sobre-la-eleccion-de-los-infantes
+  - meditaciones-sobre-el-salmo-119
+  - nuestro-pecado-su-misericordia
+  - nuestro-pecado-su-misericordia-devocionales

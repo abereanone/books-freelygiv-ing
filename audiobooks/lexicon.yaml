@@ -1,0 +1,7 @@
+# Words the narrator says wrong, respelled the way they should sound.
+# Applied to the spoken text after every other rule (whole words, case-sensitive).
+# Add a line whenever a listen-through turns up a bad pronunciation.
+#
+# Sibbes: Sibbs
+# Boanerges: Bo-uh-NUR-jeez
+catechize.ing: catechize dot ing

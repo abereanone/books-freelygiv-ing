@@ -1,0 +1,596 @@
+{
+"gen": {
+"name": "Genesis",
+"spoken": "Genesis",
+"single": "Genesis",
+"es": {
+"name": "Génesis",
+"spoken": "Génesis"
+}
+},
+"exo": {
+"name": "Exodus",
+"spoken": "Exodus",
+"single": "Exodus",
+"es": {
+"name": "Éxodo",
+"spoken": "Éxodo"
+}
+},
+"lev": {
+"name": "Leviticus",
+"spoken": "Leviticus",
+"single": "Leviticus",
+"es": {
+"name": "Levítico",
+"spoken": "Levítico"
+}
+},
+"num": {
+"name": "Numbers",
+"spoken": "Numbers",
+"single": "Numbers",
+"es": {
+"name": "Números",
+"spoken": "Números"
+}
+},
+"deu": {
+"name": "Deuteronomy",
+"spoken": "Deuteronomy",
+"single": "Deuteronomy",
+"es": {
+"name": "Deuteronomio",
+"spoken": "Deuteronomio"
+}
+},
+"jos": {
+"name": "Joshua",
+"spoken": "Joshua",
+"single": "Joshua",
+"es": {
+"name": "Josué",
+"spoken": "Josué"
+}
+},
+"jdg": {
+"name": "Judges",
+"spoken": "Judges",
+"single": "Judges",
+"es": {
+"name": "Jueces",
+"spoken": "Jueces"
+}
+},
+"rut": {
+"name": "Ruth",
+"spoken": "Ruth",
+"single": "Ruth",
+"es": {
+"name": "Rut",
+"spoken": "Rut"
+}
+},
+"1sa": {
+"name": "1 Samuel",
+"spoken": "First Samuel",
+"single": "First Samuel",
+"es": {
+"name": "1 Samuel",
+"spoken": "Primero de Samuel"
+}
+},
+"2sa": {
+"name": "2 Samuel",
+"spoken": "Second Samuel",
+"single": "Second Samuel",
+"es": {
+"name": "2 Samuel",
+"spoken": "Segundo de Samuel"
+}
+},
+"1ki": {
+"name": "1 Kings",
+"spoken": "First Kings",
+"single": "First Kings",
+"es": {
+"name": "1 Reyes",
+"spoken": "Primero de Reyes"
+}
+},
+"2ki": {
+"name": "2 Kings",
+"spoken": "Second Kings",
+"single": "Second Kings",
+"es": {
+"name": "2 Reyes",
+"spoken": "Segundo de Reyes"
+}
+},
+"1ch": {
+"name": "1 Chronicles",
+"spoken": "First Chronicles",
+"single": "First Chronicles",
+"es": {
+"name": "1 Crónicas",
+"spoken": "Primero de Crónicas"
+}
+},
+"2ch": {
+"name": "2 Chronicles",
+"spoken": "Second Chronicles",
+"single": "Second Chronicles",
+"es": {
+"name": "2 Crónicas",
+"spoken": "Segundo de Crónicas"
+}
+},
+"ezr": {
+"name": "Ezra",
+"spoken": "Ezra",
+"single": "Ezra",
+"es": {
+"name": "Esdras",
+"spoken": "Esdras"
+}
+},
+"neh": {
+"name": "Nehemiah",
+"spoken": "Nehemiah",
+"single": "Nehemiah",
+"es": {
+"name": "Nehemías",
+"spoken": "Nehemías"
+}
+},
+"est": {
+"name": "Esther",
+"spoken": "Esther",
+"single": "Esther",
+"es": {
+"name": "Ester",
+"spoken": "Ester"
+}
+},
+"job": {
+"name": "Job",
+"spoken": "Job",
+"single": "Job",
+"es": {
+"name": "Job",
+"spoken": "Job"
+}
+},
+"psa": {
+"name": "Psalms",
+"spoken": "Psalms",
+"single": "Psalm",
+"es": {
+"name": "Salmos",
+"spoken": "Salmos"
+}
+},
+"pro": {
+"name": "Proverbs",
+"spoken": "Proverbs",
+"single": "Proverbs",
+"es": {
+"name": "Proverbios",
+"spoken": "Proverbios"
+}
+},
+"ecc": {
+"name": "Ecclesiastes",
+"spoken": "Ecclesiastes",
+"single": "Ecclesiastes",
+"es": {
+"name": "Eclesiastés",
+"spoken": "Eclesiastés"
+}
+},
+"sng": {
+"name": "Song of Songs",
+"spoken": "Song of Songs",
+"single": "Song of Songs",
+"es": {
+"name": "Cantares",
+"spoken": "Cantares"
+}
+},
+"isa": {
+"name": "Isaiah",
+"spoken": "Isaiah",
+"single": "Isaiah",
+"es": {
+"name": "Isaías",
+"spoken": "Isaías"
+}
+},
+"jer": {
+"name": "Jeremiah",
+"spoken": "Jeremiah",
+"single": "Jeremiah",
+"es": {
+"name": "Jeremías",
+"spoken": "Jeremías"
+}
+},
+"lam": {
+"name": "Lamentations",
+"spoken": "Lamentations",
+"single": "Lamentations",
+"es": {
+"name": "Lamentaciones",
+"spoken": "Lamentaciones"
+}
+},
+"ezk": {
+"name": "Ezekiel",
+"spoken": "Ezekiel",
+"single": "Ezekiel",
+"es": {
+"name": "Ezequiel",
+"spoken": "Ezequiel"
+}
+},
+"dan": {
+"name": "Daniel",
+"spoken": "Daniel",
+"single": "Daniel",
+"es": {
+"name": "Daniel",
+"spoken": "Daniel"
+}
+},
+"hos": {
+"name": "Hosea",
+"spoken": "Hosea",
+"single": "Hosea",
+"es": {
+"name": "Oseas",
+"spoken": "Oseas"
+}
+},
+"jol": {
+"name": "Joel",
+"spoken": "Joel",
+"single": "Joel",
+"es": {
+"name": "Joel",
+"spoken": "Joel"
+}
+},
+"amo": {
+"name": "Amos",
+"spoken": "Amos",
+"single": "Amos",
+"es": {
+"name": "Amós",
+"spoken": "Amós"
+}
+},
+"oba": {
+"name": "Obadiah",
+"spoken": "Obadiah",
+"single": "Obadiah",
+"es": {
+"name": "Abdías",
+"spoken": "Abdías"
+}
+},
+"jon": {
+"name": "Jonah",
+"spoken": "Jonah",
+"single": "Jonah",
+"es": {
+"name": "Jonás",
+"spoken": "Jonás"
+}
+},
+"mic": {
+"name": "Micah",
+"spoken": "Micah",
+"single": "Micah",
+"es": {
+"name": "Miqueas",
+"spoken": "Miqueas"
+}
+},
+"nah": {
+"name": "Nahum",
+"spoken": "Nahum",
+"single": "Nahum",
+"es": {
+"name": "Nahúm",
+"spoken": "Nahúm"
+}
+},
+"hab": {
+"name": "Habakkuk",
+"spoken": "Habakkuk",
+"single": "Habakkuk",
+"es": {
+"name": "Habacuc",
+"spoken": "Habacuc"
+}
+},
+"zep": {
+"name": "Zephaniah",
+"spoken": "Zephaniah",
+"single": "Zephaniah",
+"es": {
+"name": "Sofonías",
+"spoken": "Sofonías"
+}
+},
+"hag": {
+"name": "Haggai",
+"spoken": "Haggai",
+"single": "Haggai",
+"es": {
+"name": "Hageo",
+"spoken": "Hageo"
+}
+},
+"zec": {
+"name": "Zechariah",
+"spoken": "Zechariah",
+"single": "Zechariah",
+"es": {
+"name": "Zacarías",
+"spoken": "Zacarías"
+}
+},
+"mal": {
+"name": "Malachi",
+"spoken": "Malachi",
+"single": "Malachi",
+"es": {
+"name": "Malaquías",
+"spoken": "Malaquías"
+}
+},
+"mat": {
+"name": "Matthew",
+"spoken": "Matthew",
+"single": "Matthew",
+"es": {
+"name": "Mateo",
+"spoken": "Mateo"
+}
+},
+"mrk": {
+"name": "Mark",
+"spoken": "Mark",
+"single": "Mark",
+"es": {
+"name": "Marcos",
+"spoken": "Marcos"
+}
+},
+"luk": {
+"name": "Luke",
+"spoken": "Luke",
+"single": "Luke",
+"es": {
+"name": "Lucas",
+"spoken": "Lucas"
+}
+},
+"jhn": {
+"name": "John",
+"spoken": "John",
+"single": "John",
+"es": {
+"name": "Juan",
+"spoken": "Juan"
+}
+},
+"act": {
+"name": "Acts",
+"spoken": "Acts",
+"single": "Acts",
+"es": {
+"name": "Hechos",
+"spoken": "Hechos"
+}
+},
+"rom": {
+"name": "Romans",
+"spoken": "Romans",
+"single": "Romans",
+"es": {
+"name": "Romanos",
+"spoken": "Romanos"
+}
+},
+"1co": {
+"name": "1 Corinthians",
+"spoken": "First Corinthians",
+"single": "First Corinthians",
+"es": {
+"name": "1 Corintios",
+"spoken": "Primera de Corintios"
+}
+},
+"2co": {
+"name": "2 Corinthians",
+"spoken": "Second Corinthians",
+"single": "Second Corinthians",
+"es": {
+"name": "2 Corintios",
+"spoken": "Segunda de Corintios"
+}
+},
+"gal": {
+"name": "Galatians",
+"spoken": "Galatians",
+"single": "Galatians",
+"es": {
+"name": "Gálatas",
+"spoken": "Gálatas"
+}
+},
+"eph": {
+"name": "Ephesians",
+"spoken": "Ephesians",
+"single": "Ephesians",
+"es": {
+"name": "Efesios",
+"spoken": "Efesios"
+}
+},
+"php": {
+"name": "Philippians",
+"spoken": "Philippians",
+"single": "Philippians",
+"es": {
+"name": "Filipenses",
+"spoken": "Filipenses"
+}
+},
+"col": {
+"name": "Colossians",
+"spoken": "Colossians",
+"single": "Colossians",
+"es": {
+"name": "Colosenses",
+"spoken": "Colosenses"
+}
+},
+"1th": {
+"name": "1 Thessalonians",
+"spoken": "First Thessalonians",
+"single": "First Thessalonians",
+"es": {
+"name": "1 Tesalonicenses",
+"spoken": "Primera de Tesalonicenses"
+}
+},
+"2th": {
+"name": "2 Thessalonians",
+"spoken": "Second Thessalonians",
+"single": "Second Thessalonians",
+"es": {
+"name": "2 Tesalonicenses",
+"spoken": "Segunda de Tesalonicenses"
+}
+},
+"1ti": {
+"name": "1 Timothy",
+"spoken": "First Timothy",
+"single": "First Timothy",
+"es": {
+"name": "1 Timoteo",
+"spoken": "Primera de Timoteo"
+}
+},
+"2ti": {
+"name": "2 Timothy",
+"spoken": "Second Timothy",
+"single": "Second Timothy",
+"es": {
+"name": "2 Timoteo",
+"spoken": "Segunda de Timoteo"
+}
+},
+"tit": {
+"name": "Titus",
+"spoken": "Titus",
+"single": "Titus",
+"es": {
+"name": "Tito",
+"spoken": "Tito"
+}
+},
+"phm": {
+"name": "Philemon",
+"spoken": "Philemon",
+"single": "Philemon",
+"es": {
+"name": "Filemón",
+"spoken": "Filemón"
+}
+},
+"heb": {
+"name": "Hebrews",
+"spoken": "Hebrews",
+"single": "Hebrews",
+"es": {
+"name": "Hebreos",
+"spoken": "Hebreos"
+}
+},
+"jas": {
+"name": "James",
+"spoken": "James",
+"single": "James",
+"es": {
+"name": "Santiago",
+"spoken": "Santiago"
+}
+},
+"1pe": {
+"name": "1 Peter",
+"spoken": "First Peter",
+"single": "First Peter",
+"es": {
+"name": "1 Pedro",
+"spoken": "Primera de Pedro"
+}
+},
+"2pe": {
+"name": "2 Peter",
+"spoken": "Second Peter",
+"single": "Second Peter",
+"es": {
+"name": "2 Pedro",
+"spoken": "Segunda de Pedro"
+}
+},
+"1jn": {
+"name": "1 John",
+"spoken": "First John",
+"single": "First John",
+"es": {
+"name": "1 Juan",
+"spoken": "Primera de Juan"
+}
+},
+"2jn": {
+"name": "2 John",
+"spoken": "Second John",
+"single": "Second John",
+"es": {
+"name": "2 Juan",
+"spoken": "Segunda de Juan"
+}
+},
+"3jn": {
+"name": "3 John",
+"spoken": "Third John",
+"single": "Third John",
+"es": {
+"name": "3 Juan",
+"spoken": "Tercera de Juan"
+}
+},
+"jud": {
+"name": "Jude",
+"spoken": "Jude",
+"single": "Jude",
+"es": {
+"name": "Judas",
+"spoken": "Judas"
+}
+},
+"rev": {
+"name": "Revelation",
+"spoken": "Revelation",
+"single": "Revelation",
+"es": {
+"name": "Apocalipsis",
+"spoken": "Apocalipsis"
+}
+}
+}

@@ -1,0 +1,114 @@
+"""Stitch segments into chapter MP3s, a whole-book M4B with chapter marks, and audio.json.
+
+Pauses: after a heading 1.0 s, between paragraphs 0.6 s, at the end of a chapter 1.5 s.
+Loudness: -16 LUFS, peaks under -1.5 dBTP (podcast and YouTube norm). Web MP3s are
+64 kbps mono 44.1 kHz.
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import unicodedata
+from pathlib import Path
+
+import numpy as np
+
+from .tts import RATE, read_wav, write_wav
+
+PAUSE = {"h": 1.0, "p": 0.6, "end": 1.5}
+LOUDNORM = "loudnorm=I=-16:TP=-1.5:LRA=11"
+
+
+def slugify(s: str, n: int = 48) -> str:
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
+    return s[:n].rstrip("-") or "chapter"
+
+
+def run(cmd: list) -> None:
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode:
+        raise SystemExit(f"ffmpeg failed: {' '.join(map(str, cmd[:6]))} ...\n{r.stderr[-1500:]}")
+
+
+def probe(path: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True)
+    return float(r.stdout.strip() or 0)
+
+
+def chapter_wav(segs: list, out: Path) -> list:
+    """Concatenate one chapter's segment WAVs with pauses. Returns [(start, end, seg_id)]."""
+    parts, t, timeline = [], 0.0, []
+    for i, s in enumerate(segs):
+        a = read_wav(Path(s["wav"]))
+        timeline.append((round(t, 3), round(t + len(a) / RATE, 3), s["id"]))
+        parts.append(a)
+        t += len(a) / RATE
+        gap = PAUSE["end"] if i == len(segs) - 1 else PAUSE[s["kind"]] if not s.get("cont") else 0.25
+        parts.append(np.zeros(int(gap * RATE), dtype=np.float32))
+        t += gap
+    write_wav(out, np.concatenate(parts) if parts else np.zeros(RATE, dtype=np.float32))
+    return timeline
+
+
+def build(book: dict, segments: list, out_dir: Path, cover: Path | None, log=print) -> dict:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp = out_dir.parents[1] / "work" / book["slug"] / "_wav"     # big intermediates stay out of out/
+    tmp.mkdir(parents=True, exist_ok=True)
+    chapters = []
+    by_ch: dict[int, list] = {}
+    for s in segments:
+        by_ch.setdefault(s["chapter"], []).append(s)
+    width = max(2, len(str(len(book["chapters"]))))
+    for ci, ch in enumerate(book["chapters"]):
+        segs = by_ch.get(ci, [])
+        if not segs:
+            continue
+        name = f"{ci + 1:0{width}d}-{slugify(ch['title'])}"
+        wav = tmp / f"{name}.wav"
+        timeline = chapter_wav(segs, wav)
+        mp3 = out_dir / f"{name}.mp3"
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", LOUDNORM, "-ar", "44100", "-ac", "1",
+             "-b:a", "64k", "-id3v2_version", "3", "-metadata", f"title={ch['title']}",
+             "-metadata", f"album={book['title']}", "-metadata", f"artist={book['author'] or book['title']}",
+             "-metadata", f"track={ci + 1}", str(mp3)])
+        chapters.append({"n": ci + 1, "title": ch["title"], "file": mp3.name, "wav": str(wav),
+                         "duration": round(probe(mp3), 2), "bytes": mp3.stat().st_size, "timeline": timeline})
+        log(f"  {mp3.name}  {chapters[-1]['duration'] / 60:.1f} min")
+
+    # Whole book: one M4B with chapter marks and the cover.
+    listf = tmp / "list.txt"
+    listf.write_text("".join(f"file '{Path(c['wav']).as_posix()}'\n" for c in chapters), encoding="utf-8")
+    meta = [";FFMETADATA1", f"title={book['title']}", f"artist={book['author']}", "genre=Audiobook"]
+    t = 0.0
+    for c in chapters:
+        d = probe(Path(c["wav"]))
+        meta += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={int(t * 1000)}", f"END={int((t + d) * 1000)}",
+                 f"title={c['title']}"]
+        t += d
+    metaf = tmp / "chapters.txt"
+    metaf.write_text("\n".join(meta) + "\n", encoding="utf-8")
+    m4b = out_dir / f"{book['slug']}.m4b"
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listf), "-i", str(metaf)]
+    if cover and cover.exists():
+        cmd += ["-i", str(cover), "-map", "0:a", "-map", "2:v", "-c:v", "mjpeg", "-disposition:v", "attached_pic"]
+    else:
+        cmd += ["-map", "0:a"]
+    cmd += ["-map_metadata", "1", "-af", LOUDNORM, "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-ar", "44100",
+            "-movflags", "+faststart", "-f", "mp4", str(m4b)]
+    run(cmd)
+
+    manifest = {
+        "slug": book["slug"], "title": book["title"], "author": book["author"], "lang": book["lang"],
+        "source": book["source"], "engine": segments[0]["engine"] if segments else "",
+        "duration": round(sum(c["duration"] for c in chapters), 2),
+        "chapters": [{k: c[k] for k in ("n", "title", "file", "duration", "bytes")} for c in chapters],
+        "m4b": {"file": m4b.name, "bytes": m4b.stat().st_size, "duration": round(probe(m4b), 2)},
+    }
+    (out_dir / "audio.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
+    (out_dir / "timeline.json").write_text(json.dumps(
+        [{"n": c["n"], "timeline": c["timeline"]} for c in chapters]), encoding="utf-8")
+    log(f"  {m4b.name}  {manifest['m4b']['duration'] / 3600:.2f} h, {m4b.stat().st_size / 1e6:.0f} MB")
+    return manifest

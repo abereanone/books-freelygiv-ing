@@ -1,0 +1,170 @@
+"""Make one book's audiobook.
+
+    python audiobooks/make_audiobook.py SLUG                   # text, tts, check, build (Kokoro)
+    python audiobooks/make_audiobook.py SLUG --stage text      # just the spoken script, and the cost
+    python audiobooks/make_audiobook.py SLUG --engine elevenlabs --voice VOICE_ID
+    python audiobooks/make_audiobook.py SLUG --chapters 1-3    # a sample: only these chapters
+    python audiobooks/make_audiobook.py SLUG --stage check --fix   # re-generate flagged segments (ElevenLabs)
+
+Writes:
+  work/SLUG/script.txt     the exact words the narrator reads, chapter by chapter (read this first)
+  work/SLUG/segments.json  the same, as segments with their cached WAVs
+  work/SLUG/check.json     segments Whisper flagged
+  out/SLUG/                chapter MP3s, SLUG.m4b, audio.json (the site's manifest), timeline.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+from ab import assemble, check, sources, speech, tts  # noqa: E402
+
+PRICE_PER_1K = 0.04       # ElevenLabs pay-as-you-go, Flash/Turbo (2026-11)
+CHARS_PER_HOUR = 62_000   # measured from the catalogue estimate (37M chars ~ 600 h)
+SEGMENT_LIMIT = 1800
+WORDS = {"en": ("By", "End of"), "es": ("Por", "Fin de")}
+
+
+def parse_range(s: str | None, n: int) -> set:
+    if not s:
+        return set(range(n))
+    out = set()
+    for part in s.split(","):
+        a, _, b = part.partition("-")
+        out |= set(range(int(a) - 1, int(b or a)))
+    return out
+
+
+def segments_for(book: dict, chapters: set) -> list:
+    segs = []
+    chs = book["chapters"]
+    for ci, ch in enumerate(chs):
+        if ci not in chapters:
+            continue
+        blocks = list(ch["blocks"])
+        if ci == 0:
+            by, end = WORDS.get(book["lang"], WORDS["en"])
+            opening = f"{book['title']}." + (f" {by} {book['author']}." if book["author"] else "")
+            if blocks and blocks[0]["kind"] == "h" and blocks[0]["text"].rstrip(".") == book["title"]:
+                blocks = blocks[1:]
+            blocks.insert(0, {"kind": "h", "text": opening})
+        if ci == len(chs) - 1:
+            blocks.append({"kind": "h", "text": f"{WORDS.get(book['lang'], WORDS['en'])[1]} {book['title']}."})
+        for bi, b in enumerate(blocks):
+            text = speech.spoken(b["text"], b["kind"], book["lang"])
+            if not text or not any(c.isalnum() for c in text):
+                continue
+            pieces = speech.split_long(text, SEGMENT_LIMIT)
+            for pi, piece in enumerate(pieces):
+                segs.append({"id": f"{ci + 1}.{bi + 1}.{pi + 1}", "chapter": ci, "kind": b["kind"],
+                             "text": piece, "cont": pi < len(pieces) - 1})
+    return segs
+
+
+def write_script(book: dict, segs: list, path: Path) -> None:
+    lines, cur = [], None
+    for s in segs:
+        if s["chapter"] != cur:
+            cur = s["chapter"]
+            lines.append(f"\n===== {cur + 1}. {book['chapters'][cur]['title']} =====\n")
+        lines.append(("## " if s["kind"] == "h" else "") + s["text"])
+    path.write_text("\n".join(lines).lstrip() + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("slug")
+    ap.add_argument("--engine", default="kokoro", choices=["kokoro", "elevenlabs"])
+    ap.add_argument("--voice", help="Kokoro voice name (am_michael, bm_george, ...) or ElevenLabs voice id")
+    ap.add_argument("--stage", default="all", choices=["text", "tts", "check", "build", "all"])
+    ap.add_argument("--chapters", help="e.g. 1-3 or 2,5 (1-based); default all")
+    ap.add_argument("--source", choices=["html", "epub", "bsb"])
+    ap.add_argument("--fix", action="store_true", help="with check: re-generate flagged segments once")
+    ap.add_argument("--max-chars", type=int, help="stop generating after this many new characters")
+    a = ap.parse_args()
+
+    work = ROOT / "work" / a.slug
+    out = ROOT / "out" / a.slug
+    work.mkdir(parents=True, exist_ok=True)
+    logf = (work / "log.txt").open("a", encoding="utf-8")
+
+    def log(msg: str) -> None:
+        line = f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {msg}"
+        print(msg, flush=True)
+        logf.write(line + "\n")
+        logf.flush()
+
+    book = sources.load(a.slug, a.source)
+    warn = sources.compare_sources(a.slug) if book["source"] != "bsb" else None
+    if warn:
+        log("WARNING " + warn)
+    segs = segments_for(book, parse_range(a.chapters, len(book["chapters"])))
+    chars = sum(len(s["text"]) for s in segs)
+    write_script(book, segs, work / "script.txt")
+    log(f"{book['title']} ({book['source']}): {len(book['chapters'])} chapters, {len(segs)} segments, "
+        f"{chars:,} chars, ~{chars / CHARS_PER_HOUR:.1f} h, ElevenLabs pay-as-you-go ~${chars / 1000 * PRICE_PER_1K:,.2f}")
+    if a.stage == "text":
+        log(f"script: {work / 'script.txt'}")
+        return
+
+    eng = tts.engine(a.engine, a.voice, book["lang"])
+    for i, s in enumerate(segs):
+        s["engine"] = eng.key()
+        s["wav"] = str(tts.cache_path(work, eng, s["text"]))
+
+    if a.stage in ("tts", "all"):
+        new, t0 = 0, time.time()
+        for i, s in enumerate(segs):
+            cached = Path(s["wav"]).exists()
+            if a.max_chars and not cached and new + len(s["text"]) > a.max_chars:
+                log(f"stopped at --max-chars {a.max_chars:,}")
+                break
+            prev = segs[i - 1]["text"] if i and segs[i - 1]["chapter"] == s["chapter"] else ""
+            nxt = segs[i + 1]["text"] if i + 1 < len(segs) and segs[i + 1]["chapter"] == s["chapter"] else ""
+            _, made = tts.render(eng, work, s["text"], prev, nxt)
+            if made:
+                new += len(s["text"])
+            if (i + 1) % 20 == 0 or i + 1 == len(segs):
+                el = time.time() - t0
+                log(f"  tts {i + 1}/{len(segs)}  new chars {new:,}  {el / 60:.1f} min")
+        (work / "segments.json").write_text(json.dumps(segs, indent=1, ensure_ascii=False), encoding="utf-8")
+
+    missing = [s for s in segs if not Path(s["wav"]).exists()]
+    status = {"slug": a.slug, "engine": eng.key(), "segments": len(segs), "chars": chars,
+              "missing_segments": len(missing), "missing_chars": sum(len(s["text"]) for s in missing),
+              "updated": time.strftime("%Y-%m-%d %H:%M:%S")}
+    (work / "status.json").write_text(json.dumps(status, indent=1), encoding="utf-8")
+    if missing:
+        log(f"{len(missing)} segments ({status['missing_chars']:,} chars) have no audio yet")
+        return
+
+    if a.stage in ("check", "all"):
+        log("checking with Whisper ...")
+        flagged = check.check_segments(segs, book["lang"], log)
+        if a.fix and flagged and a.engine == "elevenlabs":
+            for f in flagged:
+                Path(f["wav"]).unlink(missing_ok=True)
+                tts.render(eng, work, f["text"])
+            flagged = check.check_segments([s for s in segs if s["id"] in {f["id"] for f in flagged}], book["lang"], log)
+        (work / "check.json").write_text(json.dumps(flagged, indent=1, ensure_ascii=False), encoding="utf-8")
+        avg = sum(s.get("match", 1) for s in segs) / max(1, len(segs))
+        log(f"check: {len(flagged)} of {len(segs)} segments flagged, average word match {avg:.1%}")
+        for f in flagged[:15]:
+            log(f"  {f['id']}: {f['why']}\n     text:  {f['text'][:140]}\n     heard: {f['heard'][:140]}")
+
+    if a.stage in ("build", "all"):
+        log("building chapter MP3s and M4B ...")
+        meta = sources.book_yaml(a.slug)
+        cover = sources.BOOKS / a.slug / "content" / meta.get("cover", "cover.jpg")
+        m = assemble.build(book, segs, out, cover, log)
+        log(f"done: {out}  ({m['duration'] / 60:.1f} min)")
+
+
+if __name__ == "__main__":
+    main()
