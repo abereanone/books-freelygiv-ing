@@ -444,7 +444,7 @@ export function personPhotos(person, limit = 2) {
 // sizes, and `base`, the URL the files are served from (R2 in production). Only books whose
 // manifest says `published: true` get a page and a feed; `includeDrafts` (dev) shows the rest.
 
-export const AUDIO_FEED_EMAIL = ""; // owner email for podcast directories (a books address, not personal)
+export const AUDIO_FEED_EMAIL = "books@freelygiv.ing"; // owner email for podcast directories; forwards to Michael (Cloudflare Email Routing)
 
 export function getAudiobooks({ includeDrafts = false } = {}) {
   return getBooks().flatMap((book) => {

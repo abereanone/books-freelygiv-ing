@@ -4,7 +4,8 @@ One show per book (decided 2026-12-01). Each feed is submitted once to each dire
 that the apps pick up changes by themselves. Feed address: `https://books.freely.giving/audio/<slug>/feed.xml`.
 
 Before the first submission:
-- [ ] Owner email set in `AUDIO_FEED_EMAIL` (`src/lib/data.js`): a new address just for the books, forwarded to Michael. Apple and Amazon email it to confirm ownership, and it is public in every feed.
+- [x] Owner email: books@freelygiv.ing (`AUDIO_FEED_EMAIL` in `src/lib/data.js`), forwarded to Michael by Cloudflare Email Routing (2026-12-01). Apple and Amazon email it to confirm ownership, and it is public in every feed.
+- [ ] YouTube: Google account on books@freelygiv.ing, Freely Given Books channel (Brand Account), phone-verified for uploads over 15 minutes.
 - [ ] Accounts: Apple Podcasts Connect (Apple ID), Spotify for Creators, Amazon Music for Podcasters, Podcast Index (free sign-in).
 
 Where to submit:

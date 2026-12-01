@@ -55,4 +55,3 @@ podcast art comes from `ab/art.py`. Directory submissions are tracked in `direct
 
 - ElevenLabs path is written but untested (waiting on the account).
 - Nightly task not scheduled yet (waits on ElevenLabs).
-- Feed owner email (`AUDIO_FEED_EMAIL`) not set yet.
