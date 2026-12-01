@@ -101,14 +101,13 @@ The run is resumable: chunk cache plus queue position, so a missed night or a re
 
 ## 8. Other apps (Spotify, Amazon, Apple, ...)
 
-**Free route (the plan):** the per-book podcast feeds from §4, submitted once each to:
+**Free route (decided 2026-12-01):** one podcast show per book (the feeds from §4), submitted once each to:
 
 | Directory | Reaches |
 |---|---|
 | Apple Podcasts Connect | Apple Podcasts, and most apps that copy Apple's directory |
 | Spotify for Creators (add an RSS feed) | Spotify |
 | Amazon Music for Podcasters | Amazon Music and Audible (Audible picks which shows it carries) |
-| YouTube Studio (RSS ingestion) | YouTube Music; can also post each chapter to the channel automatically, with its own episode image |
 | Podcast Index | AntennaPod, Pocket Casts, Fountain and the other open apps |
 
 After the one submission, each app picks up new chapters by itself. About 50 books × 5 directories is a lot of one-time forms, so they go in batches as books finish, with a checklist (`directories.md`) of what's submitted where.
@@ -119,11 +118,11 @@ After the one submission, each app picks up new chapters by itself. About 50 boo
 
 - **ElevenLabs:** Impact Program approval; usage-based billing off; API key in `.env`.
 - **Voices:** designed voice(s); Michael's clone (optional); Joe's clone (Joe's yes, recordings, verification).
-- **Square artwork:** podcast directories need square art (1400–3000 px); the covers are portrait. One generated square card per book (cover on a background, like the OG cards), plus one per chapter if YouTube ingestion is used.
-- **Feed details:** owner email (Apple and Amazon verify ownership by emailing the address in the feed, and it is public): a dedicated address, not a personal one. Category Religion & Spirituality › Christianity. Every description says "Narrated by an AI voice (ElevenLabs)".
+- **Square artwork:** podcast directories need square art (1400–3000 px); the covers are portrait. One generated square card per book (cover on a background, like the OG cards).
+- **Feed details:** owner email (Apple and Amazon verify ownership by emailing the address in the feed, and it is public): a new address just for the books, forwarded to Michael (decided 2026-12-01). Category Religion & Spirituality › Christianity. Every description says "Narrated by an AI voice (ElevenLabs)".
 - **Permissions:** CC0/public domain covers the books; ask Joe (his books, his voice); tell Courtney before recording his modern editions (courtesy, he prepared them).
 - **Site:** `/audio/<slug>/` player, the Audiobook dropdown, feeds at build, audio plays in site-stats (add the audio path).
-- **YouTube:** which channel; whether RSS ingestion replaces the manual upload kits (§5).
+- **YouTube:** a new Freely Given Books channel (decided 2026-12-01). Videos by hand, one per book (§5), not automatic per-chapter posting from the feeds.
 - **The nightly PC:** which computer runs it (awake at night), where masters are backed up (Proton Drive `My files/Books/...`).
 - **Corrections:** a fix in a book's text re-records only the changed paragraphs (cache); the feed and M4B rebuild; a fixed YouTube video needs a manual re-upload.
 
