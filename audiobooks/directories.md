@@ -1,0 +1,22 @@
+# Podcast directories
+
+One show per book (decided 2026-12-01). Each feed is submitted once to each directory; after
+that the apps pick up changes by themselves. Feed address: `https://books.freely.giving/audio/<slug>/feed.xml`.
+
+Before the first submission:
+- [ ] Owner email set in `AUDIO_FEED_EMAIL` (`src/lib/data.js`): a new address just for the books, forwarded to Michael. Apple and Amazon email it to confirm ownership, and it is public in every feed.
+- [ ] Accounts: Apple Podcasts Connect (Apple ID), Spotify for Creators, Amazon Music for Podcasters, Podcast Index (free sign-in).
+
+Where to submit:
+| Directory | Address | Notes |
+|---|---|---|
+| Apple | podcastsconnect.apple.com → + → New Show → Add a show with an RSS feed | review takes 1–5 days |
+| Spotify | creators.spotify.com → Add your podcast → Find an existing show → paste feed | verifies by emailing a code to the feed's owner email |
+| Amazon Music / Audible | podcasters.amazon.com → Submit RSS | verifies by email; Audible chooses whether to carry it |
+| Podcast Index | podcastindex.org/add | no review; AntennaPod, Pocket Casts, Fountain read it |
+
+## Submitted
+
+| Book | Apple | Spotify | Amazon | Podcast Index |
+|---|---|---|---|---|
+| | | | | |

@@ -129,5 +129,6 @@ After the one submission, each app picks up new chapters by itself. About 50 boo
 ## 10. While we wait (no ElevenLabs needed)
 
 - Done 2026-12-01: text in, speech prep, Whisper check, assembly, nightly runner; Election end to end on Kokoro.
-- Next: `/audio/<slug>/`, the feeds, square artwork, against the Kokoro test files.
+- Done 2026-12-01: `/audio/<slug>/` player, per-book feeds, square art, `publish.py` (R2 + manifest + button), `youtube.py` kit, `directories.md`, M4B downloads in site-stats. Tested on Election (dev preview and a production build; not published).
+- Still needs Michael: the feed email address, the new YouTube channel, the directory accounts.
 - When access comes: design voices, pick by ear on book 1, start the nightly task.

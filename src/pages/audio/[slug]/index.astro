@@ -1,0 +1,129 @@
+---
+// The audiobook player for one book: one <audio> element and the chapter list, nothing else
+// loaded. Remembers where the listener stopped (localStorage) and the speed they chose.
+import Base from '../../../layouts/Base.astro';
+import { getAudiobooks, authorNames, bookAuthorSlug, clock } from '../../../lib/data.js';
+
+export function getStaticPaths() {
+  return getAudiobooks({ includeDrafts: import.meta.env.DEV }).map(({ slug, book, audio }) => ({
+    params: { slug },
+    props: { slug, book, audio },
+  }));
+}
+
+const { slug, book, audio } = Astro.props;
+const bookUrl = `/books/${bookAuthorSlug(book)}/${slug}/`;
+const by = book.authors?.length ? authorNames(book.authors) : '';
+const bookLang = book.lang && book.lang !== 'en' ? book.lang : undefined;
+const chapters = audio.chapters.map((c: any) => ({ ...c, src: audio.base + c.file }));
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+---
+
+<Base
+  lang={book.lang}
+  title={`${book.title} (Audiobook)`}
+  ogTitle={`${book.title}: Audiobook`}
+  ogDescription={`Listen free: ${book.title}${by ? ' by ' + by : ''}. ${clock(audio.duration)}.`}
+  ogImage={`${siteUrl}/static/og/book-${slug}.jpg`}
+>
+  <article class="audiobook" data-slug={slug}>
+    <div class="d-flex gap-3 align-items-start mb-3">
+      {book.cover && (
+        <a href={bookUrl} class="flex-shrink-0">
+          <img src={`${book.path}/${book.cover}`} alt={`${book.title} cover`} width="96" class="rounded shadow-sm" style="height:auto" />
+        </a>
+      )}
+      <div>
+        <h1 class="h3 mb-1"><span lang={bookLang}>{book.title}</span></h1>
+        {by && <p class="text-body-secondary mb-1">by {by}</p>}
+        <p class="text-body-secondary small mb-0">
+          {chapters.length} chapters · {clock(audio.duration)} · narrated by an AI voice
+        </p>
+      </div>
+    </div>
+
+    <div class="ab-player mb-3">
+      <p class="ab-now mb-2 fw-semibold" id="ab-now" lang={bookLang}>{chapters[0].title}</p>
+      <audio id="ab-audio" controls preload="none" src={chapters[0].src} style="width:100%"></audio>
+      <div class="d-flex flex-wrap gap-2 mt-2 align-items-center">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="ab-back" aria-label="Back 15 seconds">−15s</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="ab-fwd" aria-label="Forward 30 seconds">+30s</button>
+        <span class="ms-2 small text-body-secondary">Speed</span>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Playback speed" id="ab-speeds">
+          {[1, 1.25, 1.5, 1.75, 2].map((r) => (
+            <button type="button" class="btn btn-outline-secondary" data-rate={r}>{r}×</button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <ol class="ab-chapters list-group list-group-numbered mb-4" lang={bookLang}>
+      {chapters.map((c: any, i: number) => (
+        <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" data-i={i} data-src={c.src} tabindex="0">
+          <span class="ms-2 me-auto">{c.title}</span>
+          <span class="text-body-secondary small">{clock(c.duration)}</span>
+        </li>
+      ))}
+    </ol>
+
+    <p class="small">
+      <a href={audio.base + audio.m4b.file} download>Download the whole book</a> (M4B with chapters, {Math.round(audio.m4b.bytes / 1e6)} MB)
+      · <a href={`/audio/${slug}/feed.xml`}>Podcast feed</a>
+      · <a href={bookUrl}>Book page</a>
+    </p>
+  </article>
+
+  <style>
+    .ab-chapters li { cursor: pointer; }
+    .ab-chapters li.active { background: var(--bs-secondary-bg); font-weight: 600; }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const root = document.querySelector('.audiobook');
+      const key = 'audiobook:' + root.dataset.slug;
+      const audio = document.getElementById('ab-audio');
+      const now = document.getElementById('ab-now');
+      const items = [...root.querySelectorAll('.ab-chapters li')];
+      const store = {
+        get() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } },
+        set(v) { try { localStorage.setItem(key, JSON.stringify({ ...store.get(), ...v })); } catch {} },
+      };
+      let cur = 0, pendingSeek = 0;
+
+      function load(i, at = 0, play = false) {
+        cur = i;
+        items.forEach((el, j) => el.classList.toggle('active', j === i));
+        now.textContent = items[i].querySelector('span').textContent;
+        audio.src = items[i].dataset.src;
+        pendingSeek = at;
+        audio.playbackRate = store.get().rate || 1;
+        if (play) audio.play();
+        store.set({ chapter: i, time: at });
+      }
+      audio.addEventListener('loadedmetadata', () => {
+        if (pendingSeek) { audio.currentTime = pendingSeek; pendingSeek = 0; }
+        audio.playbackRate = store.get().rate || 1;
+      });
+      let last = 0;
+      audio.addEventListener('timeupdate', () => {
+        if (Math.abs(audio.currentTime - last) > 5) { last = audio.currentTime; store.set({ chapter: cur, time: audio.currentTime }); }
+      });
+      audio.addEventListener('ended', () => { if (cur + 1 < items.length) load(cur + 1, 0, true); });
+      items.forEach((el, i) => {
+        el.addEventListener('click', () => load(i, 0, true));
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(i, 0, true); } });
+      });
+      document.getElementById('ab-back').addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+      document.getElementById('ab-fwd').addEventListener('click', () => { audio.currentTime += 30; });
+      const speeds = [...document.querySelectorAll('#ab-speeds button')];
+      function showRate(r) { speeds.forEach((b) => b.classList.toggle('active', +b.dataset.rate === r)); }
+      speeds.forEach((b) => b.addEventListener('click', () => {
+        const r = +b.dataset.rate; audio.playbackRate = r; store.set({ rate: r }); showRate(r);
+      }));
+      const saved = store.get();
+      showRate(saved.rate || 1);
+      load(Math.min(saved.chapter || 0, items.length - 1), saved.time || 0);
+    })();
+  </script>
+</Base>

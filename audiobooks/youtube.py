@@ -1,0 +1,138 @@
+"""YouTube upload kit for a finished audiobook: one video per book (decided 2026-12-01).
+
+    python audiobooks/youtube.py SLUG
+
+Writes out/SLUG/youtube/:
+  <Title>.mp4        the book, each chapter showing its own card (cover, book title, chapter
+                     title; ab/art.py frame()), named as the YouTube title so the form prefills
+  thumbnail.png      the opening card
+  description.txt    blurb, link, AI-narration note, chapter timestamps (YouTube chapters)
+  captions.srt       sentence captions, timed from the paragraph timeline
+Books over 11.5 hours are split into parts (YouTube's limit is 12 h): "<Title> (Part 1 of 2)".
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from ab import art, sources  # noqa: E402
+
+MAX_PART = 11.5 * 3600
+DISCLOSURE = {"en": "Narrated by an AI voice.", "es": "Narrado por una voz de IA."}
+SITE = "https://books.freely.giving"
+
+
+def stamp(t: float, srt: bool = False) -> str:
+    h, rem = divmod(t, 3600)
+    m, s = divmod(rem, 60)
+    if srt:
+        return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s % 1) * 1000)) % 1000:03d}"
+    return f"{int(h)}:{int(m):02d}:{int(s):02d}" if h else f"{int(m)}:{int(s):02d}"
+
+
+def safe_name(s: str) -> str:
+    return re.sub(r'[<>:"/\\|?*]', "", s).strip()
+
+
+def parts_of(chapters: list) -> list:
+    parts, cur, t = [], [], 0.0
+    for c in chapters:
+        if cur and t + c["duration"] > MAX_PART:
+            parts.append(cur)
+            cur, t = [], 0.0
+        cur.append(c)
+        t += c["duration"]
+    if cur:
+        parts.append(cur)
+    return parts
+
+
+def captions(chapters: list, timeline: dict, segs: dict) -> list:
+    """[(start, end, text)] for the given chapters, times from the start of the part.
+    Each paragraph's time is shared among its sentences by length."""
+    cues, offset = [], 0.0
+    for c in chapters:
+        for start, end, sid in timeline[c["n"]]:
+            text = segs.get(sid, "")
+            sentences = [s for s in re.split(r"(?<=[.!?”])\s+", text) if s.strip()]
+            total = sum(len(s) for s in sentences) or 1
+            t = start
+            for s in sentences:
+                dur = (end - start) * len(s) / total
+                lines = textwrap.wrap(s, 42, break_on_hyphens=False)
+                for k in range(0, len(lines), 2):  # at most two lines per cue
+                    chunk = " ".join(lines[k:k + 2])
+                    d = dur * len(chunk) / max(1, len(s))
+                    cues.append((offset + t, offset + t + d, "\n".join(lines[k:k + 2])))
+                    t += d
+        offset += c["duration"]
+    return cues
+
+
+def main() -> None:
+    slug = sys.argv[1]
+    out = ROOT / "out" / slug
+    yt = out / "youtube"
+    yt.mkdir(parents=True, exist_ok=True)
+    m = json.loads((out / "audio.json").read_text(encoding="utf-8"))
+    meta = sources.book_yaml(slug)
+    cover = sources.BOOKS / slug / "content" / meta.get("cover", "cover.jpg")
+    timeline = {t["n"]: t["timeline"] for t in json.loads((out / "timeline.json").read_text(encoding="utf-8"))}
+    segs = {s["id"]: s["text"] for s in json.loads((ROOT / "work" / slug / "segments.json").read_text(encoding="utf-8"))}
+    lang = m.get("lang", "en")
+    parts = parts_of(m["chapters"])
+
+    for pi, chs in enumerate(parts, 1):
+        title = m["title"] + (f" (Part {pi} of {len(parts)})" if len(parts) > 1 else "") + (" (Audiobook)" if lang == "en" else " (Audiolibro)")
+        cards, concat = [], []
+        for c in chs:
+            png = yt / "_cards" / f"{c['n']:04d}.png"
+            if not png.exists():
+                art.frame(cover, png, m["title"], m["author"], c["title"])
+            cards.append(png)
+            concat.append(f"file '{png.as_posix()}'\nduration {c['duration']:.3f}\n")
+        concat.append(f"file '{cards[-1].as_posix()}'\n")  # concat demuxer needs the last file twice
+        (yt / "_cards.txt").write_text("".join(concat), encoding="utf-8")
+        (yt / "_audio.txt").write_text("".join(f"file '{(out / c['file']).as_posix()}'\n" for c in chs), encoding="utf-8")
+        mp4 = yt / f"{safe_name(title)}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(yt / "_cards.txt"),
+                        "-f", "concat", "-safe", "0", "-i", str(yt / "_audio.txt"),
+                        "-map", "0:v", "-map", "1:a", "-r", "2", "-c:v", "libx264", "-tune", "stillimage",
+                        "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+                        "-t", f"{sum(c['duration'] for c in chs):.3f}", "-movflags", "+faststart", str(mp4)],
+                       check=True)
+        suffix = f"-part{pi}" if len(parts) > 1 else ""
+
+        lines = [plain(meta.get("description", "")), "",
+                 f"Free to read, download and listen: {SITE}/audio/{slug}/",
+                 f"{DISCLOSURE.get(lang, DISCLOSURE['en'])} {m['title']} is {meta.get('license', 'public domain')}.", "",
+                 "Chapters" if lang == "en" else "Capítulos"]
+        t = 0.0
+        for c in chs:
+            lines.append(f"{stamp(t)} {c['title']}")
+            t += c["duration"]
+        (yt / f"description{suffix}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+        cues = captions(chs, timeline, segs)
+        (yt / f"captions{suffix}.srt").write_text(
+            "".join(f"{i}\n{stamp(a, True)} --> {stamp(b, True)}\n{txt}\n\n" for i, (a, b, txt) in enumerate(cues, 1)),
+            encoding="utf-8")
+        print(f"{mp4.name}  ({t / 3600:.2f} h, {mp4.stat().st_size / 1e6:.0f} MB)")
+
+    art.frame(cover, yt / "thumbnail.png", m["title"], m["author"],
+              "Audiobook" if lang == "en" else "Audiolibro")
+    print(f"kit: {yt}")
+
+
+def plain(text: str) -> str:
+    return re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text or "").strip()
+
+
+if __name__ == "__main__":
+    main()

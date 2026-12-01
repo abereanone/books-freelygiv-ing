@@ -38,7 +38,21 @@ Run from the repo root. Python 3.13 with `sherpa_onnx`, `faster_whisper`, `bs4`,
 `work/`, `out/` and `models/` are not in git. Nothing goes to R2 until a book has been
 heard and passed.
 
+## After a book is built
+
+```
+python audiobooks/youtube.py SLUG            # out/SLUG/youtube/: MP4, thumbnail, description, captions
+python audiobooks/publish.py SLUG --local     # dev preview at /audio/SLUG/ (not live, not on R2)
+python audiobooks/publish.py SLUG            # R2 upload, audio.json published, Audiobook button in book.yaml
+python audiobooks/publish.py SLUG --youtube URL   # once the video is up: adds YouTube to the button
+```
+
+The site side: `src/pages/audio/[slug]/index.astro` (player) and `feed.xml.ts` (podcast feed),
+fed by `getAudiobooks()` in `src/lib/data.js` from `data/src/books/SLUG/audio.json`. Square
+podcast art comes from `ab/art.py`. Directory submissions are tracked in `directories.md`.
+
 ## Not done yet
 
 - ElevenLabs path is written but untested (waiting on the account).
-- Nightly runner, R2 upload, `/audio/SLUG/` player, podcast feeds, YouTube kit.
+- Nightly task not scheduled yet (waits on ElevenLabs).
+- Feed owner email (`AUDIO_FEED_EMAIL`) not set yet.

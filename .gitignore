@@ -33,3 +33,4 @@ audiobooks/models/
 audiobooks/work/
 audiobooks/out/
 __pycache__/
+public/static/audio/

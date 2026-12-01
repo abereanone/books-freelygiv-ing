@@ -1,0 +1,124 @@
+"""Put a finished audiobook on the site.
+
+    python audiobooks/publish.py SLUG --local      # dev preview: files under public/, not on R2, not live
+    python audiobooks/publish.py SLUG              # R2 upload, manifest published, Audiobook button
+    python audiobooks/publish.py SLUG --youtube URL   # add the YouTube video to the button later
+
+Run only after the book has been heard and passed. The real publish:
+  1. makes out/SLUG/podcast.jpg (square art) if missing,
+  2. uploads out/SLUG/*.mp3, the .m4b and podcast.jpg to R2 at SLUG/audio/,
+  3. writes data/src/books/SLUG/audio.json with `published: true`,
+  4. adds an `audiobook` entry to book.yaml ("Listen (MP3)" -> /audio/SLUG/, plus YouTube when given).
+Then commit, and ask before pushing.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent
+sys.path.insert(0, str(ROOT))
+from ab import art, sources  # noqa: E402
+
+R2_BASE = "https://files.books.freelygiv.ing"
+LABELS = {"en": ("Audiobook", "Listen (MP3)", "YouTube"), "es": ("Audiolibro", "Escuchar (MP3)", "YouTube")}
+
+
+def square_art(slug: str, out: Path, lang: str) -> Path:
+    p = out / "podcast.jpg"
+    if not p.exists():
+        meta = sources.book_yaml(slug)
+        art.square(sources.BOOKS / slug / "content" / meta.get("cover", "cover.jpg"), p, lang)
+    return p
+
+
+def write_manifest(slug: str, out: Path, base: str, published: bool) -> dict:
+    m = json.loads((out / "audio.json").read_text(encoding="utf-8"))
+    m.update({"base": base, "art": "podcast.jpg", "published": published})
+    if published and not m.get("publishedAt"):
+        m["publishedAt"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    with (sources.BOOKS / slug / "audio.json").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+    return m
+
+
+def set_button(slug: str, lang: str, youtube: str | None) -> None:
+    """Add (or refresh) the audiobook entry at the end of book.yaml's mediaTypes list."""
+    f = sources.BOOKS / slug / "book.yaml"
+    text = f.read_text(encoding="utf-8")
+    label, listen, yt = LABELS.get(lang, LABELS["en"])
+    srcs = [(listen, f"/audio/{slug}/")] + ([(yt, youtube)] if youtube else [])
+    if youtube is None:  # keep a YouTube source added earlier
+        m = re.search(r"- name: YouTube\n\s+url: (\S+)", text)
+        if m:
+            srcs.append((yt, m.group(1).strip('"')))
+    entry = (f"    - type: audiobook\n      label: {label}\n      sources:\n"
+             + "".join(f"        - name: {n}\n          url: {u}\n" for n, u in srcs))
+    lines = text.splitlines(keepends=True)
+    # Drop an existing entry of ours (one whose sources point at /audio/SLUG/).
+    out, i = [], 0
+    while i < len(lines):
+        if lines[i].strip() == "- type: audiobook":
+            j = i + 1
+            while j < len(lines) and lines[j].startswith("      "):
+                j += 1
+            block = "".join(lines[i:j])
+            if f"/audio/{slug}/" in block:
+                i = j
+                continue
+        out.append(lines[i])
+        i += 1
+    lines = out
+    start = next(i for i, ln in enumerate(lines) if ln.rstrip() == "  mediaTypes:")
+    end = start + 1
+    while end < len(lines) and (lines[end].startswith("    ") or not lines[end].strip()):
+        end += 1
+    if not lines[end - 1].endswith("\n"):
+        lines[end - 1] += "\n"
+    lines.insert(end, entry)
+    nl = "\r\n" if b"\r\n" in f.read_bytes() else "\n"   # keep the file's own line endings
+    with f.open("w", encoding="utf-8", newline=nl) as fh:
+        fh.write("".join(lines))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("slug")
+    ap.add_argument("--local", action="store_true", help="dev preview from public/static/audio/, not live")
+    ap.add_argument("--youtube", help="YouTube video or playlist URL for the button")
+    ap.add_argument("--force", action="store_true", help="re-upload files already on R2")
+    a = ap.parse_args()
+    out = ROOT / "out" / a.slug
+    if not (out / "audio.json").exists():
+        raise SystemExit(f"no finished audiobook in {out}; run make_audiobook.py first")
+    lang = json.loads((out / "audio.json").read_text(encoding="utf-8")).get("lang", "en")
+    square_art(a.slug, out, lang)
+
+    if a.local:
+        dest = REPO / "public" / "static" / "audio" / a.slug
+        dest.mkdir(parents=True, exist_ok=True)
+        for p in out.iterdir():
+            if p.suffix in (".mp3", ".m4b", ".jpg"):
+                shutil.copy2(p, dest / p.name)
+        write_manifest(a.slug, out, f"/static/audio/{a.slug}/", published=False)
+        print(f"dev preview: http://localhost:4321/audio/{a.slug}/  (restart npm run dev if it was running)")
+        print(f"not live: audio.json says published: false. Delete data/src/books/{a.slug}/audio.json to undo.")
+        return
+
+    r = subprocess.run(["node", str(ROOT / "upload-audio.mjs"), a.slug] + (["--force"] if a.force else []), cwd=REPO)
+    if r.returncode:
+        raise SystemExit("upload failed; nothing on the site changed")
+    write_manifest(a.slug, out, f"{R2_BASE}/{a.slug}/audio/", published=True)
+    set_button(a.slug, lang, a.youtube)
+    print(f"published {a.slug}: data/src/books/{a.slug}/audio.json and book.yaml updated. Commit, then ask before pushing.")
+
+
+if __name__ == "__main__":
+    main()

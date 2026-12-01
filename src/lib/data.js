@@ -439,6 +439,31 @@ export function personPhotos(person, limit = 2) {
   return photos.filter(Boolean).slice(0, limit);
 }
 
+// ── audiobooks (/audio/<slug>/) ──────────────────────────────────────────────
+// data/src/books/<slug>/audio.json is written by audiobooks/publish.py: chapters, durations,
+// sizes, and `base`, the URL the files are served from (R2 in production). Only books whose
+// manifest says `published: true` get a page and a feed; `includeDrafts` (dev) shows the rest.
+
+export const AUDIO_FEED_EMAIL = ""; // owner email for podcast directories (a books address, not personal)
+
+export function getAudiobooks({ includeDrafts = false } = {}) {
+  return getBooks().flatMap((book) => {
+    const slug = bookSlugFromPath(book.path);
+    const f = join(BOOKS_SRC, slug, "audio.json");
+    if (!existsSync(f)) return [];
+    const audio = JSON.parse(readFileSync(f, "utf8"));
+    if (!audio.published && !includeDrafts) return [];
+    return [{ slug, book, audio }];
+  });
+}
+
+/** "1:02:03" / "4:05" from seconds. */
+export function clock(seconds) {
+  const s = Math.round(seconds);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  return (h ? `${h}:${String(m).padStart(2, "0")}` : `${m}`) + `:${String(r).padStart(2, "0")}`;
+}
+
 /** Extract the book slug from its data path (/static/books/book → book) */
 export function bookSlugFromPath(path) {
   return path.split("/").pop();

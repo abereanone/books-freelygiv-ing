@@ -93,9 +93,14 @@ def main() -> None:
             return                                   # budget spent; same book tomorrow
         if make(slug, book, defaults, "--stage", "check", "--fix") or make(slug, book, defaults, "--stage", "build"):
             return
+        yt = subprocess.run([sys.executable, str(ROOT / "youtube.py"), slug], cwd=REPO, capture_output=True,
+                            text=True, encoding="utf-8", errors="replace")
+        if yt.returncode:
+            problem(f"{slug}: youtube.py failed\n  {yt.stderr.strip()[-600:]}")
         with (ROOT / "READY.md").open("a", encoding="utf-8") as f:
             f.write(f"- {time.strftime('%Y-%m-%d')} **{slug}**: built in audiobooks/out/{slug}/; "
-                    f"listen to chapter 1 and three random spots, then publish. "
+                    f"listen to chapter 1 and three random spots, then `python audiobooks/publish.py {slug}`; "
+                    f"YouTube kit in out/{slug}/youtube/. "
                     f"Flagged segments: audiobooks/work/{slug}/check.json\n")
         log(f"{slug}: finished and added to READY.md")
         budget -= st.get("chars", 0)                 # approximate: what this book took tonight
