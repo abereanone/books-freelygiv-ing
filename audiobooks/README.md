@@ -23,15 +23,21 @@ Run from the repo root. Python 3.13 with `sherpa_onnx`, `faster_whisper`, `bs4`,
    (`source`, `skip_chapters`, `pdf: {skip_pages, chapter, part}`).
    It warns when a book's EPUB and HTML disagree: the markdown-book EPUBs drop text after
    footnote calls (Election -8%, Psalm 119 -19%, found 2026-12-01).
-2. **Speech prep** (`ab/speech.py`). Scripture references spelled for reading, `you+` → `you`,
+2. **Narration prep** (`ab/prep.py`). A cached Claude pass (`claude -p`, local login) over each
+   paragraph that has italics, a parenthetical aside, a symbol or a very long sentence: asides
+   become dashes, italics are handled by purpose, breath points added. Punctuation only; each
+   answer is checked word for word and dropped if the wording changed. Before/after in
+   `work/SLUG/prep.md`. Skipped for the BSB; `--no-prep` turns it off. Words italicised only for
+   stress get no stress: Turbo v2.5 has no way to mark it.
+3. **Speech prep** (`ab/speech.py`). Scripture references spelled for reading, `you+` → `you`,
    shouted capitals lowered (LORD → Lord), Roman numerals in headings, abbreviations, URLs read
    as the site name, `lexicon.yaml` respellings. **Read `work/SLUG/script.txt` before paying
    for audio**: it is exactly what the narrator will say.
-3. **Audio** (`ab/tts.py`). One request per paragraph (long ones split at sentences), cached by
+4. **Audio** (`ab/tts.py`). One request per paragraph (long ones split at sentences), cached by
    text, so a re-run or an edit only pays for what changed.
-4. **Check** (`ab/check.py`). Whisper listens back; skipped, garbled or padded segments go to
+5. **Check** (`ab/check.py`). Whisper listens back; skipped, garbled or padded segments go to
    `work/SLUG/check.json`. `--fix` regenerates them once (ElevenLabs).
-5. **Build** (`ab/assemble.py`). Chapter MP3s (64 kbps mono, -16 LUFS), `SLUG.m4b` with chapter
+6. **Build** (`ab/assemble.py`). Chapter MP3s (64 kbps mono, -16 LUFS), `SLUG.m4b` with chapter
    marks and cover, `audio.json` (the site's manifest) and `timeline.json` (for captions) in
    `out/SLUG/`.
 

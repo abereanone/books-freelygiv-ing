@@ -81,7 +81,11 @@ def _clean(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def _inline_text(el: Tag) -> str:
+ITALIC_TAGS = {"em", "i", "cite"}
+I_OPEN, I_CLOSE = "⟦", "⟧"   # ⟦italics⟧ in a block's "rich" text, for the narration prep (ab/prep.py)
+
+
+def _inline_text(el: Tag, rich: bool = False) -> str:
     out = []
     for node in el.children:
         if type(node) is NavigableString:  # not Comment, CData, etc.
@@ -89,8 +93,19 @@ def _inline_text(el: Tag) -> str:
         elif isinstance(node, Tag) and node.name == "br":
             out.append(" ")
         elif isinstance(node, Tag) and not _skip(node) and node.name not in BLOCK_TAGS:
-            out.append(_inline_text(node))
+            inner = _inline_text(node, rich)
+            out.append(f"{I_OPEN}{inner}{I_CLOSE}" if rich and node.name in ITALIC_TAGS and inner.strip() else inner)
     return "".join(out)
+
+
+def _block(kind: str, el: Tag, text: str) -> dict:
+    """A block; "rich" keeps the italics (⟦…⟧) when the paragraph has any."""
+    b = {"kind": kind, "text": text}
+    if kind == "p" and el.find(list(ITALIC_TAGS)) is not None:
+        r = _clean(_inline_text(el, rich=True))
+        if I_OPEN in r:
+            b["rich"] = _numbered(el, r)
+    return b
 
 
 def _has_block_child(el: Tag) -> bool:
@@ -118,7 +133,7 @@ def blocks_of(el: Tag, out: list | None = None) -> list:
     if not _has_block_child(el):
         t = _clean(_inline_text(el))
         if t:
-            out.append({"kind": "p", "text": _numbered(el, t)})
+            out.append(_block("p", el, _numbered(el, t)))
         return out
     # Mixed: inline text before/among block children (e.g. <li>text<ul>...</ul></li>).
     pending, first = [], True

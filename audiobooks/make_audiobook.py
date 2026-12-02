@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from ab import assemble, check, sources, speech, tts  # noqa: E402
+from ab import prep, assemble, check, sources, speech, tts  # noqa: E402
 
 MONTHLY_CHARS = 2_475_000  # ElevenLabs Pro allowance per month (inferred, 2026-11)
 CHARS_PER_HOUR = 62_000   # measured from the catalogue estimate (37M chars ~ 600 h)
@@ -41,7 +41,7 @@ def parse_range(s: str | None, n: int) -> set:
     return out
 
 
-def segments_for(book: dict, chapters: set) -> list:
+def segments_for(book: dict, chapters: set, prepared: dict | None = None) -> list:
     segs = []
     chs = book["chapters"]
     for ci, ch in enumerate(chs):
@@ -57,7 +57,8 @@ def segments_for(book: dict, chapters: set) -> list:
         if ci == len(chs) - 1:
             blocks.append({"kind": "h", "text": f"{WORDS.get(book['lang'], WORDS['en'])[1]} {book['title']}."})
         for bi, b in enumerate(blocks):
-            text = speech.spoken(b["text"], b["kind"], book["lang"])
+            src = b.get("rich") or b["text"]
+            text = speech.spoken((prepared or {}).get(src, b["text"]), b["kind"], book["lang"])
             if not text or not any(c.isalnum() for c in text):
                 continue
             pieces = speech.split_long(text, SEGMENT_LIMIT)
@@ -87,6 +88,7 @@ def main() -> None:
     ap.add_argument("--source", choices=["html", "epub", "bsb"])
     ap.add_argument("--fix", action="store_true", help="with check: re-generate flagged segments once")
     ap.add_argument("--max-chars", type=int, help="stop generating after this many new characters")
+    ap.add_argument("--no-prep", action="store_true", help="skip the narration prep (ab/prep.py)")
     a = ap.parse_args()
 
     work = ROOT / "work" / a.slug
@@ -104,7 +106,14 @@ def main() -> None:
     warn = sources.compare_sources(a.slug) if book["source"] != "bsb" else None
     if warn:
         log("WARNING " + warn)
-    segs = segments_for(book, parse_range(a.chapters, len(book["chapters"])))
+    chosen = parse_range(a.chapters, len(book["chapters"]))
+    prepared = None
+    if not a.no_prep and book["source"] != "bsb":
+        blocks = [b for ci, ch in enumerate(book["chapters"]) if ci in chosen for b in ch["blocks"]]
+        prepared = prep.prepare(blocks, book["lang"], log)
+        n = prep.report(blocks, prepared, work / "prep.md")
+        log(f"narration prep: {n} paragraphs adjusted for listening (see {work / 'prep.md'})")
+    segs = segments_for(book, chosen, prepared)
     chars = sum(len(s["text"]) for s in segs)
     write_script(book, segs, work / "script.txt")
     log(f"{book['title']} ({book['source']}): {len(book['chapters'])} chapters, {len(segs)} segments, "
