@@ -9,12 +9,18 @@ Before the first submission:
 - [ ] Accounts: Apple Podcasts Connect (Apple ID), Spotify for Creators, Amazon Music for Podcasters, Podcast Index (free sign-in), Let's Church.
 
 Where to submit:
-- https://podcastsconnect.apple.com — Apple: + → New Show → Add a show with an RSS feed
-- https://creators.spotify.com — Spotify: Add your podcast → Find an existing show → paste feed
-- https://podcasters.amazon.com — Amazon Music / Audible: Submit RSS
-- https://podcastindex.org/add — Podcast Index
-- https://lets.church — Let's Church: upload the YouTube kit's MP4
-- https://studio.youtube.com — YouTube: upload the kit in `out/<slug>/youtube/`
+
+https://podcastsconnect.apple.com — Apple: + → New Show → Add a show with an RSS feed
+
+https://creators.spotify.com — Spotify: Add your podcast → Find an existing show → paste feed
+
+https://podcasters.amazon.com — Amazon Music / Audible: Submit RSS
+
+https://podcastindex.org/add — Podcast Index
+
+https://lets.church — Let's Church: upload the YouTube kit's MP4
+
+https://studio.youtube.com — YouTube: upload the kit in `out/<slug>/youtube/`
 
 ## Submitted
 
