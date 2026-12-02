@@ -68,13 +68,28 @@ def _lexicon() -> list:
 
 LEXICON = _lexicon()
 
+# Hebrew letter names (Psalm 119's stanzas). Several are English words (He, Pe, Nun, Mem, Shin),
+# so they are respelled only as a stanza name: "Part 14. Nun." or "the Nun octet".
+HEBREW_LETTERS = {"Aleph": "AH-lef", "Beth": "Bayt", "Gimel": "GHEE-mel", "Daleth": "DAH-let", "He": "Hay",
+                  "Waw": "Vahv", "Zayin": "ZAH-yin", "Heth": "Khet", "Teth": "Tet", "Yodh": "Yode",
+                  "Kaph": "Kahf", "Lamedh": "LAH-med", "Mem": "Mem", "Nun": "Noon", "Samekh": "SAH-mek",
+                  "Ayin": "AH-yin", "Pe": "Pay", "Tsadhe": "TSAH-day", "Qoph": "Kofe", "Resh": "Raysh",
+                  "Shin": "Sheen", "Taw": "Tahv"}
+_HEB = "|".join(HEBREW_LETTERS)
+HEBREW_RE = re.compile(rf"(?<=Part \d\. )({_HEB})(?=\.)|(?<=Part \d\d\. )({_HEB})(?=\.)"
+                       rf"|\b({_HEB})(?= (?:octet|octave|stanza|section)\b)")
+
+
+def hebrew_letters(t: str) -> str:
+    return HEBREW_RE.sub(lambda m: HEBREW_LETTERS[next(g for g in m.groups() if g)], t)
+
 # --- Scripture references -------------------------------------------------------------
 
 WORDING = {
     "en": {"verse": "verse", "verses": "verses", "to": "to", "and": "and", "chapter": "chapter",
-           "or": "or", "leads": "leads to", "psalm": "Psalm"},
+           "or": "or", "leads": "leads to", "greater": "is greater than", "psalm": "Psalm"},
     "es": {"verse": "versículo", "verses": "versículos", "to": "al", "and": "y", "chapter": "capítulo",
-           "or": "o", "leads": "lleva a", "psalm": "Salmo"},
+           "or": "o", "leads": "lleva a", "greater": "es mayor que", "psalm": "Salmo"},
 }
 
 
@@ -181,6 +196,7 @@ def spoken(text: str, kind: str = "p", lang: str = "en") -> str:
     t = URL_RE.sub(lambda m: m.group(1), t)              # say the site, not the path
     t = re.sub(r"(?<=[A-Za-zÁ-ú])/(?=[A-Za-zÁ-ú])", f" {w['or']} ", t)  # Reformed/Calvinist
     t = re.sub(r"\s*→\s*", f" {w['leads']} ", t)                 # Cause → Effect
+    t = re.sub(r"(?<=[A-Za-zÁ-ú]) > (?=[A-Za-zÁ-ú])", f" {w['greater']} ", t)  # God's Law > Fine Gold
     t = scripture(t, lang)
     if lang == "en":
         for pat, rep in ABBREV:
@@ -188,6 +204,8 @@ def spoken(text: str, kind: str = "p", lang: str = "en") -> str:
     t = caps(t, lang)
     t = re.sub(r"(?<=\d)\s*[–]\s*(?=\d)", f" {w['to']} ", t)  # remaining number ranges
     t = re.sub(r"\[(.*?)\]", r"\1", t)
+    if lang == "en":
+        t = hebrew_letters(t)
     for pat, rep in LEXICON:
         t = pat.sub(rep, t)
     t = re.sub(r"\s+", " ", t).strip()

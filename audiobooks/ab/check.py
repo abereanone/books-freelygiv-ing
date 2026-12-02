@@ -19,6 +19,7 @@ NUMBER_WORDS = set("zero one two three four five six seven eight nine ten eleven
                    "eighty ninety hundred thousand first second third and".split())
 
 _model = None
+SECOND_HINT = {"en": "Chapter 1. Part 1. Psalm 119, verses 1 to 8.", "es": "Capítulo 1. Parte 1. Salmo 119, versículos 1 al 8."}
 
 
 def model(lang: str):
@@ -47,8 +48,8 @@ def match(expected: str, heard: str) -> float:
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
-def transcribe(wav: Path, lang: str, hint: str = "") -> str:
-    segs, _ = model(lang).transcribe(str(wav), language=lang, beam_size=1, vad_filter=False,
+def transcribe(wav: Path, lang: str, hint: str = "", beam: int = 1) -> str:
+    segs, _ = model(lang).transcribe(str(wav), language=lang, beam_size=beam, vad_filter=False,
                                      condition_on_previous_text=False, initial_prompt=hint[:200] or None)
     return " ".join(s.text for s in segs)
 
@@ -61,6 +62,14 @@ def check_segments(segments: list, lang: str, log=print) -> list:
     for i, (s, rate) in enumerate(zip(segments, rates)):
         heard = transcribe(Path(s["wav"]), lang)
         m = match(s["text"], heard)
+        if m < MIN_MATCH:
+            # Second listen before flagging: small.en drops "Chapter" before a number and invents words
+            # in short headings ("Psalm Wonder 19"). A neutral hint (never the expected text) and a
+            # wider beam fixed every false alarm in Psalm 119 while still missing a skipped word.
+            again = transcribe(Path(s["wav"]), lang, SECOND_HINT.get(lang, ""), beam=5)
+            m2 = match(s["text"], again)
+            if m2 > m:
+                heard, m = again, m2
         reasons = []
         if m < MIN_MATCH:
             reasons.append(f"words match {m:.0%}")

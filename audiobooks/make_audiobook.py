@@ -25,8 +25,8 @@ sys.path.insert(0, str(ROOT))
 
 from ab import prep, assemble, check, sources, speech, tts  # noqa: E402
 
-MONTHLY_CHARS = 2_475_000  # ElevenLabs Pro allowance per month (inferred, 2026-11)
-CHARS_PER_HOUR = 62_000   # measured from the catalogue estimate (37M chars ~ 600 h)
+MONTHLY_CHARS = 2_500_000  # Pro: 610k credits a month at ~0.24 credits per char (measured on Psalm 119, 2026-12-02)
+CHARS_PER_HOUR = 49_000   # measured: Psalm 119 in Elder Gravel, 392,917 chars = 8.07 h (2026-12-02)
 SEGMENT_LIMIT = 1800
 WORDS = {"en": ("By", "End of"), "es": ("Por", "Fin de")}
 
@@ -127,8 +127,9 @@ def main() -> None:
         s["engine"] = eng.key()
         s["wav"] = str(tts.cache_path(work, eng, s["text"]))
 
+    new = 0
     if a.stage in ("tts", "all"):
-        new, t0 = 0, time.time()
+        t0 = time.time()
         for i, s in enumerate(segs):
             cached = Path(s["wav"]).exists()
             if a.max_chars and not cached and new + len(s["text"]) > a.max_chars:
@@ -147,7 +148,7 @@ def main() -> None:
     missing = [s for s in segs if not Path(s["wav"]).exists()]
     status = {"slug": a.slug, "engine": eng.key(), "segments": len(segs), "chars": chars,
               "missing_segments": len(missing), "missing_chars": sum(len(s["text"]) for s in missing),
-              "updated": time.strftime("%Y-%m-%d %H:%M:%S")}
+              "new_chars": new, "updated": time.strftime("%Y-%m-%d %H:%M:%S")}
     (work / "status.json").write_text(json.dumps(status, indent=1), encoding="utf-8")
     if missing:
         log(f"{len(missing)} segments ({status['missing_chars']:,} chars) have no audio yet")

@@ -52,7 +52,7 @@ def problem(msg: str) -> None:
 
 def make(slug: str, book: dict, defaults: dict, *extra: str) -> int:
     engine = book.get("engine", defaults.get("engine", "elevenlabs"))
-    voice = book.get("voice", defaults.get("voice"))
+    voice = book.get("voice")
     cmd = [sys.executable, str(ROOT / "make_audiobook.py"), slug, "--engine", engine, *extra]
     if voice:
         cmd += ["--voice", voice]
@@ -140,11 +140,14 @@ def run(books: list, defaults: dict, budget: int, dry_run: bool) -> None:
         if dry_run:
             log(f"would work on {slug}")
             return
-        before = status(slug).get("missing_chars")
+        voice = book.get("voice")
+        if not voice:
+            problem(f"{slug}: no voice chosen in queue.yaml; Michael picks each book's voice. Stopping.")
+            return
         if make(slug, book, defaults, "--stage", "tts", "--max-chars", str(budget)):
             return
         st = status(slug)
-        made = (before if before is not None else st.get("chars", 0)) - st.get("missing_chars", 0)
+        made = st.get("new_chars", 0)
         with (ROOT / "work" / "_night_chars.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps({"slug": slug, "chars": max(0, made)}) + "\n")
         done_chars = st.get("chars", 0) - st.get("missing_chars", 0)
