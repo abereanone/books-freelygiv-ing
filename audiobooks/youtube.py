@@ -17,6 +17,8 @@ import re
 import subprocess
 import sys
 import textwrap
+
+import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -53,13 +55,21 @@ def parts_of(chapters: list) -> list:
     return parts
 
 
+def unrespell(text: str) -> str:
+    """Captions show the book's spelling, not lexicon.yaml's spoken respellings (Coglin -> Coughlin)."""
+    lex = yaml.safe_load((ROOT / "lexicon.yaml").read_text(encoding="utf-8")) or {}
+    for word, said in sorted(lex.items(), key=lambda kv: -len(kv[1])):
+        text = re.sub(rf"\b{re.escape(said)}\b", word, text)
+    return text
+
+
 def captions(chapters: list, timeline: dict, segs: dict) -> list:
     """[(start, end, text)] for the given chapters, times from the start of the part.
     Each paragraph's time is shared among its sentences by length."""
     cues, offset = [], 0.0
     for c in chapters:
         for start, end, sid in timeline[c["n"]]:
-            text = segs.get(sid, "")
+            text = unrespell(segs.get(sid, ""))
             sentences = [s for s in re.split(r"(?<=[.!?”])\s+", text) if s.strip()]
             total = sum(len(s) for s in sentences) or 1
             t = start

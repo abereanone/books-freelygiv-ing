@@ -2,7 +2,7 @@
 # A book may override engine/voice: - {slug: x, voice: VOICE_ID}
 defaults:
   engine: elevenlabs
-  voice:            # ElevenLabs voice id, chosen by ear on book 1
+  voice: ZdXJeo3TwcwO3wHMBwGV   # "BFG British Elder", chosen by ear on Election (2026-12-02)
 
 books:
   # Phase 1: Michael's, Joe's, the BSB, then their Spanish editions
