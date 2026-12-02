@@ -19,6 +19,7 @@
 
     The first edition was sold. This one is freely given (Matthew 10:8): the digital edition costs nothing, and print copies are priced at the cost of production and distribution, with the author taking no royalties.
   license: CC0
+  audioReady: false
   path: /static/books/these-five-anchors
   cover: cover.jpg
   mediaTypes:

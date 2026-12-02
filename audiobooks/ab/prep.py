@@ -33,6 +33,17 @@ VERSION = "prep-1"
 MODEL = os.environ.get("PREP_MODEL", "claude-opus-5-5")
 BATCH_CHARS = 6000
 
+# Claude accounts for `claude -p`, tried in order: when one hits its usage limit, the next is used.
+# Each is a Claude Code config folder holding its own sign-in. Add an account once with
+#   $env:CLAUDE_CONFIG_DIR="$HOME\.claude-alt"; claude auth login
+ACCOUNT_DIRS = [None] + [str(p) for p in sorted(Path.home().glob(".claude-alt*"))
+                         if (p / ".credentials.json").exists()]
+_account = [0]                                   # index into ACCOUNT_DIRS; moves on at a usage limit
+
+
+class UsageLimit(RuntimeError):
+    pass
+
 # Words the prep may add: spoken forms of symbols and quotation cues. Nothing else may change.
 ALLOWED_EXTRA = {"and", "section", "sections", "percent", "number", "quote", "unquote", "end", "of",
                  "compare", "that", "is", "for", "example", "namely", "et", "cetera", "versus", "the"}
@@ -116,16 +127,31 @@ def _call(batch: list[str], lang: str) -> dict[int, str]:
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
         f.write(SYSTEM)
         sysfile = f.name
+    acct = _account[0]
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDECODE", "CLAUDE_CODE_"))}
+    if ACCOUNT_DIRS[acct]:
+        env["CLAUDE_CONFIG_DIR"] = ACCOUNT_DIRS[acct]
     try:
         r = subprocess.run(
             ["claude", "-p", "--model", MODEL, "--output-format", "json", "--no-session-persistence",
              "--system-prompt-file", sysfile, "--tools", "", "--setting-sources", "", "--disable-slash-commands"],
             input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=tempfile.gettempdir(),
-            timeout=900, shell=os.name == "nt")
+            timeout=900, shell=os.name == "nt", env=env)
     finally:
         os.unlink(sysfile)
     if r.returncode:
-        raise RuntimeError(f"claude -p failed: {r.stderr[:400] or r.stdout[:400]}")
+        try:
+            j = json.loads(r.stdout)
+            detail = f"{j.get('api_error')} {j.get('api_error_status')}: {j.get('result')}"
+            limited = (j.get("api_error") in ("usage_limit_reached", "model_requires_usage_credits")
+                       or j.get("api_error_status") in (401, 403, 429))   # limit, or signed out: next account
+        except ValueError:
+            detail, limited = r.stderr[:400] or r.stdout[:400], False
+        if limited:
+            if _account[0] == acct:                  # other threads may have moved on already
+                _account[0] = acct + 1
+            raise UsageLimit(f"account {ACCOUNT_DIRS[acct] or 'default'}: {detail}")
+        raise RuntimeError(f"claude -p failed: {detail}")
     text = json.loads(r.stdout).get("result", "")
     out = {}
     for m in re.finditer(r"^@@(\d+)\s*\n(.*?)(?=^@@\d+\s*$|\Z)", text, re.S | re.M):
@@ -157,13 +183,21 @@ def prepare(blocks: list[dict], lang: str, log=print, workers: int = 3) -> dict:
             batches.append(cur)
         log(f"narration prep: {len(todo)} paragraphs in {len(batches)} model calls ({MODEL})")
         rejected = 0
-
         def run(batch):
-            try:
-                return batch, _call(batch, lang)
-            except Exception as e:  # noqa: BLE001
-                log(f"  prep call failed ({e}); those paragraphs stay as printed")
-                return batch, {}
+            tries = 0
+            while tries < 2:
+                if _account[0] >= len(ACCOUNT_DIRS):
+                    return batch, {}                 # every account is at its limit
+                try:
+                    return batch, _call(batch, lang)
+                except UsageLimit as e:
+                    more = _account[0] < len(ACCOUNT_DIRS)
+                    log(f"  usage limit: {str(e)[:160]}" + ("; trying the next account" if more else
+                        "; no other account signed in, prep stops"))
+                except Exception as e:  # noqa: BLE001
+                    tries += 1
+                    log(f"  prep call failed (try {tries}): {str(e)[:200]}")
+            return batch, {}
 
         with ThreadPoolExecutor(workers) as ex:
             for n, (batch, got) in enumerate(ex.map(run, batches), 1):
@@ -179,7 +213,12 @@ def prepare(blocks: list[dict], lang: str, log=print, workers: int = 3) -> dict:
                 log(f"  prep {n}/{len(batches)}")
         if rejected:
             log(f"  {rejected} prepared paragraphs changed the wording and were thrown away (printed text used)")
-    return {s: cache[_key(s)]["out"] for s in srcs if _key(s) in cache}
+    done = {s: cache[_key(s)]["out"] for s in srcs if _key(s) in cache}
+    prepare.missing = len(srcs) - len(done)          # paragraphs still waiting for prep
+    return done
+
+
+prepare.missing = 0
 
 
 def report(blocks: list[dict], prepared: dict, path: Path) -> int:

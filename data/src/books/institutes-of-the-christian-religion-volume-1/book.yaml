@@ -12,6 +12,7 @@
     - classic
   description: "Volume I of John Calvin's Institutes of the Christian Religion in Henry Beveridge's 1845 translation. Book First: Of the Knowledge of God the Creator."
   license: CC0
+  audioReady: false
   path: /static/books/institutes-of-the-christian-religion-volume-1
   cover: cover.jpg
   backCover: back-cover.jpg

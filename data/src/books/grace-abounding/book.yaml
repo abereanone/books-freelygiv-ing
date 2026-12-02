@@ -15,6 +15,7 @@
 
     Bunyan's enlarged text as CCEL gives it, with CCEL's slips and lost words corrected against the 1666 first edition and George Offor's 1855 edition.
   license: CC0
+  audioReady: false
   path: /static/books/grace-abounding
   cover: cover.jpg
   backCover: back-cover.jpg

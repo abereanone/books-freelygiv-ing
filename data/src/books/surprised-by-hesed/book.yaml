@@ -11,6 +11,7 @@
   description: |
     Surprised by Hesed is a book by Mark Feezell released to the public domain in early November 2024. If you are hurting, know someone who is, or just want to learn more about the love of God, this book is for you.
   license: CC0
+  audioReady: false
   path: /static/books/surprised-by-hesed
   cover: cover.jpg
   mediaTypes:

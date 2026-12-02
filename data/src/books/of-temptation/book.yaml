@@ -12,6 +12,7 @@
     - classic
   description: 'Owen on Matthew 26:41, "Watch and pray, that ye enter not into temptation": the nature and power of temptation, the danger of entering into it, and the means of preventing that danger.'
   license: CC0
+  audioReady: false
   path: /static/books/of-temptation
   cover: cover.jpg
   mediaTypes:

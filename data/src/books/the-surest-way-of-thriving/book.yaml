@@ -12,6 +12,7 @@
     - classic
   description: "Thomas Gouge on Christ's promise that a cup of cold water given in his name shall not lose its reward (Matthew 10:41–42): giving to the poor is no loss, but the surest way of thriving."
   license: CC0
+  audioReady: false
   path: /static/books/the-surest-way-of-thriving
   cover: cover.jpg
   backCover: back-cover.jpg

@@ -147,6 +147,12 @@ sitemap, and the OG montages — while leaving the YAML intact. The filter lives
 `getBooks()` (`src/lib/data.js`), so nothing can leak a hidden book. Remove the line to
 bring it back.
 
+`audioReady` (every book.yaml, 2026-12-02): the nightly audiobook run (`audiobooks/nightly.py`)
+records only books with `audioReady: true` that are not hidden. Every book starts `false`; the
+owner flips his own, and Courtney's come from `"audioReady"` in his release's site.json (copied by
+`npm run sync:fgb`). It means "may be recorded", not "has audio": that is `audio.json` beside
+book.yaml once published, or a line in `audiobooks/READY.md` while it waits for a listen.
+
 `mediaTypes` entries are `{ type, label, sources: [{ name, url }] }`. The `type` values in
 actual use are `htmlBook`, `pdfBook`, `eBook` (epub), `mobi`, `printBook`, `printReady`,
 `audiobook`, `wordDoc`, `htmlBookEs` (a Spanish read-online link on an English book; a full

@@ -25,6 +25,7 @@
   # (Blackie & Fullarton, 1829), Discourse VIII, pp. 383-620, which is the edition
   # the current PDF already cites for its page numbers.
   license: Public Domain
+  audioReady: false
   path: /static/books/the-godly-mans-picture
   cover: cover.jpg
   mediaTypes:

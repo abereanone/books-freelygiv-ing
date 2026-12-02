@@ -12,6 +12,7 @@
     - classic
   description: "Volume III of John Calvin's Institutes of the Christian Religion in Henry Beveridge's 1845 translation. Book Third: The Mode of Obtaining the Grace of Christ, the benefits it confers, and the effects resulting from it."
   license: CC0
+  audioReady: false
   path: /static/books/institutes-of-the-christian-religion-volume-3
   cover: cover.jpg
   backCover: back-cover.jpg

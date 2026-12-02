@@ -28,6 +28,7 @@ from ab import prep, assemble, check, sources, speech, tts  # noqa: E402
 MONTHLY_CHARS = 2_500_000  # Pro: 610k credits a month at ~0.24 credits per char (measured on Psalm 119, 2026-12-02)
 CHARS_PER_HOUR = 49_000   # measured: Psalm 119 in Elder Gravel, 392,917 chars = 8.07 h (2026-12-02)
 SEGMENT_LIMIT = 1800
+PREP_INCOMPLETE = 3       # exit code: narration prep unfinished (e.g. Claude usage limit), nothing recorded
 WORDS = {"en": ("By", "End of"), "es": ("Por", "Fin de")}
 
 
@@ -113,6 +114,10 @@ def main() -> None:
         prepared = prep.prepare(blocks, book["lang"], log)
         n = prep.report(blocks, prepared, work / "prep.md")
         log(f"narration prep: {n} paragraphs adjusted for listening (see {work / 'prep.md'})")
+        if prep.prepare.missing and a.stage in ("tts", "all"):
+            log(f"narration prep incomplete: {prep.prepare.missing} paragraphs not prepared; "
+                "not recording until prep finishes (re-run later, or --no-prep to record as printed)")
+            sys.exit(PREP_INCOMPLETE)
     segs = segments_for(book, chosen, prepared)
     chars = sum(len(s["text"]) for s in segs)
     write_script(book, segs, work / "script.txt")

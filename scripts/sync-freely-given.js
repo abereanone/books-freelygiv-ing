@@ -27,7 +27,8 @@
  *     Title, description, tags, year, dates and any other buttons are left
  *     alone. A book new to the site always gets `hidden: true` until the owner
  *     approves it (owner's decision 2026-11-26); updates to books already on
- *     the site go straight through.
+ *     the site go straight through. `audioReady` follows site.json's
+ *     "audioReady" (edition or book); without one a new book gets `false`.
  *   - records what it synced in data/freely-given-sync.json
  *
  * Each edition is checked first (files present, valid, in SHA256SUMS; title and
@@ -285,6 +286,11 @@ function editorReport(tag, report, general = [], { publish = false } = {}) {
     "say) goes up with only the buttons it has. `compare` gives What's New?. Per book: `title`,",
     "`author`. Every file named must be attached to the release and listed in `SHA256SUMS`.");
   L.push(...SETS_HELP);
+  L.push("", "## Audiobooks: ready for audio", "",
+    "The site makes an audiobook of a book only once it is marked ready for audio, so a book is never",
+    "recorded while its text may still change. To mark one, add `\"audioReady\": true` to the book (or to",
+    "one edition) in `site.json`; `false`, or leaving it out, means not yet. Send `true` only when the",
+    "wording is final: every later change to the text means re-recording those passages.");
   const text = L.join("\n") + "\n";
   mkdirSync(dirname(REPORT), { recursive: true });
   writeFileSync(REPORT, text);
@@ -513,6 +519,17 @@ async function main() {
     }
     // every new book stays hidden until the owner approves it (owner, 2026-11-26)
 
+    // ready for an audiobook: Courtney's "audioReady" (on the edition or the book) is copied
+    // as given; without one a new book starts not ready and an existing value is kept.
+    // The nightly audiobook run records only books with audioReady: true (owner, 2026-12-02).
+    const audioReady = ed.audioReady ?? book.audioReady;
+    if (typeof audioReady === "boolean") {
+      if (b.get("audioReady") !== audioReady) r.audioChange = audioReady;
+      b.set("audioReady", audioReady);
+    } else if (!b.has("audioReady")) b.set("audioReady", false);
+    if (audioReady !== undefined && typeof audioReady !== "boolean")
+      r.warnings.push(`"audioReady" is ${JSON.stringify(audioReady)}; use true or false`);
+
     const want = {
       htmlBook: reader && button("htmlBook", "Read Online", "Read", page(`${slug}.html`)),
       whatsNew: compare && button("whatsNew", "What's New?", "Compare", page(`${slug}-whats-new.html`)),
@@ -587,6 +604,7 @@ async function main() {
       for (const k of r.kept) console.log(`  ${k}`);
       if (r.others.length) console.log(`  other buttons left as they are: ${r.others.join(", ")}`);
       if (r.note) console.log(`  NOTE from the editor: ${r.note}`);
+      if (r.audioChange !== undefined) console.log(`  AUDIO: audioReady now ${r.audioChange}`);
     }
     for (const w of r.warnings) console.log(`  CHECK: ${w}`);
   }

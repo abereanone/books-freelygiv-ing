@@ -17,6 +17,7 @@
 
     Published by Betheden Ministries.
   license: CC0
+  audioReady: false
   path: /static/books/the-divine-name
   cover: cover.jpg
   mediaTypes:

@@ -5,7 +5,8 @@
 
 Tonight's budget = (characters left this month - 5% reserve) / nights until the reset, so
 the month's allowance is used evenly and never overrun. Books are taken from queue.yaml in
-order; a book that finishes is checked, built, and added to READY.md for listening.
+order, skipping any not marked `audioReady: true` in its book.yaml (or still hidden); a book
+that finishes is checked, built, and added to READY.md for listening.
 Everything is resumable: audio is cached per paragraph, so a missed night loses nothing.
 Writes PROBLEMS.md only when something fails.
 """
@@ -23,10 +24,11 @@ import yaml
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(ROOT))
-from ab import tts  # noqa: E402
+from ab import sources, tts  # noqa: E402
 
 RESERVE = 0.05
 MIN_NIGHT = 2_000
+PREP_INCOMPLETE = 3                              # make_audiobook.py's exit code when prep is unfinished
 RATIO_FILE = ROOT / "credits_per_char.json"   # measured each night; ElevenLabs bills credits, not chars
 
 
@@ -57,7 +59,9 @@ def make(slug: str, book: dict, defaults: dict, *extra: str) -> int:
     if voice:
         cmd += ["--voice", voice]
     r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if r.returncode:
+    if r.returncode == PREP_INCOMPLETE:
+        log(f"{slug}: narration prep not finished (Claude limit?); nothing recorded, same book next run")
+    elif r.returncode:
         problem(f"{slug}: make_audiobook {' '.join(extra)} failed\n  {r.stderr.strip()[-600:]}")
     return r.returncode
 
@@ -130,12 +134,33 @@ def tts_log_lines() -> list[str]:
     return lines
 
 
+def not_ready(slug: str) -> str:
+    """Why a queued book may not be recorded yet ("" when it may). Only books marked
+    `audioReady: true` in book.yaml are recorded (Michael marks his own; Courtney's come
+    from his release's site.json), and never a book still hidden on the site."""
+    try:
+        meta = sources.book_yaml(slug)
+    except OSError:
+        return "no book.yaml"
+    if meta.get("audioReady") is not True:
+        return "not marked audioReady in book.yaml"
+    if meta.get("hidden"):
+        return "hidden on the site"
+    return ""
+
+
 def run(books: list, defaults: dict, budget: int, dry_run: bool) -> None:
     (ROOT / "work" / "_night_chars.jsonl").unlink(missing_ok=True)
+    ready_file = ROOT / "READY.md"
+    ready = ready_file.read_text(encoding="utf-8") if ready_file.exists() else ""
     for item in books:
         slug = item["slug"] if isinstance(item, dict) else item
         book = item if isinstance(item, dict) else {}
-        if (ROOT / "out" / slug / "audio.json").exists():
+        if (ROOT / "out" / slug / "audio.json").exists() or f"**{slug}**" in ready:
+            continue                                 # published, or built and waiting for a listen
+        why = not_ready(slug)
+        if why:
+            log(f"{slug}: skipped, {why}")
             continue
         if dry_run:
             log(f"would work on {slug}")
@@ -169,7 +194,7 @@ def run(books: list, defaults: dict, budget: int, dry_run: bool) -> None:
         budget -= max(0, made)                       # what this book took tonight
         if budget < MIN_NIGHT:
             return
-    log("queue is empty")
+    log("nothing left in the queue that is marked audioReady")
 
 
 if __name__ == "__main__":

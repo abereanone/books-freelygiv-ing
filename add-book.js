@@ -150,6 +150,7 @@ ${creditsYaml}
   description: >
     ${description}
   license: ${license}
+  audioReady: false
   path: ${basePath}
   cover: cover.jpg
   mediaTypes:

@@ -29,6 +29,7 @@
 
     Written by Andrew Case with contributions from Conley Owens, Michael Coughlin, and Jon Here. Published by Selling Jesus and dedicated to the public domain.
   license: CC0
+  audioReady: false
   path: /static/books/gods-word-is-not-bound
   cover: cover.jpg
   mediaTypes:

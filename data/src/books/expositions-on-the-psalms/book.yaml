@@ -11,6 +11,7 @@
   description: |
     A public-domain digital edition of St. Augustine's expositions on the Psalms, gathering his extended theological and pastoral reflections on the Psalter.
   license: Public Domain
+  audioReady: false
   path: /static/books/expositions-on-the-psalms
   cover: cover.jpg
   mediaTypes:
