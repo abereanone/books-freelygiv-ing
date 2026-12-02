@@ -1,0 +1,167 @@
+{
+ "slug": "our-sin-his-mercy-childrens-devotions",
+ "title": "Our Sin, His Mercy: Children's Devotions",
+ "author": "Joe Conkle",
+ "lang": "en",
+ "source": "OurSinHisMercyChildrensDevotions.pdf",
+ "engine": "elevenlabs|eleven_turbo_v2_5|nmXO1zDz1r1Tojkd4D80|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.5}",
+ "duration": 1654.41,
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Dedication",
+   "file": "01-dedication.mp3",
+   "duration": 29.95,
+   "bytes": 240270
+  },
+  {
+   "n": 2,
+   "title": "Mission Statement",
+   "file": "02-mission-statement.mp3",
+   "duration": 14.2,
+   "bytes": 114262
+  },
+  {
+   "n": 3,
+   "title": "To Parents and Teachers",
+   "file": "03-to-parents-and-teachers.mp3",
+   "duration": 68.96,
+   "bytes": 552290
+  },
+  {
+   "n": 4,
+   "title": "A Note for Children",
+   "file": "04-a-note-for-children.mp3",
+   "duration": 65.6,
+   "bytes": 525536
+  },
+  {
+   "n": 5,
+   "title": "1. Not Loving God as We Should",
+   "file": "05-1-not-loving-god-as-we-should.mp3",
+   "duration": 83.04,
+   "bytes": 664937
+  },
+  {
+   "n": 6,
+   "title": "2. Forgetting to Thank God",
+   "file": "06-2-forgetting-to-thank-god.mp3",
+   "duration": 83.89,
+   "bytes": 671829
+  },
+  {
+   "n": 7,
+   "title": "3. Not Praying Like We Should",
+   "file": "07-3-not-praying-like-we-should.mp3",
+   "duration": 88.86,
+   "bytes": 711538
+  },
+  {
+   "n": 8,
+   "title": "4. Not Listening to God’s Word",
+   "file": "08-4-not-listening-to-gods-word.mp3",
+   "duration": 78.32,
+   "bytes": 627353
+  },
+  {
+   "n": 9,
+   "title": "5. Being Afraid Instead of Trusting God",
+   "file": "09-5-being-afraid-instead-of-trusting-god.mp3",
+   "duration": 87.75,
+   "bytes": 702771
+  },
+  {
+   "n": 10,
+   "title": "6. Not Obeying Our Parents",
+   "file": "10-6-not-obeying-our-parents.mp3",
+   "duration": 73.28,
+   "bytes": 586984
+  },
+  {
+   "n": 11,
+   "title": "7. Being Lazy About Doing What Is Right",
+   "file": "11-7-being-lazy-about-doing-what-is-right.mp3",
+   "duration": 90.72,
+   "bytes": 726387
+  },
+  {
+   "n": 12,
+   "title": "8. Being Impatient While Waiting",
+   "file": "12-8-being-impatient-while-waiting.mp3",
+   "duration": 97.77,
+   "bytes": 782804
+  },
+  {
+   "n": 13,
+   "title": "9. Getting Angry Too Quickly",
+   "file": "13-9-getting-angry-too-quickly.mp3",
+   "duration": 78.88,
+   "bytes": 631708
+  },
+  {
+   "n": 14,
+   "title": "10. Being Selfish Instead of Sharing",
+   "file": "14-10-being-selfish-instead-of-sharing.mp3",
+   "duration": 84.2,
+   "bytes": 674348
+  },
+  {
+   "n": 15,
+   "title": "11. Being Unkind to Brothers and Sisters",
+   "file": "15-11-being-unkind-to-brothers-and-sisters.mp3",
+   "duration": 98.42,
+   "bytes": 788037
+  },
+  {
+   "n": 16,
+   "title": "12. Not Telling the Truth",
+   "file": "16-12-not-telling-the-truth.mp3",
+   "duration": 105.34,
+   "bytes": 843401
+  },
+  {
+   "n": 17,
+   "title": "13. Wanting What Others Have",
+   "file": "17-13-wanting-what-others-have.mp3",
+   "duration": 106.69,
+   "bytes": 854271
+  },
+  {
+   "n": 18,
+   "title": "14. Being Proud Instead of Humble",
+   "file": "18-14-being-proud-instead-of-humble.mp3",
+   "duration": 97.15,
+   "bytes": 777999
+  },
+  {
+   "n": 19,
+   "title": "15. Giving Up When Following Jesus Is Hard",
+   "file": "19-15-giving-up-when-following-jesus-is-hard.mp3",
+   "duration": 88.72,
+   "bytes": 710507
+  },
+  {
+   "n": 20,
+   "title": "16. Not Saying Sorry When We Sin",
+   "file": "20-16-not-saying-sorry-when-we-sin.mp3",
+   "duration": 90.81,
+   "bytes": 727216
+  },
+  {
+   "n": 21,
+   "title": "Remember This",
+   "file": "21-remember-this.mp3",
+   "duration": 41.86,
+   "bytes": 335569
+  }
+ ],
+ "m4b": {
+  "file": "our-sin-his-mercy-childrens-devotions.m4b",
+  "bytes": 12789872,
+  "duration": 1654.5
+ },
+ "base": "https://files.books.freelygiv.ing/our-sin-his-mercy-childrens-devotions/audio/",
+ "art": "podcast.jpg",
+ "published": true,
+ "publishedAt": "2026-12-02T15:54:35Z"
+}

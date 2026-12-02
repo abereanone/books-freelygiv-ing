@@ -5,6 +5,7 @@
       role: author
     - person: michael-coughlin
       prepared: true
+      audioPrepared: true
   year: 2026
   addedDate: 2026-11-13
   pages: 48
@@ -35,3 +36,8 @@
       sources:
         - name: Download
           url: https://files.books.freelygiv.ing/our-sin-his-mercy-childrens-devotions/print-ready.zip
+    - type: audiobook
+      label: Audiobook
+      sources:
+        - name: Listen (MP3)
+          url: /audio/our-sin-his-mercy-childrens-devotions/
