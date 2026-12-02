@@ -86,6 +86,46 @@ def captions(chapters: list, timeline: dict, segs: dict) -> list:
     return cues
 
 
+def pdf_pictures(slug: str, chapters: list, yt: Path) -> dict:
+    """{chapter n: PNG} for books whose books/SLUG.yaml says `youtube: {pictures: pdf}`.
+    Each chapter gets the illustrated page that follows the page where its title is printed
+    (within two pages): the illustration with whatever is printed around it (a memory verse),
+    cropped to the content. Chapters without one keep the cover."""
+    if (sources.overrides(slug).get("youtube") or {}).get("pictures") != "pdf":
+        return {}
+    import fitz
+    pdf = next((sources.BOOKS / slug / "content").glob("*.pdf"))
+    doc = fitz.open(pdf)
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()  # noqa: E731
+    texts = [norm(p.get_text()) for p in doc]
+    out = {}
+    for c in chapters:
+        title = norm(re.sub(r"^\d+\.\s*", "", c["title"]))
+        if not title:
+            continue
+        # the chapter's own page: its title near the top (not in a contents list), no picture
+        # (the last such page, so a contents page that lists it near the top doesn't win)
+        at = max((i for i, t in enumerate(texts) if -1 < t.find(title) < 80 and not doc[i].get_images()), default=None)
+        if at is None:
+            continue
+        pic = next((j for j in range(at + 1, min(at + 3, len(doc))) if doc[j].get_images()), None)
+        if pic is None:
+            continue
+        page = doc[pic]
+        rects = [page.get_image_bbox(img) for img in page.get_images(full=True)]
+        rects += [fitz.Rect(b[:4]) for b in page.get_text("blocks") if b[4].strip() and not b[4].strip().isdigit()]
+        rects += [d["rect"] for d in page.get_drawings() if d["rect"].width < page.rect.width * 0.95]
+        box = rects[0]
+        for r in rects[1:]:
+            box |= r
+        box = (box + (-8, -8, 8, 8)) & page.rect
+        png = yt / "_cards" / f"pic-{c['n']:04d}.png"
+        png.parent.mkdir(parents=True, exist_ok=True)
+        page.get_pixmap(dpi=220, clip=box).save(png)
+        out[c["n"]] = png
+    return out
+
+
 def main() -> None:
     slug = sys.argv[1]
     out = ROOT / "out" / slug
@@ -98,14 +138,14 @@ def main() -> None:
     segs = {s["id"]: s["text"] for s in json.loads((ROOT / "work" / slug / "segments.json").read_text(encoding="utf-8"))}
     lang = m.get("lang", "en")
     parts = parts_of(m["chapters"])
+    pictures = pdf_pictures(slug, m["chapters"], yt)
 
     for pi, chs in enumerate(parts, 1):
         title = m["title"] + (f" (Part {pi} of {len(parts)})" if len(parts) > 1 else "") + (" (Audiobook)" if lang == "en" else " (Audiolibro)")
         cards, concat = [], []
         for c in chs:
             png = yt / "_cards" / f"{c['n']:04d}.png"
-            if not png.exists():
-                art.frame(cover, png, m["title"], m["author"], c["title"])
+            art.frame(pictures.get(c["n"], cover), png, m["title"], m["author"], c["title"])
             cards.append(png)
             concat.append(f"file '{png.as_posix()}'\nduration {c['duration']:.3f}\n")
         concat.append(f"file '{cards[-1].as_posix()}'\n")  # concat demuxer needs the last file twice

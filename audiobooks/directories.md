@@ -20,4 +20,6 @@ Where to submit:
 
 | Book | Apple | Spotify | Amazon | Podcast Index |
 |---|---|---|---|---|
-| on-the-election-of-infants | | [2026-12-02](https://open.spotify.com/show/7AJu1QTZ7Esw6YGs6tRkzp) | | |
+| on-the-election-of-infants | 2026-12-02 (in review; channel Freely Given Books) | [2026-12-02](https://open.spotify.com/show/7AJu1QTZ7Esw6YGs6tRkzp) | 2026-12-02 | 2026-12-02 |
+
+Apple channel "Freely Given Books": logo `channel/channel-logo-3000x750.png` (transparent), icon `channel/channel-icon-3000x3000.png`, background #1B2A33; sources `channel/*.html`.

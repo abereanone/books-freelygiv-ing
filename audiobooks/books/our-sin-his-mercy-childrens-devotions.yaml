@@ -2,3 +2,5 @@
 source: pdf
 pdf:
   skip_pages: [1, 2, 7]
+youtube:
+  pictures: pdf   # each devotion shows its facing illustration and memory verse
