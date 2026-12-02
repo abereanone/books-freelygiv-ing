@@ -2,7 +2,7 @@
 
     python audiobooks/publish.py SLUG --local      # dev preview: files under public/, not on R2, not live
     python audiobooks/publish.py SLUG              # R2 upload, manifest published, Audiobook button
-    python audiobooks/publish.py SLUG --links-only --youtube URL --spotify URL   # add links to the button later
+    python audiobooks/publish.py SLUG --links-only --youtube URL --spotify URL --apple URL --amazon URL   # add links to the button later
 
 Run only after the book has been heard and passed. The real publish:
   1. makes out/SLUG/podcast.jpg (square art) if missing,
@@ -32,7 +32,7 @@ from ab import art, sources  # noqa: E402
 
 R2_BASE = "https://files.books.freelygiv.ing"
 LABELS = {"en": ("Audiobook", "Listen (MP3)", "YouTube"), "es": ("Audiolibro", "Escuchar (MP3)", "YouTube")}
-LINKS = ("YouTube", "Spotify")   # outside sources on the Audiobook button, in this order
+LINKS = ("YouTube", "Spotify", "Apple Podcasts", "Amazon Music")   # outside sources on the Audiobook button, in this order
 
 
 def square_art(slug: str, out: Path, lang: str) -> Path:
@@ -66,7 +66,7 @@ def set_button(slug: str, lang: str, links: dict | None = None) -> None:
     for name in LINKS:
         url = (links or {}).get(name)
         if not url:
-            m = re.search(rf"- name: {name}\n\s+url: (\S+)", text)
+            m = re.search(rf"- name: {re.escape(name)}\n\s+url: (\S+)", text)
             url = m.group(1).strip('"') if m else None
         if url:
             srcs.append((name, url))
@@ -130,13 +130,15 @@ def main() -> None:
     ap.add_argument("--local", action="store_true", help="dev preview from public/static/audio/, not live")
     ap.add_argument("--youtube", help="YouTube video or playlist URL for the button")
     ap.add_argument("--spotify", help="Spotify show URL for the button")
-    ap.add_argument("--links-only", action="store_true", help="only update the button's YouTube/Spotify links")
+    ap.add_argument("--apple", help="Apple Podcasts show URL for the button")
+    ap.add_argument("--amazon", help="Amazon Music show URL for the button")
+    ap.add_argument("--links-only", action="store_true", help="only update the button's outside links")
     ap.add_argument("--force", action="store_true", help="re-upload files already on R2")
     ap.add_argument("--preparer", help="person.yaml slug credited with the audiobook (default: queue.yaml defaults.preparer)")
     a = ap.parse_args()
     if a.links_only:
         lang = json.loads((sources.BOOKS / a.slug / "audio.json").read_text(encoding="utf-8")).get("lang", "en")
-        set_button(a.slug, lang, {"YouTube": a.youtube, "Spotify": a.spotify})
+        set_button(a.slug, lang, {"YouTube": a.youtube, "Spotify": a.spotify, "Apple Podcasts": a.apple, "Amazon Music": a.amazon})
         print(f"{a.slug}: Audiobook button links updated in book.yaml. Commit, then ask before pushing.")
         return
     out = ROOT / "out" / a.slug
@@ -160,7 +162,7 @@ def main() -> None:
     if r.returncode:
         raise SystemExit("upload failed; nothing on the site changed")
     write_manifest(a.slug, out, f"{R2_BASE}/{a.slug}/audio/", published=True)
-    set_button(a.slug, lang, {"YouTube": a.youtube, "Spotify": a.spotify})
+    set_button(a.slug, lang, {"YouTube": a.youtube, "Spotify": a.spotify, "Apple Podcasts": a.apple, "Amazon Music": a.amazon})
     queue = yaml.safe_load((ROOT / "queue.yaml").read_text(encoding="utf-8")) or {}
     preparer = a.preparer or (queue.get("defaults") or {}).get("preparer")
     if preparer:
