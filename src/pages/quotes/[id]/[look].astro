@@ -1,10 +1,13 @@
 ---
 // /quotes/<id>/<dark|light|solid>/: the same page showing one look, so a shared link's preview
 // is that exact card. Canonical points at /quotes/<id>/; left out of the sitemap.
+// Only `astro dev` renders these: `npm run build` copies them from the main pages with
+// scripts/quote-looks.mjs, which saves most of the build's time (2026-12-02).
 import QuotePage from '../../../components/QuotePage.astro';
 import { getQuotes } from '../../../lib/data.js';
 
 export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
   const all = getQuotes();
   return all.flatMap((q: any, i: number) => ['dark', 'light', 'solid'].map((look) => ({
     params: { id: q.id, look },
