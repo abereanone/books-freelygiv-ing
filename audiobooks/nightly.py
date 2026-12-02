@@ -27,6 +27,14 @@ from ab import tts  # noqa: E402
 
 RESERVE = 0.05
 MIN_NIGHT = 2_000
+RATIO_FILE = ROOT / "credits_per_char.json"   # measured each night; ElevenLabs bills credits, not chars
+
+
+def credits_per_char() -> float:
+    try:
+        return json.loads(RATIO_FILE.read_text(encoding="utf-8"))["ratio"]
+    except (OSError, ValueError, KeyError):
+        return 0.5                               # cautious until a night has been measured
 
 
 def log(msg: str) -> None:
@@ -62,7 +70,25 @@ def status(slug: str) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--budget", type=int, help="characters to spend now instead of tonight's share")
     a = ap.parse_args()
+    lock = ROOT / "work" / "_nightly.lock"
+    if lock.exists() and not a.dry_run:
+        pid = lock.read_text().strip()
+        alive = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
+        if pid and pid in alive:
+            log(f"another run (pid {pid}) is still going; stopping")
+            return
+    if not a.dry_run:
+        lock.write_text(str(__import__("os").getpid()))
+    try:
+        night(a)
+    finally:
+        if not a.dry_run:
+            lock.unlink(missing_ok=True)
+
+
+def night(a) -> None:
     q = yaml.safe_load((ROOT / "queue.yaml").read_text(encoding="utf-8"))
     defaults, books = q.get("defaults", {}), q["books"]
 
@@ -70,23 +96,57 @@ def main() -> None:
     acct = el.remaining()
     left = acct["limit"] - acct["used"]
     nights = max(1, round(((acct["reset_unix"] or time.time() + 30 * 86400) - time.time()) / 86400))
-    budget = int((left - RESERVE * acct["limit"]) / nights)
-    log(f"ElevenLabs: {left:,} of {acct['limit']:,} chars left, {nights} nights to reset; tonight {budget:,}")
+    ratio = credits_per_char()
+    budget = int((left - RESERVE * acct["limit"]) / nights / ratio)
+    if a.budget:
+        budget = min(a.budget, int((left - RESERVE * acct["limit"]) / ratio))
+    log(f"ElevenLabs: {left:,} of {acct['limit']:,} credits left, {nights} nights to reset; "
+        f"this run {budget:,} chars at {ratio:.2f} credits/char")
     if budget < MIN_NIGHT:
         log("budget too small tonight; stopping")
         return
 
+    try:
+        run(books, defaults, budget, a.dry_run)
+    finally:
+        if not a.dry_run:
+            measure(el, acct["used"])
+
+
+def measure(el, used_before: int) -> None:
+    """Record tonight's credits per character so tomorrow's budget is right."""
+    made = sum(json.loads(l)["chars"] for l in tts_log_lines())
+    spent = el.remaining()["used"] - used_before
+    if made > 5_000 and spent > 0:
+        ratio = round(spent / made, 3)
+        RATIO_FILE.write_text(json.dumps({"ratio": ratio, "measured": time.strftime("%Y-%m-%d")}), encoding="utf-8")
+        log(f"measured {spent:,} credits for {made:,} new chars = {ratio} credits/char")
+
+
+def tts_log_lines() -> list[str]:
+    f = ROOT / "work" / "_night_chars.jsonl"
+    lines = f.read_text(encoding="utf-8").splitlines() if f.exists() else []
+    f.unlink(missing_ok=True)
+    return lines
+
+
+def run(books: list, defaults: dict, budget: int, dry_run: bool) -> None:
+    (ROOT / "work" / "_night_chars.jsonl").unlink(missing_ok=True)
     for item in books:
         slug = item["slug"] if isinstance(item, dict) else item
         book = item if isinstance(item, dict) else {}
         if (ROOT / "out" / slug / "audio.json").exists():
             continue
-        if a.dry_run:
+        if dry_run:
             log(f"would work on {slug}")
             return
+        before = status(slug).get("missing_chars")
         if make(slug, book, defaults, "--stage", "tts", "--max-chars", str(budget)):
             return
         st = status(slug)
+        made = (before if before is not None else st.get("chars", 0)) - st.get("missing_chars", 0)
+        with (ROOT / "work" / "_night_chars.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"slug": slug, "chars": max(0, made)}) + "\n")
         done_chars = st.get("chars", 0) - st.get("missing_chars", 0)
         log(f"{slug}: {done_chars:,} of {st.get('chars', 0):,} chars have audio")
         if st.get("missing_segments"):
@@ -103,7 +163,7 @@ def main() -> None:
                     f"YouTube kit in out/{slug}/youtube/. "
                     f"Flagged segments: audiobooks/work/{slug}/check.json\n")
         log(f"{slug}: finished and added to READY.md")
-        budget -= st.get("chars", 0)                 # approximate: what this book took tonight
+        budget -= max(0, made)                       # what this book took tonight
         if budget < MIN_NIGHT:
             return
     log("queue is empty")

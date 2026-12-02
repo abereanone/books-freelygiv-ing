@@ -57,7 +57,10 @@ The site side: `src/pages/audio/[slug]/index.astro` (player) and `feed.xml.ts` (
 fed by `getAudiobooks()` in `src/lib/data.js` from `data/src/books/SLUG/audio.json`. Square
 podcast art comes from `ab/art.py`. Directory submissions are tracked in `directories.md`.
 
-## Not done yet
+## Nightly
 
-- ElevenLabs path is written but untested (waiting on the account).
-- Nightly task not scheduled yet (waits on ElevenLabs).
+Windows task "BFG Audiobooks Nightly" (01:00 daily, from 2026-12-02) runs `nightly.py`. ElevenLabs
+bills credits, not characters: each run measures credits per character into
+`credits_per_char.json` and sizes the next night's budget by it. `nightly.py --budget N` spends N
+characters now instead of tonight's share. A lock (`work/_nightly.lock`) stops two runs
+overlapping. Finished books go to `READY.md` to be heard; failures to `PROBLEMS.md`.
