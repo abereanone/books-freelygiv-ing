@@ -49,3 +49,8 @@
       sources:
         - name: Download
           url: https://files.books.freelygiv.ing/on-the-election-of-infants/print-ready.zip
+    - type: audiobook
+      label: Audiobook
+      sources:
+        - name: Listen (MP3)
+          url: /audio/on-the-election-of-infants/

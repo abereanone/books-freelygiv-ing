@@ -116,7 +116,7 @@ After the one submission, each app picks up new chapters by itself. About 50 boo
 
 ## 9. To put in place before recording starts
 
-- **ElevenLabs:** Impact Program approval; usage-based billing off; API key in `.env`.
+- **ElevenLabs:** account created 2026-12-01; Impact Program approval; usage-based billing off; API key in `.env`.
 - **Voices:** designed voice(s); Michael's clone (optional); Joe's clone (Joe's yes, recordings, verification).
 - **Square artwork:** podcast directories need square art (1400–3000 px); the covers are portrait. One generated square card per book (cover on a background, like the OG cards).
 - **Feed details:** owner email (Apple and Amazon verify ownership by emailing the address in the feed, and it is public): a new address just for the books, forwarded to Michael (decided 2026-12-01). Category Religion & Spirituality › Christianity. Every description says "Narrated by an AI voice (ElevenLabs)".
@@ -130,5 +130,6 @@ After the one submission, each app picks up new chapters by itself. About 50 boo
 
 - Done 2026-12-01: text in, speech prep, Whisper check, assembly, nightly runner; Election end to end on Kokoro.
 - Done 2026-12-01: `/audio/<slug>/` player, per-book feeds, square art, `publish.py` (R2 + manifest + button), `youtube.py` kit, `directories.md`, M4B downloads in site-stats. Tested on Election (dev preview and a production build; not published).
-- Still needs Michael: the feed email address, the new YouTube channel, the directory accounts.
+- Done 2026-12-01: ElevenLabs account created; feed email books@freelygiv.ing (in `src/lib/data.js`, Cloudflare Email Routing forwards it).
+- Still needs Michael: the API key in `.env`, the new YouTube channel, the directory accounts.
 - When access comes: design voices, pick by ear on book 1, start the nightly task.
