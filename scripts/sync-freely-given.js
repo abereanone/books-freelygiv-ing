@@ -516,7 +516,7 @@ async function main() {
     const want = {
       htmlBook: reader && button("htmlBook", "Read Online", "Read", page(`${slug}.html`)),
       whatsNew: compare && button("whatsNew", "What's New?", "Compare", page(`${slug}-whats-new.html`)),
-      printBook: ed.lulu && button("printBook", "Book", "Lulu", ed.lulu),
+      printBook: ed.lulu && button("printBook", "Order Print", "Lulu", ed.lulu),
       eBook: epub && button("eBook", "eBook", "Download", r2(`${slug}.epub`)),
       pdfBook: button("pdfBook", "PDF", "Download", r2(`${slug}.pdf`)),
       printReady: button("printReady", "Print Ready", "Download", r2("print-ready.zip")),

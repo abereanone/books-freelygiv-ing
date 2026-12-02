@@ -31,7 +31,7 @@
         - name: Download
           url: https://files.books.freelygiv.ing/a-treatise-on-the-preparation-and-delivery-of-sermons/PreparationAndDeliveryOfSermons.pdf
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: "https://www.lulu.com/shop/john-a-broadus-and-michael-coughlin/a-treatise-on-the-preparation-and-delivery-of-sermons/paperback/product-je7rv2g.html"

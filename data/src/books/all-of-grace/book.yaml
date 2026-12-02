@@ -29,7 +29,7 @@
         - name: Compare
           url: /static/books/all-of-grace/all-of-grace-whats-new.html
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: https://www.lulu.com/shop/charles-spurgeon/all-of-grace/paperback/product-q6dwn5w.html

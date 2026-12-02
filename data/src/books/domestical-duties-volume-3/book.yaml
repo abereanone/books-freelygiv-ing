@@ -38,7 +38,7 @@
         - name: Compare
           url: /static/books/domestical-duties-volume-3/domestical-duties-volume-3-whats-new.html
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: https://www.lulu.com/shop/william-gouge/domestical-duties-volume-3/paperback/product-p6mvre9.html

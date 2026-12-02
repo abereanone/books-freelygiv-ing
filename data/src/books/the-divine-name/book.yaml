@@ -48,7 +48,7 @@
         - name: Download
           url: https://files.books.freelygiv.ing/the-divine-name/the-divine-name.docx
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Amazon
           url: https://www.amazon.com/dp/B0G2BHK9WJ

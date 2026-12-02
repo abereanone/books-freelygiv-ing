@@ -31,7 +31,7 @@
         - name: Compare
           url: /static/books/grace-abounding/grace-abounding-whats-new.html
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: https://www.lulu.com/shop/john-bunyan/grace-abounding-to-the-chief-of-sinners/paperback/product-p6mpygr.html

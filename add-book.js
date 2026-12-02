@@ -123,7 +123,7 @@ function buildBookYaml({
 
   if (formats.includes("Print/Amazon")) {
     mediaTypeEntries.push(`    - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Amazon
           url: ""`);

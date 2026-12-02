@@ -49,7 +49,7 @@
         - name: Descargar
           url: https://files.books.freelygiv.ing/el-nombre-divino/el-nombre-divino.docx
     - type: printBook
-      label: Libro
+      label: Pedir impreso
       sources:
         - name: Amazon
           url: https://www.amazon.com/dp/B0GRQW21R1

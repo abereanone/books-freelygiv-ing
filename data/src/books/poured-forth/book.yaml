@@ -15,7 +15,7 @@
   cover: cover.jpg
   mediaTypes:
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Amazon
           url: https://www.amazon.com/dp/B0FQBT2DMH/

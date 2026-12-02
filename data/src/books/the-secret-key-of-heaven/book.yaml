@@ -35,7 +35,7 @@
         - name: Compare
           url: /static/books/the-secret-key-of-heaven/the-secret-key-of-heaven-whats-new.html
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: https://www.lulu.com/shop/thomas-brooks-and-courtney-hicks/the-secret-key-of-heaven/paperback/product-65dnrmr.html

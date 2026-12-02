@@ -26,7 +26,7 @@
         - name: Download
           url: https://files.books.freelygiv.ing/our-sin-his-mercy-childrens-devotions/OurSinHisMercyChildrensDevotions.pdf
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: https://www.lulu.com/shop/joe-conkle-and-michael-coughlin/our-sin-his-mercy/hardcover/product-45g8jvk.html

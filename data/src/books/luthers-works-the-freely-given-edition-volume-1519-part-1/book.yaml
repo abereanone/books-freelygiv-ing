@@ -17,7 +17,7 @@
   cover: cover.jpg
   mediaTypes:
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: https://www.lulu.com/shop/martin-luther-and-luke-smith/luthers-works-the-freely-given-edition-volume-1519-part-1/paperback/product-nvj4kz8.html

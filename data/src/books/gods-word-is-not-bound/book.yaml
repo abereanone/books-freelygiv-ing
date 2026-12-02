@@ -61,7 +61,7 @@
         - name: Selling Jesus
           url: https://sellingjesus.org/word-not-bound
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: https://www.lulu.com/shop/andrew-case-and-jon-here-and-conley-owens-and-jonathan-melin/gods-word-is-not-bound/paperback/product-gj4p7qj.html

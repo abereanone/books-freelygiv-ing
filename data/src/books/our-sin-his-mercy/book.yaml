@@ -38,7 +38,7 @@
         - name: Download
           url: https://files.books.freelygiv.ing/our-sin-his-mercy/OurSinHisMercy.pdf
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: OneMillionTracts
           url: "https://onemilliontracts-com.3dcartstores.com/Our-Sin-His-Mercy--Book_p_366.html"

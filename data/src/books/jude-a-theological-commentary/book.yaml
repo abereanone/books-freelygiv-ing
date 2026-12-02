@@ -19,7 +19,7 @@
   spine: spine.jpg
   mediaTypes:
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: https://www.lulu.com/shop/shelby-pritchard/jude-a-theological-commentary/paperback/product-95egn9k.html?q=shelby+pritchard&page=1&pageSize=4

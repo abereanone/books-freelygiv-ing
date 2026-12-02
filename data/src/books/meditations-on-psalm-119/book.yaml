@@ -31,7 +31,7 @@
         - name: Download
           url: https://files.books.freelygiv.ing/meditations-on-psalm-119/MeditationsOnPsalm119.pdf
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: "https://www.lulu.com/shop/michael-coughlin/meditations-on-psalm-119/paperback/product-zmj4wke.html"

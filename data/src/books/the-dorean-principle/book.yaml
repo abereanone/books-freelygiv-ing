@@ -24,7 +24,7 @@
         - name: Read
           url: https://thedoreanprinciple.org/
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: FirstLove
           url: https://thedoreanprinciple.org/order/

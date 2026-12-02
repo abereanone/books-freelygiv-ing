@@ -31,7 +31,7 @@
         - name: Download
           url: https://files.books.freelygiv.ing/a-token-for-mourners/ATokenForMourners.pdf
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: "https://www.lulu.com/shop/john-flavel-and-michael-coughlin/a-token-for-mourners/paperback/product-zmjg2w2.html"

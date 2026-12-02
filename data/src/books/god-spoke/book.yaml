@@ -17,7 +17,7 @@
   cover: cover.png
   mediaTypes:
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Amazon
           url: https://www.amazon.com/God-Spoke-Story-Bible-Today/dp/B0F8JH8HM9

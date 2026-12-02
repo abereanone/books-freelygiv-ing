@@ -31,7 +31,7 @@
         - name: Download
           url: https://files.books.freelygiv.ing/morning-and-evening/morning-and-evening.pdf
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: "https://www.lulu.com/shop/charles-spurgeon-and-michael-coughlin/morning-evening/paperback/product-zmjg2z2.html"

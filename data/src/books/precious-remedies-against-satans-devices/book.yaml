@@ -33,7 +33,7 @@
         - name: Compare
           url: /static/books/precious-remedies-against-satans-devices/precious-remedies-against-satans-devices-whats-new.html
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Lulu
           url: https://www.lulu.com/shop/thomas-brooks/precious-remedies-against-satans-devices/paperback/product-dy7vjp4.html

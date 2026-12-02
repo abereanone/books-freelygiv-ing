@@ -28,7 +28,7 @@
         - name: Download
           url: https://files.books.freelygiv.ing/these-five-anchors/these-five-anchors.pdf
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Amazon
           url: https://www.amazon.com/These-Five-Anchors-Discovering-Doctrines/dp/B0G5HVHLLD

@@ -29,7 +29,7 @@
   spine: spine.jpg
   mediaTypes:
     - type: printBook
-      label: Book
+      label: Order Print
       sources:
         - name: Free
           url: https://sellingjesus.org/book#get-a-printed-copy
