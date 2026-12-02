@@ -12,7 +12,7 @@
     - classic
   description: "Volume II of John Calvin's Institutes of the Christian Religion in Henry Beveridge's 1845 translation. Book Second: Of the Knowledge of God the Redeemer in Christ, as first manifested to the Fathers under the Law, and thereafter to us under the Gospel."
   license: CC0
-  audioReady: false
+  audio: not-ready
   path: /static/books/institutes-of-the-christian-religion-volume-2
   cover: cover.jpg
   backCover: back-cover.jpg

@@ -17,7 +17,7 @@
 
     Léelo, memorízalo y deja que obre en tu corazón.
   license: CC0
-  audioReady: false
+  audio: not-ready
   path: /static/books/meditaciones-sobre-el-salmo-119
   cover: cover.jpg
   backCover: back-cover.jpg

@@ -15,7 +15,7 @@
   description: |
     A modernized edition of a 1700 Anglican treatise on simony, with a foreword by Conley Owens. The Anatomy of Simon Magus examines the buying and selling of ecclesiastical office and its consequences for the church.
   license: CC0
-  audioReady: false
+  audio: not-ready
   path: /static/books/the-anatomy-of-simon-magus
   cover: cover.jpg
   backCover: back-cover.jpg

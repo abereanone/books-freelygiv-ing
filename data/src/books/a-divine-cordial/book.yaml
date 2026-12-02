@@ -12,7 +12,7 @@
     - classic
   description: 'Watson on Romans 8:28, "All things work together for good to them that love God": the comfort of that promise for believers under every kind of trouble.'
   license: CC0
-  audioReady: false
+  audio: not-ready
   path: /static/books/a-divine-cordial
   cover: cover.jpg
   mediaTypes:

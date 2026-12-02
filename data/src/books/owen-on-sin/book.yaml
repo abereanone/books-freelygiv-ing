@@ -12,7 +12,7 @@
     - classic
   description: "Two of John Owen's classic works on sin in one paperback: Of Temptation (1658) and The Mortification of Sin (1656). Each is also on this site on its own, with an eBook and a Read Online version."
   license: CC0
-  audioReady: false
+  audio: not-ready
   path: /static/books/owen-on-sin
   cover: cover.jpg
   backCover: back-cover.jpg

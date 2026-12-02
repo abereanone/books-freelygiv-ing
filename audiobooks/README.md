@@ -10,8 +10,9 @@ python audiobooks/make_audiobook.py SLUG --chapters 1-2   # a sample
 python audiobooks/make_audiobook.py SLUG --engine elevenlabs --voice VOICE_ID
 ```
 
-The nightly run (`nightly.py`) records queue.yaml's books in order, but only those marked
-`audioReady: true` in book.yaml and not hidden; everything else is skipped (see CLAUDE.md).
+The nightly run (`nightly.py`) records queue.yaml's books in order, but only those with
+`audio: ready` in book.yaml, not hidden, and with their own voice in the queue (see CLAUDE.md).
+`python audiobooks/status.py` shows where every book stands.
 Narration prep tries each Claude sign-in in turn (`~/.claude`, then `~/.claude-alt*`) and moves
 on at a usage limit; a book is not recorded until its prep is complete.
 

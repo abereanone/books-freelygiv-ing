@@ -147,11 +147,13 @@ sitemap, and the OG montages — while leaving the YAML intact. The filter lives
 `getBooks()` (`src/lib/data.js`), so nothing can leak a hidden book. Remove the line to
 bring it back.
 
-`audioReady` (every book.yaml, 2026-12-02): the nightly audiobook run (`audiobooks/nightly.py`)
-records only books with `audioReady: true` that are not hidden. Every book starts `false`; the
-owner flips his own, and Courtney's come from `"audioReady"` in his release's site.json (copied by
-`npm run sync:fgb`). It means "may be recorded", not "has audio": that is `audio.json` beside
-book.yaml once published, or a line in `audiobooks/READY.md` while it waits for a listen.
+`audio:` (every book.yaml, 2026-12-02) is the book's audiobook status: `not-ready` (default; text
+may still change), `ready` (text final), `recorded` (built, waiting for the owner's listen in
+`audiobooks/READY.md`; set by nightly.py), `published` (ours, live; set by publish.py), `external`
+(links someone else's audiobook). The nightly run records a book only when it is `ready`, not hidden,
+AND in `audiobooks/queue.yaml` with its own voice: the queue entry is the owner's yes and voice
+choice. Courtney's `"audioReady"` in site.json moves his books between not-ready and ready only
+(`npm run sync:fgb`). `python audiobooks/status.py` lists every book by status.
 
 `mediaTypes` entries are `{ type, label, sources: [{ name, url }] }`. The `type` values in
 actual use are `htmlBook`, `pdfBook`, `eBook` (epub), `mobi`, `printBook`, `printReady`,

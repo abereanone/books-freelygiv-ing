@@ -19,7 +19,7 @@
 
     Set from Thomas Brooks's The Privy Key of Heaven (1665) and lightly modernized.
   license: CC0
-  audioReady: false
+  audio: not-ready
   path: /static/books/the-secret-key-of-heaven
   cover: cover.jpg
   backCover: back-cover.jpg

@@ -15,7 +15,7 @@
 
     The online edition has a Today button that jumps to the current day's reading. To land there every time, bookmark the reader with ?today=y on the end of the address.
   license: CC0
-  audioReady: false
+  audio: not-ready
   path: /static/books/morning-and-evening
   cover: cover.jpg
   backCover: back-cover.jpg

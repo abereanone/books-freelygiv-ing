@@ -46,6 +46,30 @@ def book_yaml(slug: str) -> dict:
     return yaml.safe_load((BOOKS / slug / "book.yaml").read_text(encoding="utf-8"))[0]
 
 
+# book.yaml `audio:` (2026-12-02). not-ready and ready are set by hand (or by Courtney's
+# "audioReady" via sync:fgb); recorded by nightly.py when a book is built; published by
+# publish.py; external = the book links someone else's audiobook. Only `ready` is recorded.
+AUDIO_STATES = ("not-ready", "ready", "recorded", "published", "external")
+_AUDIO_LINE = re.compile(r"^  audio: *(\S*) *$", re.M)
+
+
+def audio_state(slug: str) -> str:
+    return book_yaml(slug).get("audio") or "not-ready"
+
+
+def set_audio(slug: str, state: str) -> None:
+    """Change book.yaml's `audio:` line in place (the rest of the file is left byte for byte)."""
+    assert state in AUDIO_STATES, state
+    f = BOOKS / slug / "book.yaml"
+    text = f.read_text(encoding="utf-8")
+    if _AUDIO_LINE.search(text):
+        text = _AUDIO_LINE.sub(f"  audio: {state}", text, count=1)
+    else:
+        text = re.sub(r"^(  license: .*)$", rf"\1\n  audio: {state}", text, count=1, flags=re.M)
+    with f.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
 def overrides(slug: str) -> dict:
     f = OVERRIDES / f"{slug}.yaml"
     return yaml.safe_load(f.read_text(encoding="utf-8")) or {} if f.exists() else {}

@@ -5,7 +5,7 @@
 
 Tonight's budget = (characters left this month - 5% reserve) / nights until the reset, so
 the month's allowance is used evenly and never overrun. Books are taken from queue.yaml in
-order, skipping any not marked `audioReady: true` in its book.yaml (or still hidden); a book
+order, recording only those with `audio: ready` in book.yaml (and not hidden); a book
 that finishes is checked, built, and added to READY.md for listening.
 Everything is resumable: audio is cached per paragraph, so a missed night loses nothing.
 Writes PROBLEMS.md only when something fails.
@@ -135,15 +135,16 @@ def tts_log_lines() -> list[str]:
 
 
 def not_ready(slug: str) -> str:
-    """Why a queued book may not be recorded yet ("" when it may). Only books marked
-    `audioReady: true` in book.yaml are recorded (Michael marks his own; Courtney's come
-    from his release's site.json), and never a book still hidden on the site."""
+    """Why a queued book may not be recorded ("" when it may). Only books with `audio: ready`
+    in book.yaml are recorded (Michael marks his own; Courtney's come from his release's
+    site.json), and never a book still hidden on the site."""
     try:
         meta = sources.book_yaml(slug)
     except OSError:
         return "no book.yaml"
-    if meta.get("audioReady") is not True:
-        return "not marked audioReady in book.yaml"
+    state = meta.get("audio") or "not-ready"
+    if state != "ready":
+        return f"audio: {state}"
     if meta.get("hidden"):
         return "hidden on the site"
     return ""
@@ -160,7 +161,8 @@ def run(books: list, defaults: dict, budget: int, dry_run: bool) -> None:
             continue                                 # published, or built and waiting for a listen
         why = not_ready(slug)
         if why:
-            log(f"{slug}: skipped, {why}")
+            if why.split()[-1] not in ("recorded", "published", "external"):
+                log(f"{slug}: skipped, {why}")       # waiting on Michael (or Courtney)
             continue
         if dry_run:
             log(f"would work on {slug}")
@@ -190,11 +192,12 @@ def run(books: list, defaults: dict, budget: int, dry_run: bool) -> None:
                     f"listen to chapter 1 and three random spots, then `python audiobooks/publish.py {slug}`; "
                     f"YouTube kit in out/{slug}/youtube/. "
                     f"Flagged segments: audiobooks/work/{slug}/check.json\n")
-        log(f"{slug}: finished and added to READY.md")
+        sources.set_audio(slug, "recorded")
+        log(f"{slug}: finished and added to READY.md; book.yaml audio: recorded")
         budget -= max(0, made)                       # what this book took tonight
         if budget < MIN_NIGHT:
             return
-    log("nothing left in the queue that is marked audioReady")
+    log("nothing left in the queue with audio: ready")
 
 
 if __name__ == "__main__":

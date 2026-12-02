@@ -19,7 +19,7 @@
 
     To God be the glory!
   license: CC0
-  audioReady: false
+  audio: not-ready
   path: /static/books/the-mark-of-a-true-disciple
   cover: cover.jpg
   backCover: back-cover.jpg

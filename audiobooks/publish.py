@@ -9,7 +9,8 @@ Run only after the book has been heard and passed. The real publish:
   2. uploads out/SLUG/*.mp3, the .m4b and podcast.jpg to R2 at SLUG/audio/,
   3. writes data/src/books/SLUG/audio.json with `published: true`,
   4. adds an `audiobook` entry to book.yaml ("Listen (MP3)" -> /audio/SLUG/, plus YouTube when given),
-  5. credits the audiobook preparer (`audioPrepared: true`; --preparer, else queue.yaml defaults.preparer).
+  5. credits the audiobook preparer (`audioPrepared: true`; --preparer, else queue.yaml defaults.preparer),
+  6. sets book.yaml `audio: published`.
 Then commit, and ask before pushing.
 """
 from __future__ import annotations
@@ -167,6 +168,7 @@ def main() -> None:
     preparer = a.preparer or (queue.get("defaults") or {}).get("preparer")
     if preparer:
         set_preparer(a.slug, preparer)
+    sources.set_audio(a.slug, "published")
     print(f"published {a.slug}: data/src/books/{a.slug}/audio.json and book.yaml updated. Commit, then ask before pushing.")
 
 
