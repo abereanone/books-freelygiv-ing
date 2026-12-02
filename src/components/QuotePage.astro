@@ -226,6 +226,50 @@ const moreBook = pick((x) => x.book === q.book, 4, skip);
     catch { return false; }
   })();
 
+  // Copy the picture to the clipboard (computers). Clipboards take PNG, not JPEG; the promise
+  // keeps the copy tied to the click. False when this browser can't copy pictures.
+  async function copyPicture(t: string) {
+    if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') return false;
+    const png = blobFor(t).then(async (b) => {
+      const bmp = await createImageBitmap(b);
+      const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d')!.drawImage(bmp, 0, 0);
+      return new Promise<Blob>((res, rej) => c.toBlob((x) => (x ? res(x) : rej(new Error('png'))), 'image/png'));
+    });
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+    return true;
+  }
+
+  // The network buttons share the picture, not just the link (2026-12-02): their share URLs take
+  // text and links only. Phones: the Share menu with the picture (pick the app). Computers: copy
+  // the picture, then open the network with the caption and link; Ctrl+V there adds the picture.
+  // Pinterest is left alone: its pin URL already carries the picture.
+  const PASTE: Record<string, { name: string; url: () => string }> = {
+    x: { name: 'X', url: () => `https://x.com/intent/post?text=${encodeURIComponent(`${art.dataset.caption} ${link()}`)}` },
+    facebook: { name: 'Facebook', url: () => 'https://www.facebook.com/' },   // its sharer dialog won't take a pasted picture
+    whatsapp: { name: 'WhatsApp', url: () => `https://wa.me/?text=${encodeURIComponent(`${art.dataset.caption} ${link()}`)}` },
+    email: { name: 'your email', url: () => `mailto:?subject=${encodeURIComponent('A quote for you')}&body=${encodeURIComponent(`${art.dataset.caption} ${link()}`)}` },
+  };
+  document.querySelectorAll<HTMLAnchorElement>('[data-net]').forEach((a) => {
+    const net = PASTE[a.dataset.net!];
+    if (!net) return;
+    a.addEventListener('click', async (e) => {
+      if (isPhone && !canSharePictures) return;   // no picture sharing here: the plain link share
+      e.preventDefault();
+      if (isPhone) { document.getElementById('qpShare')!.click(); return; }
+      const open = () => (a.dataset.net === 'email' ? (location.href = net.url()) : window.open(net.url(), '_blank', 'noopener'));
+      try {
+        if (await copyPicture(tone)) {
+          open();
+          say(`Picture copied. In ${net.name}, press Ctrl+V to add it.`);
+          return;
+        }
+      } catch { /* open it without the picture */ }
+      open();
+      say(`This browser couldn’t copy the picture. Use Save, then attach it in ${net.name}.`);
+    });
+  });
+
   // Share image. Phones: the share menu, with the picture plus one line linking to the free
   // book (Signal, Messages, WhatsApp keep both; an app that takes only pictures drops the line).
   // Computers: copy the picture, to paste into a chat (Signal Desktop, Messenger, email).
@@ -259,15 +303,7 @@ const moreBook = pick((x) => x.book === q.book, 4, skip);
         say('This browser can’t share pictures, so the picture is saved to your downloads.');
         return;
       }
-      if (navigator.clipboard?.write && typeof ClipboardItem !== 'undefined') {
-        // Clipboards take PNG, not JPEG; the promise keeps the copy tied to this tap.
-        const png = blobFor(t).then(async (b) => {
-          const bmp = await createImageBitmap(b);
-          const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
-          c.getContext('2d')!.drawImage(bmp, 0, 0);
-          return new Promise<Blob>((res, rej) => c.toBlob((x) => (x ? res(x) : rej(new Error('png'))), 'image/png'));
-        });
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+      if (await copyPicture(t)) {
         say('Picture copied. Paste it into your chat or post (Ctrl+V), and add the link with Copy link if you like.');
         return;
       }
