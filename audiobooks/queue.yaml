@@ -8,7 +8,7 @@ defaults:
 books:
   # Phase 1: Michael's, Joe's, the BSB, then their Spanish editions
   - on-the-election-of-infants
-  - meditations-on-psalm-119
+  - {slug: meditations-on-psalm-119, voice: nmXO1zDz1r1Tojkd4D80}   # "BFG Elder Gravel", Michael's choice 2026-12-02
   - our-sin-his-mercy
   - {slug: our-sin-his-mercy-childrens-devotions, voice: nmXO1zDz1r1Tojkd4D80}   # "BFG Elder Gravel", chosen 2026-12-02
   - berean-standard-bible
