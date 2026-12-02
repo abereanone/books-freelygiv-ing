@@ -2,7 +2,7 @@
 // The audiobook player for one book: one <audio> element and the chapter list, nothing else
 // loaded. Remembers where the listener stopped (localStorage) and the speed they chose.
 import Base from '../../../layouts/Base.astro';
-import { getAudiobooks, authorNames, bookAuthorSlug, clock } from '../../../lib/data.js';
+import { getAudiobooks, authorNames, bookAuthorSlug, bookCredits, clock } from '../../../lib/data.js';
 
 export function getStaticPaths() {
   return getAudiobooks({ includeDrafts: import.meta.env.DEV }).map(({ slug, book, audio }) => ({
@@ -14,6 +14,7 @@ export function getStaticPaths() {
 const { slug, book, audio } = Astro.props;
 const bookUrl = `/books/${bookAuthorSlug(book)}/${slug}/`;
 const by = book.authors?.length ? authorNames(book.authors) : '';
+const audioPreparers = bookCredits(book, 'audioPreparer');
 const bookLang = book.lang && book.lang !== 'en' ? book.lang : undefined;
 const chapters = audio.chapters.map((c: any) => ({ ...c, src: audio.base + c.file }));
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
@@ -39,6 +40,13 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
         <p class="text-body-secondary small mb-0">
           {chapters.length} chapters · {clock(audio.duration)} · narrated by an AI voice
         </p>
+        {audioPreparers.length > 0 && (
+          <p class="text-body-secondary small mb-0">
+            Audiobook prepared by {audioPreparers.map((c: any, i: number) => (
+              <>{i > 0 && ', '}{c.href ? <a href={c.href}>{c.name}</a> : c.name}</>
+            ))}
+          </p>
+        )}
       </div>
     </div>
 

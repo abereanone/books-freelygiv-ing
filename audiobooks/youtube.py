@@ -27,6 +27,7 @@ from ab import art, sources  # noqa: E402
 
 MAX_PART = 11.5 * 3600
 DISCLOSURE = {"en": "Narrated by an AI voice.", "es": "Narrado por una voz de IA."}
+PREPARED = {"en": "Audiobook prepared by", "es": "Audiolibro preparado por"}
 SITE = "https://books.freely.giving"
 
 
@@ -121,7 +122,9 @@ def main() -> None:
 
         lines = [plain(meta.get("description", "")), "",
                  f"Free to read, download and listen: {SITE}/audio/{slug}/",
-                 f"{DISCLOSURE.get(lang, DISCLOSURE['en'])} {m['title']} is {meta.get('license', 'public domain')}.", "",
+                 f"{DISCLOSURE.get(lang, DISCLOSURE['en'])} {m['title']} is {meta.get('license', 'public domain')}.",
+                 *([f"{PREPARED.get(lang, PREPARED['en'])} {prep}."] if (prep := sources.author_name(meta, "audioPrepared")) else []),
+                 "",
                  "Chapters" if lang == "en" else "Capítulos"]
         t = 0.0
         for c in chs:

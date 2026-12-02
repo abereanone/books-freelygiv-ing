@@ -2,6 +2,7 @@
 # A book may override engine/voice: - {slug: x, voice: VOICE_ID}
 defaults:
   engine: elevenlabs
+  preparer: michael-coughlin   # person credited "Audiobook prepared by" (publish.py)
   voice: ZdXJeo3TwcwO3wHMBwGV   # "BFG British Elder", chosen by ear on Election (2026-12-02)
 
 books:

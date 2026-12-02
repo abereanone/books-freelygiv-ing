@@ -51,10 +51,11 @@ def overrides(slug: str) -> dict:
     return yaml.safe_load(f.read_text(encoding="utf-8")) or {} if f.exists() else {}
 
 
-def author_name(meta: dict) -> str:
+def author_name(meta: dict, flag: str | None = None) -> str:
+    """Names of the authors, or of the credits carrying `flag` (e.g. "audioPrepared")."""
     names = []
     for c in meta.get("credits", []):
-        if c.get("role") != "author":
+        if (not c.get(flag)) if flag else c.get("role") != "author":
             continue
         if c.get("name"):
             names.append(c["name"])

@@ -8,7 +8,8 @@ Run only after the book has been heard and passed. The real publish:
   1. makes out/SLUG/podcast.jpg (square art) if missing,
   2. uploads out/SLUG/*.mp3, the .m4b and podcast.jpg to R2 at SLUG/audio/,
   3. writes data/src/books/SLUG/audio.json with `published: true`,
-  4. adds an `audiobook` entry to book.yaml ("Listen (MP3)" -> /audio/SLUG/, plus YouTube when given).
+  4. adds an `audiobook` entry to book.yaml ("Listen (MP3)" -> /audio/SLUG/, plus YouTube when given),
+  5. credits the audiobook preparer (`audioPrepared: true`; --preparer, else queue.yaml defaults.preparer).
 Then commit, and ask before pushing.
 """
 from __future__ import annotations
@@ -21,6 +22,8 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
@@ -88,12 +91,38 @@ def set_button(slug: str, lang: str, youtube: str | None) -> None:
         fh.write("".join(lines))
 
 
+def set_preparer(slug: str, person: str) -> None:
+    """Credit `person` (a person.yaml slug) with the audiobook: `audioPrepared: true` on their
+    existing credit, or a new credit at the end of the list."""
+    f = sources.BOOKS / slug / "book.yaml"
+    if any(c.get("audioPrepared") for c in sources.book_yaml(slug).get("credits", [])):
+        return
+    raw = f.read_bytes()
+    nl = "\r\n" if b"\r\n" in raw else "\n"
+    lines = raw.decode("utf-8").splitlines()
+    start = next(i for i, ln in enumerate(lines) if ln.rstrip() == "  credits:")
+    end = start + 1
+    while end < len(lines) and lines[end].startswith("    "):
+        end += 1
+    mine = next((i for i in range(start + 1, end) if lines[i].strip() == f"- person: {person}"), None)
+    if mine is not None:
+        j = mine + 1
+        while j < end and lines[j].startswith("      "):
+            j += 1
+        lines.insert(j, "      audioPrepared: true")
+    else:
+        lines[end:end] = [f"    - person: {person}", "      audioPrepared: true"]
+    with f.open("w", encoding="utf-8", newline=nl) as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
     ap.add_argument("--local", action="store_true", help="dev preview from public/static/audio/, not live")
     ap.add_argument("--youtube", help="YouTube video or playlist URL for the button")
     ap.add_argument("--force", action="store_true", help="re-upload files already on R2")
+    ap.add_argument("--preparer", help="person.yaml slug credited with the audiobook (default: queue.yaml defaults.preparer)")
     a = ap.parse_args()
     out = ROOT / "out" / a.slug
     if not (out / "audio.json").exists():
@@ -117,6 +146,10 @@ def main() -> None:
         raise SystemExit("upload failed; nothing on the site changed")
     write_manifest(a.slug, out, f"{R2_BASE}/{a.slug}/audio/", published=True)
     set_button(a.slug, lang, a.youtube)
+    queue = yaml.safe_load((ROOT / "queue.yaml").read_text(encoding="utf-8")) or {}
+    preparer = a.preparer or (queue.get("defaults") or {}).get("preparer")
+    if preparer:
+        set_preparer(a.slug, preparer)
     print(f"published {a.slug}: data/src/books/{a.slug}/audio.json and book.yaml updated. Commit, then ask before pushing.")
 
 

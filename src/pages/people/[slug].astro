@@ -30,7 +30,7 @@ const sections = ROLES
     role,
     entries: books.flatMap((book: any) => {
       const credit = bookCredits(book, role.key).find((c: any) => c.slug === person.slug);
-      return credit ? [{ book, note: role.key === 'preparer' ? null : credit.note }] : [];
+      return credit ? [{ book, note: ['preparer', 'audioPreparer'].includes(role.key) ? null : credit.note }] : [];
     }),
   }))
   .filter(section => section.entries.length);

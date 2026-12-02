@@ -25,11 +25,13 @@ function readYamlArray(file) {
  * one page at /people/<slug>/; roles aren't declared on the person — they fall out of the
  * `credits` lists in book.yaml.
  *
- * There are two kinds of credit, and a credit holds at most one of each:
+ * There are three kinds of credit, and a credit holds at most one of each:
  *  - a book credit, `role:` — author, contributor or foreword. Who made the book; true of
  *    any printing of it.
  *  - the edition credit, `prepared: true` — who made this free edition: digitizing,
  *    editing, typesetting, formatting. Deliberately one role, not a list of trades.
+ *  - the audiobook credit, `audioPrepared: true` — who made the book's audiobook (text
+ *    prepared for speech, voice chosen, recording checked by ear). audiobooks/publish.py adds it.
  *
  * `byline` is the phrase the book page puts before the names. `description` explains the
  * role to readers on the People page's filter buttons.
@@ -60,6 +62,11 @@ export const ROLES = [
     booksHeading: "Books Prepared", byline: "prepared by",
     description: "Prepared a free edition for this site: digitizing, editing, typesetting or formatting it so it can be freely given.",
   },
+  {
+    key: "audioPreparer", label: "Audiobook Preparer", plural: "Audiobook Preparers",
+    booksHeading: "Audiobooks Prepared", byline: "audiobook prepared by",
+    description: "Prepared a book's free audiobook: readied the text for listening, chose the voice and checked the recording by ear.",
+  },
 ];
 
 /** What the People page's "Everyone" filter describes. */
@@ -70,9 +77,12 @@ const BOOK_ROLES = new Set(["author", "contributor", "foreword"]);
 // not write the book, so they stay out of BOOK_ROLES (the library's By Author tab).
 const CREDIT_ROLES = new Set([...BOOK_ROLES, "translator"]);
 
-/** Whether a credit carries a ROLES key — `preparer` is the `prepared` flag, the rest `role`. */
+/** Whether a credit carries a ROLES key — `preparer` is the `prepared` flag, `audioPreparer`
+ *  the `audioPrepared` flag, the rest `role`. */
 export function creditHasRole(credit, roleKey) {
-  return roleKey === "preparer" ? credit.prepared : credit.role === roleKey;
+  if (roleKey === "preparer") return credit.prepared;
+  if (roleKey === "audioPreparer") return credit.audioPrepared;
+  return credit.role === roleKey;
 }
 
 /** A book's credits in one role, in the order book.yaml lists them. */
@@ -129,6 +139,7 @@ function normalizeCredit(entry, peopleBySlug, bookSlug) {
     href: person?.href ?? null,
     role: entry.role ?? null,
     prepared: entry.prepared === true,
+    audioPrepared: entry.audioPrepared === true,
     note: entry.note ?? null,
   };
 }

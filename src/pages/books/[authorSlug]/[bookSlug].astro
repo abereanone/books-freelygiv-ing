@@ -21,6 +21,7 @@ export function getStaticPaths() {
 const { book, quotes } = Astro.props;
 const authorCredits   = bookCredits(book, 'author');
 const preparers       = bookCredits(book, 'preparer');
+const audioPreparers  = bookCredits(book, 'audioPreparer');
 // Book credits below the byline: "with contributions by …", "foreword by …", "translated by …".
 const secondaryLines  = ROLES
   .filter(role => role.key === 'contributor' || role.key === 'foreword' || role.key === 'translator')
@@ -170,10 +171,11 @@ const views = [
       </div>
     </div>
 
-    {preparers.length > 0 && (
+    {(preparers.length > 0 || audioPreparers.length > 0) && (
       <div class="book-edition mt-4">
         <h3>About this edition</h3>
-        <p class="mb-0">Prepared by <CreditNames credits={preparers} />.</p>
+        {preparers.length > 0 && <p class="mb-0">Prepared by <CreditNames credits={preparers} />.</p>}
+        {audioPreparers.length > 0 && <p class="mb-0">Audiobook prepared by <CreditNames credits={audioPreparers} />.</p>}
       </div>
     )}
 

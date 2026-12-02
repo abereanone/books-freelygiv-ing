@@ -2,7 +2,7 @@
 // published at once, in order (itunes:type serial). Submitted once to Apple, Spotify,
 // Amazon Music and Podcast Index; they pick up changes by themselves.
 import type { APIRoute } from 'astro';
-import { getAudiobooks, authorNames, bookAuthorSlug, plainText, AUDIO_FEED_EMAIL } from '../../../lib/data.js';
+import { getAudiobooks, authorNames, bookAuthorSlug, bookCredits, plainText, AUDIO_FEED_EMAIL } from '../../../lib/data.js';
 
 export function getStaticPaths() {
   return getAudiobooks({ includeDrafts: import.meta.env.DEV }).map(({ slug, book, audio }) => ({
@@ -14,6 +14,7 @@ export function getStaticPaths() {
 const esc = (s: unknown) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const PREPARED: Record<string, string> = { en: 'Audiobook prepared by', es: 'Audiolibro preparado por' };
 const DISCLOSURE: Record<string, string> = {
   en: 'Narrated by an AI voice. Free from books.freely.giving.',
   es: 'Narrado por una voz de IA. Gratis en books.freely.giving.',
@@ -25,7 +26,9 @@ export const GET: APIRoute = ({ props, site }) => {
   const by = book.authors?.length ? authorNames(book.authors) : 'Freely Given Books';
   const page = `${siteUrl}/audio/${slug}/`;
   const bookPage = `${siteUrl}/books/${bookAuthorSlug(book)}/${slug}/`;
-  const desc = `${plainText(book.description ?? '').trim()}\n\n${DISCLOSURE[book.lang] ?? DISCLOSURE.en}`;
+  const preparedBy = bookCredits(book, 'audioPreparer').map((c: any) => c.name).join(', ');
+  const credit = preparedBy ? ` ${PREPARED[book.lang] ?? PREPARED.en} ${preparedBy}.` : '';
+  const desc = `${plainText(book.description ?? '').trim()}\n\n${DISCLOSURE[book.lang] ?? DISCLOSURE.en}${credit}`;
   const art = audio.base + (audio.art ?? 'podcast.jpg');
   // Serial order: each chapter one minute after the last, from the publish date.
   const start = Date.parse(audio.publishedAt ?? '2026-01-01T12:00:00Z');
