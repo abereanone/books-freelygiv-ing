@@ -20,4 +20,4 @@ Where to submit:
 
 | Book | Apple | Spotify | Amazon | Podcast Index |
 |---|---|---|---|---|
-| | | | | |
+| on-the-election-of-infants | | [2026-12-02](https://open.spotify.com/show/7AJu1QTZ7Esw6YGs6tRkzp) | | |

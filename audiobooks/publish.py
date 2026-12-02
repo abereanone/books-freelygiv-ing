@@ -2,7 +2,7 @@
 
     python audiobooks/publish.py SLUG --local      # dev preview: files under public/, not on R2, not live
     python audiobooks/publish.py SLUG              # R2 upload, manifest published, Audiobook button
-    python audiobooks/publish.py SLUG --youtube URL   # add the YouTube video to the button later
+    python audiobooks/publish.py SLUG --links-only --youtube URL --spotify URL   # add links to the button later
 
 Run only after the book has been heard and passed. The real publish:
   1. makes out/SLUG/podcast.jpg (square art) if missing,
@@ -32,6 +32,7 @@ from ab import art, sources  # noqa: E402
 
 R2_BASE = "https://files.books.freelygiv.ing"
 LABELS = {"en": ("Audiobook", "Listen (MP3)", "YouTube"), "es": ("Audiolibro", "Escuchar (MP3)", "YouTube")}
+LINKS = ("YouTube", "Spotify")   # outside sources on the Audiobook button, in this order
 
 
 def square_art(slug: str, out: Path, lang: str) -> Path:
@@ -45,6 +46,9 @@ def square_art(slug: str, out: Path, lang: str) -> Path:
 def write_manifest(slug: str, out: Path, base: str, published: bool) -> dict:
     m = json.loads((out / "audio.json").read_text(encoding="utf-8"))
     m.update({"base": base, "art": "podcast.jpg", "published": published})
+    live = sources.BOOKS / slug / "audio.json"
+    if live.exists():  # keep the first publish date, or the feed's episode dates move
+        m["publishedAt"] = json.loads(live.read_text(encoding="utf-8")).get("publishedAt") or m.get("publishedAt")
     if published and not m.get("publishedAt"):
         m["publishedAt"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     with (sources.BOOKS / slug / "audio.json").open("w", encoding="utf-8", newline="\n") as fh:
@@ -52,16 +56,20 @@ def write_manifest(slug: str, out: Path, base: str, published: bool) -> dict:
     return m
 
 
-def set_button(slug: str, lang: str, youtube: str | None) -> None:
-    """Add (or refresh) the audiobook entry at the end of book.yaml's mediaTypes list."""
+def set_button(slug: str, lang: str, links: dict | None = None) -> None:
+    """Add (or refresh) the audiobook entry at the end of book.yaml's mediaTypes list.
+    `links` = {"YouTube": url, "Spotify": url}; sources added earlier are kept."""
     f = sources.BOOKS / slug / "book.yaml"
     text = f.read_text(encoding="utf-8")
-    label, listen, yt = LABELS.get(lang, LABELS["en"])
-    srcs = [(listen, f"/audio/{slug}/")] + ([(yt, youtube)] if youtube else [])
-    if youtube is None:  # keep a YouTube source added earlier
-        m = re.search(r"- name: YouTube\n\s+url: (\S+)", text)
-        if m:
-            srcs.append((yt, m.group(1).strip('"')))
+    label, listen, _ = LABELS.get(lang, LABELS["en"])
+    srcs = [(listen, f"/audio/{slug}/")]
+    for name in LINKS:
+        url = (links or {}).get(name)
+        if not url:
+            m = re.search(rf"- name: {name}\n\s+url: (\S+)", text)
+            url = m.group(1).strip('"') if m else None
+        if url:
+            srcs.append((name, url))
     entry = (f"    - type: audiobook\n      label: {label}\n      sources:\n"
              + "".join(f"        - name: {n}\n          url: {u}\n" for n, u in srcs))
     lines = text.splitlines(keepends=True)
@@ -121,9 +129,16 @@ def main() -> None:
     ap.add_argument("slug")
     ap.add_argument("--local", action="store_true", help="dev preview from public/static/audio/, not live")
     ap.add_argument("--youtube", help="YouTube video or playlist URL for the button")
+    ap.add_argument("--spotify", help="Spotify show URL for the button")
+    ap.add_argument("--links-only", action="store_true", help="only update the button's YouTube/Spotify links")
     ap.add_argument("--force", action="store_true", help="re-upload files already on R2")
     ap.add_argument("--preparer", help="person.yaml slug credited with the audiobook (default: queue.yaml defaults.preparer)")
     a = ap.parse_args()
+    if a.links_only:
+        lang = json.loads((sources.BOOKS / a.slug / "audio.json").read_text(encoding="utf-8")).get("lang", "en")
+        set_button(a.slug, lang, {"YouTube": a.youtube, "Spotify": a.spotify})
+        print(f"{a.slug}: Audiobook button links updated in book.yaml. Commit, then ask before pushing.")
+        return
     out = ROOT / "out" / a.slug
     if not (out / "audio.json").exists():
         raise SystemExit(f"no finished audiobook in {out}; run make_audiobook.py first")
@@ -145,7 +160,7 @@ def main() -> None:
     if r.returncode:
         raise SystemExit("upload failed; nothing on the site changed")
     write_manifest(a.slug, out, f"{R2_BASE}/{a.slug}/audio/", published=True)
-    set_button(a.slug, lang, a.youtube)
+    set_button(a.slug, lang, {"YouTube": a.youtube, "Spotify": a.spotify})
     queue = yaml.safe_load((ROOT / "queue.yaml").read_text(encoding="utf-8")) or {}
     preparer = a.preparer or (queue.get("defaults") or {}).get("preparer")
     if preparer:
