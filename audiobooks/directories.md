@@ -5,7 +5,7 @@ that the apps pick up changes by themselves. Feed address: `https://books.freely
 
 Before the first submission:
 - [x] Owner email: books@freelygiv.ing (`AUDIO_FEED_EMAIL` in `src/lib/data.js`), forwarded to Michael by Cloudflare Email Routing (2026-12-01). Apple and Amazon email it to confirm ownership, and it is public in every feed.
-- [ ] YouTube: Google account on books@freelygiv.ing, Freely Given Books channel (Brand Account), phone-verified for uploads over 15 minutes.
+- [x] YouTube (done 2026-12-02; Election: https://www.youtube.com/watch?v=ZIEabHrAD_0): Google account on books@freelygiv.ing, Freely Given Books channel (Brand Account), phone-verified for uploads over 15 minutes.
 - [ ] Accounts: Apple Podcasts Connect (Apple ID), Spotify for Creators, Amazon Music for Podcasters, Podcast Index (free sign-in).
 
 Where to submit:
