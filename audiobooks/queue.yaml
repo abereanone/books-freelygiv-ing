@@ -5,6 +5,12 @@ defaults:
   preparer: michael-coughlin   # person credited "Audiobook prepared by" (publish.py)
   voice: ZdXJeo3TwcwO3wHMBwGV   # "BFG British Elder", chosen by ear on Election (2026-12-02)
 
+# Saved voices, chosen by Michael (ElevenLabs Voice Design, owned by the account):
+#   ZdXJeo3TwcwO3wHMBwGV  BFG British Elder      (Election)
+#   nmXO1zDz1r1Tojkd4D80  BFG Elder Gravel       (Psalm 119, Joe's children's devotions)
+#   xupYcx58OsSKvvp8PnWI  BFG Revival Baritone   (Sinners, All of Grace)
+#   DyDP4SRZBEXAuX7W0Flm  BFG Booming Preacher   (saved for a future book, 2026-12-02)
+
 books:
   # Phase 1: Michael's, Joe's, the BSB, then their Spanish editions
   - on-the-election-of-infants
