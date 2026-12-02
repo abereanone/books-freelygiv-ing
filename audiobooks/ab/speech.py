@@ -72,9 +72,9 @@ LEXICON = _lexicon()
 
 WORDING = {
     "en": {"verse": "verse", "verses": "verses", "to": "to", "and": "and", "chapter": "chapter",
-           "or": "or", "psalm": "Psalm"},
+           "or": "or", "leads": "leads to", "psalm": "Psalm"},
     "es": {"verse": "versículo", "verses": "versículos", "to": "al", "and": "y", "chapter": "capítulo",
-           "or": "o", "psalm": "Salmo"},
+           "or": "o", "leads": "lleva a", "psalm": "Salmo"},
 }
 
 
@@ -180,6 +180,7 @@ def spoken(text: str, kind: str = "p", lang: str = "en") -> str:
         t = LEAD_ROMAN.sub(lambda m: f"{roman_to_int(m.group(1)) or m.group(1)}. ", t)
     t = URL_RE.sub(lambda m: m.group(1), t)              # say the site, not the path
     t = re.sub(r"(?<=[A-Za-zÁ-ú])/(?=[A-Za-zÁ-ú])", f" {w['or']} ", t)  # Reformed/Calvinist
+    t = re.sub(r"\s*→\s*", f" {w['leads']} ", t)                 # Cause → Effect
     t = scripture(t, lang)
     if lang == "en":
         for pat, rep in ABBREV:
