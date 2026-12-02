@@ -1,0 +1,41 @@
+{
+ "slug": "sinners-in-the-hands-of-an-angry-god-modern",
+ "title": "Sinners in the Hands of an Angry God (Modern English)",
+ "author": "Jonathan Edwards",
+ "lang": "en",
+ "source": "sinners-in-the-hands-of-an-angry-god-modern.html",
+ "engine": "elevenlabs|eleven_turbo_v2_5|xupYcx58OsSKvvp8PnWI|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.5}",
+ "duration": 2414.96,
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Introduction",
+   "file": "01-introduction.mp3",
+   "duration": 84.19,
+   "bytes": 674133
+  },
+  {
+   "n": 2,
+   "title": "Sinners in the Hands of an Angry God",
+   "file": "02-sinners-in-the-hands-of-an-angry-god.mp3",
+   "duration": 919.39,
+   "bytes": 7355861
+  },
+  {
+   "n": 3,
+   "title": "Application",
+   "file": "03-application.mp3",
+   "duration": 1411.38,
+   "bytes": 11291758
+  }
+ ],
+ "m4b": {
+  "file": "sinners-in-the-hands-of-an-angry-god-modern.m4b",
+  "bytes": 19772173,
+  "duration": 2415.0
+ },
+ "base": "https://files.books.freelygiv.ing/sinners-in-the-hands-of-an-angry-god-modern/audio/",
+ "art": "podcast.jpg",
+ "published": true,
+ "publishedAt": "2026-12-02T21:21:06Z"
+}

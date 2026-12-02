@@ -5,6 +5,8 @@
       role: author
     - person: courtney-hicks
       prepared: true
+    - person: michael-coughlin
+      audioPrepared: true
   year: 1741
   addedDate: 2026-11-24
   pages: 38
@@ -14,7 +16,7 @@
     "Their foot shall slide in due time." - Deuteronomy 32:35.
     The sword of divine justice is every moment brandished over their heads, and it is nothing but the hand of arbitrary mercy, and God's mere will, that holds it back.
   license: CC0
-  audio: recorded
+  audio: published
   path: /static/books/sinners-in-the-hands-of-an-angry-god-modern
   cover: cover.jpg
   backCover: back-cover.jpg
@@ -40,5 +42,10 @@
       sources:
         - name: Download
           url: https://files.books.freelygiv.ing/sinners-in-the-hands-of-an-angry-god-modern/print-ready.zip
+    - type: audiobook
+      label: Audiobook
+      sources:
+        - name: Listen (MP3)
+          url: /audio/sinners-in-the-hands-of-an-angry-god-modern/
   set: sinners-in-the-hands-of-an-angry-god
   version: modern

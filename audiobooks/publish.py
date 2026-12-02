@@ -57,6 +57,25 @@ def write_manifest(slug: str, out: Path, base: str, published: bool) -> dict:
     return m
 
 
+def add_to_directories(slug: str) -> None:
+    """directories.md: the book's podcast feed under "Feeds" (bare, for copy and paste) and an
+    empty row in the Submitted table for Michael to fill in as he submits it."""
+    f = ROOT / "directories.md"
+    text = f.read_text(encoding="utf-8")
+    feed = f"https://books.freely.giving/audio/{slug}/feed.xml"
+    if "\n## Feeds\n" not in text:
+        text = text.rstrip("\n") + "\n\n## Feeds\n\nEach published audiobook's podcast feed, to paste into Apple, Spotify, Amazon and Podcast Index.\n\n"
+    if feed not in text:
+        text = text.rstrip("\n") + f"\n\n{slug}\n{feed}\n"
+    if f"| {slug} |" not in text:
+        rows = list(re.finditer(r"^\| [a-z0-9-]+ \|.*$", text, re.M))
+        if rows:
+            end = rows[-1].end()
+            text = text[:end] + f"\n| {slug} | | | | | | |" + text[end:]
+    with f.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
 def set_button(slug: str, lang: str, links: dict | None = None) -> None:
     """Add (or refresh) the audiobook entry at the end of book.yaml's mediaTypes list.
     `links` = {"YouTube": url, "Spotify": url}; sources added earlier are kept."""
@@ -169,6 +188,7 @@ def main() -> None:
     if preparer:
         set_preparer(a.slug, preparer)
     sources.set_audio(a.slug, "published")
+    add_to_directories(a.slug)
     print(f"published {a.slug}: data/src/books/{a.slug}/audio.json and book.yaml updated. Commit, then ask before pushing.")
 
 
