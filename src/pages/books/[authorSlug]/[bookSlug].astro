@@ -137,7 +137,7 @@ const views = [
 
       <div class="book-formats">
         <h3 class="mb-3">Available Formats</h3>
-        <div class="d-grid gap-2 d-md-flex flex-wrap">
+        <div class="d-grid gap-2 d-md-flex flex-wrap format-grid">
           {(book.mediaTypes || []).map((item: any) => {
             const cls     = btnClass[item.type] ?? 'btn-primary';
             const label   = item.label ?? item.type;
@@ -207,6 +207,13 @@ const views = [
 
   @media (min-width: 768px) {
     .format-dropdown > .btn { width: auto; }
+  }
+
+  /* Phones: two buttons a row; a last odd one (usually Share) takes the whole row. */
+  @media (max-width: 767.98px) {
+    .format-grid { grid-template-columns: 1fr 1fr; }
+    .format-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .format-grid .btn { padding-left: .4rem; padding-right: .4rem; }
   }
 
   @media (hover: hover) and (pointer: fine) {
