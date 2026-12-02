@@ -6,8 +6,8 @@ publishing a release to see what the site took, and anything to fix in the next 
 Nothing in it needs a change on the site's side: fix things in the release and publish a new
 one, and the next sync picks it up.
 
-- Last sync: 2026-11-26
-- Release: 2026.11.24.3
+- Last sync: 2026-12-02
+- Release: 2026.11.27
 - Editions in the release: 47; on the site: 47; hidden: 0; not imported or not updated: 0
 
 ## Editions
@@ -20,7 +20,7 @@ one, and the next sync picks it up.
 | all-of-grace-modern | v2 | on the site | https://books.freely.giving/books/charles-spurgeon/all-of-grace-modern/ |
 | grace-abounding | v3 | on the site | https://books.freely.giving/books/john-bunyan/grace-abounding/ |
 | grace-abounding-modern | v2 | on the site | https://books.freely.giving/books/john-bunyan/grace-abounding-modern/ |
-| the-pilgrims-progress | v16 | on the site | https://books.freely.giving/books/john-bunyan/the-pilgrims-progress/ |
+| the-pilgrims-progress | v17 | on the site | https://books.freely.giving/books/john-bunyan/the-pilgrims-progress/ |
 | the-pilgrims-progress-modern | v1 | on the site | https://books.freely.giving/books/john-bunyan/the-pilgrims-progress-modern/ |
 | institutes-of-the-christian-religion-volume-1 | v1.1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-1/ |
 | institutes-of-the-christian-religion-volume-2 | v1.1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-2/ |
@@ -32,17 +32,17 @@ one, and the next sync picks it up.
 | indwelling-sin-modern | v1 | on the site | https://books.freely.giving/books/john-owen/indwelling-sin-modern/ |
 | of-temptation | v3 | on the site | https://books.freely.giving/books/john-owen/of-temptation/ |
 | of-temptation-modern | v1 | on the site | https://books.freely.giving/books/john-owen/of-temptation-modern/ |
-| the-death-of-death | v2 | on the site | https://books.freely.giving/books/john-owen/the-death-of-death/ |
+| the-death-of-death | v3 | on the site | https://books.freely.giving/books/john-owen/the-death-of-death/ |
 | the-mortification-of-sin | v4 | on the site | https://books.freely.giving/books/john-owen/the-mortification-of-sin/ |
 | the-mortification-of-sin-modern | v1 | on the site | https://books.freely.giving/books/john-owen/the-mortification-of-sin-modern/ |
 | religious-affections | v1 | on the site | https://books.freely.giving/books/jonathan-edwards/religious-affections/ |
-| religious-affections-modern | v1 | on the site | https://books.freely.giving/books/jonathan-edwards/religious-affections-modern/ |
+| religious-affections-modern | v2 | on the site | https://books.freely.giving/books/jonathan-edwards/religious-affections-modern/ |
 | sinners-in-the-hands-of-an-angry-god | v10 | on the site | https://books.freely.giving/books/jonathan-edwards/sinners-in-the-hands-of-an-angry-god/ |
 | sinners-in-the-hands-of-an-angry-god-modern | v2 | on the site | https://books.freely.giving/books/jonathan-edwards/sinners-in-the-hands-of-an-angry-god-modern/ |
 | the-glorious-feast-of-the-gospel | v16 | on the site | https://books.freely.giving/books/richard-sibbes/the-glorious-feast-of-the-gospel/ |
 | the-glorious-feast-of-the-gospel-modern | v1 | on the site | https://books.freely.giving/books/richard-sibbes/the-glorious-feast-of-the-gospel-modern/ |
-| the-crook-in-the-lot | v2 | on the site | https://books.freely.giving/books/thomas-boston/the-crook-in-the-lot/ |
-| the-crook-in-the-lot-modern | v1 | on the site | https://books.freely.giving/books/thomas-boston/the-crook-in-the-lot-modern/ |
+| the-crook-in-the-lot | v3 | on the site | https://books.freely.giving/books/thomas-boston/the-crook-in-the-lot/ |
+| the-crook-in-the-lot-modern | v2 | on the site | https://books.freely.giving/books/thomas-boston/the-crook-in-the-lot-modern/ |
 | precious-remedies-against-satans-devices | v3 | on the site | https://books.freely.giving/books/thomas-brooks/precious-remedies-against-satans-devices/ |
 | precious-remedies-against-satans-devices-modern | v1 | on the site | https://books.freely.giving/books/thomas-brooks/precious-remedies-against-satans-devices-modern/ |
 | the-secret-key-of-heaven | v9 | on the site | https://books.freely.giving/books/thomas-brooks/the-secret-key-of-heaven/ |
@@ -106,3 +106,10 @@ The site links books that belong together and puts switch buttons on each book's
 { "book": "thomas-brooks/the-privie-key-of-heaven", "title": "The Privie Key of Heaven",
   "wording": "classic", "set": "secret-key-of-heaven", "editions": [ { "slug": "the-privie-key-of-heaven", … } ] }
 ```
+
+## Audiobooks: ready for audio
+
+The site makes an audiobook of a book only once it is marked ready for audio, so a book is never
+recorded while its text may still change. To mark one, add `"audioReady": true` to the book (or to
+one edition) in `site.json`; `false`, or leaving it out, means not yet. Send `true` only when the
+wording is final: every later change to the text means re-recording those passages.
