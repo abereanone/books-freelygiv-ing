@@ -52,6 +52,23 @@ CONTEMPORARY = {
                      "gravelly texture. Slow, steady, intimate pacing, natural and understated, like a modern bestselling "
                      "audiobook. Studio-quality recording, no background noise.",
 }
+PREACHER_TEXT = (
+    "The God who holds you over the pit of hell, much as one holds a spider or some loathsome insect over the fire, "
+    "abhors you and is dreadfully provoked. His wrath toward you burns like fire. He looks on you as worthy of nothing "
+    "but to be cast into the fire. And yet nothing but his hand keeps you from falling into the fire every moment. "
+    "Come to Christ! The door of mercy stands wide open, and he calls and cries with a loud voice to poor sinners."
+)
+PREACHER = {  # Michael 2026-12-02: "a booming preacher voice, deep baritone with more gravel and a slight british accent"
+    "booming-preacher": "A powerful, booming male preacher in his fifties with a deep baritone voice full of gravel and "
+                        "grit, and a slight British accent. Commanding and earnest, with the weight and conviction of a "
+                        "great revival preacher in a stone church. Studio-quality audiobook narration, no background noise.",
+    "gravel-pulpit": "A deep, resonant baritone with a heavy gravelly rasp and a light English accent, a mature preacher "
+                     "around sixty. Bold, solemn and urgent, his voice fills the room, yet every word is clear and "
+                     "deliberate. Studio-quality audiobook narration, no background noise.",
+    "revival-baritone": "An older male evangelist with a big, rumbling, gravel-textured baritone and a subtle British "
+                        "accent. He speaks slowly with gravity and fire, rising with conviction, warm underneath the "
+                        "thunder. Studio-quality audiobook narration, no background noise.",
+}
 DESCRIPTIONS = {
     "warm-baritone": "A mature American man in his fifties with a warm, rich baritone voice. He reads slowly and "
                      "clearly, with calm authority and gentle warmth, like a pastor reading Scripture aloud. "
@@ -109,12 +126,15 @@ if __name__ == "__main__":
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--contemporary", action="store_true", help="modern raspy baritones, two previews each")
     ap.add_argument("--western", action="store_true", help="the early-1900s western set, one preview each")
+    ap.add_argument("--preacher", action="store_true", help="booming British preacher set (Sinners, All of Grace)")
     ap.add_argument("--save", nargs=2, metavar=("GENERATED_ID", "NAME"))
     a = ap.parse_args()
     if a.save:
         save(*a.save)
     elif a.contemporary:
         design(a.only, CONTEMPORARY, WESTERN_TEXT, previews=2)
+    elif a.preacher:
+        design(a.only, PREACHER, PREACHER_TEXT, previews=2)
     elif a.western:
         design(a.only, WESTERN, WESTERN_TEXT, previews=1)
     else:
