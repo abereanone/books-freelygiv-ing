@@ -152,7 +152,7 @@ const views = [
             }
 
             return (
-              <div class="dropdown format-dropdown">
+              <div class={`dropdown format-dropdown ${cls}`}>
                 <button class={`btn ${cls} dropdown-toggle`} type="button" data-bs-toggle="dropdown" aria-expanded="false">
                   <FormatIcon type={item.type} />{label}
                 </button>
@@ -200,6 +200,18 @@ const views = [
      hover state, so a hover-only menu would never open for them; the Bootstrap
      click/keyboard behaviour stays in place underneath for touch and keyboards. */
   .format-dropdown > .btn { width: 100%; }
+
+  /* The menu takes its button's colour, a shade darker so it reads as a separate layer.
+     The wrapper carries the button's colour class, which only sets --bs-btn-* variables. */
+  .format-dropdown > .dropdown-menu {
+    --bs-dropdown-bg: color-mix(in srgb, var(--bs-btn-bg) 78%, #000);
+    --bs-dropdown-border-color: var(--bs-btn-border-color);
+    --bs-dropdown-link-color: var(--bs-btn-color);
+    --bs-dropdown-link-hover-color: var(--bs-btn-hover-color);
+    --bs-dropdown-link-hover-bg: var(--bs-btn-hover-bg);
+    --bs-dropdown-link-active-color: var(--bs-btn-hover-color);
+    --bs-dropdown-link-active-bg: var(--bs-btn-hover-bg);
+  }
 
   .book-set { display: flex; flex-direction: column; gap: .4rem; }
   .book-set-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
