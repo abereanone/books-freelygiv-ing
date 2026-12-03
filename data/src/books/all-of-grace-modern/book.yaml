@@ -5,6 +5,8 @@
       role: author
     - person: courtney-hicks
       prepared: true
+    - person: michael-coughlin
+      audioPrepared: true
   year: 1886
   addedDate: 2026-11-24
   pages: 117
@@ -13,7 +15,7 @@
   description: |
     Reader, do you mean business in reading these pages? If so, we are agreed at the outset; but nothing short of your finding Christ and Heaven is the business aimed at here. Oh that we may seek this together! I do so by dedicating this little book with prayer. Will not you join me by looking up to God, and asking Him to bless you while you read? Providence has put these pages in your way, you have a little spare time in which to read them, and you feel willing to give your attention to them. These are good signs. Who knows but the set time of blessing is come for you? At any rate, "The Holy Ghost saith, Today, if ye will hear his voice, harden not your hearts."
   license: CC0
-  audio: recorded
+  audio: published
   path: /static/books/all-of-grace-modern
   cover: cover.jpg
   backCover: back-cover.jpg
@@ -39,5 +41,10 @@
       sources:
         - name: Download
           url: https://files.books.freelygiv.ing/all-of-grace-modern/print-ready.zip
+    - type: audiobook
+      label: Audiobook
+      sources:
+        - name: Listen (MP3)
+          url: /audio/all-of-grace-modern/
   set: all-of-grace
   version: modern

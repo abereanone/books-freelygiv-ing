@@ -24,6 +24,8 @@ https://studio.youtube.com — YouTube: upload the kit in `out/<slug>/youtube/`
 | our-sin-his-mercy-childrens-devotions | [2026-12-02](https://podcasts.apple.com/us/podcast/our-sin-his-mercy-childrens-devotions/id6842080561) | [2026-12-02](https://open.spotify.com/show/2FnjOthlrUokt07i7NHHXb) | [2026-12-02](https://music.amazon.com/podcasts/28cfc372-0528-40b1-b08c-712c72b535a6/our-sin-his-mercy-childrens-devotions) | 2026-12-02 | | [2026-12-02](https://www.youtube.com/watch?v=JFWEbCWuDMk) |
 | sinners-in-the-hands-of-an-angry-god-modern | | | | | | |
 | berean-standard-bible | | | | | | |
+| meditations-on-psalm-119 | | | | | | |
+| all-of-grace-modern | | | | | | |
 
 Apple channel "Freely Given Books": logo `channel/channel-logo-3000x750.png` (transparent), icon `channel/channel-icon-3000x3000.png`, background #1B2A33; sources `channel/*.html`.
 
@@ -42,3 +44,9 @@ https://books.freely.giving/audio/sinners-in-the-hands-of-an-angry-god-modern/fe
 
 berean-standard-bible
 https://books.freely.giving/audio/berean-standard-bible/feed.xml
+
+meditations-on-psalm-119
+https://books.freely.giving/audio/meditations-on-psalm-119/feed.xml
+
+all-of-grace-modern
+https://books.freely.giving/audio/all-of-grace-modern/feed.xml

@@ -3,6 +3,7 @@
   credits:
     - person: michael-coughlin
       role: author
+      audioPrepared: true
   year: 2026
   addedDate: 2026-11-05
   pages: 291
@@ -15,7 +16,7 @@
 
     Read it, memorize it, and let it work on your heart.
   license: CC0
-  audio: recorded
+  audio: published
   path: /static/books/meditations-on-psalm-119
   cover: cover.jpg
   backCover: back-cover.jpg
@@ -46,3 +47,8 @@
       sources:
         - name: Download
           url: https://files.books.freelygiv.ing/meditations-on-psalm-119/print-ready.zip
+    - type: audiobook
+      label: Audiobook
+      sources:
+        - name: Listen (MP3)
+          url: /audio/meditations-on-psalm-119/
