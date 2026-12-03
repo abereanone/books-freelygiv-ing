@@ -1,0 +1,145 @@
+<title>FGB Audiobook Status</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one ledger table of started audiobooks; rows fold into cards at phone width. */
+:root {
+  --bg: #f6f3ec; --surface: #ffffff; --fg: #1b2a33; --muted: #5d6a71; --line: #dcd6c8;
+  --accent: #a87a1f; --head: #1b2a33; --head-fg: #f4ead2;
+  --ok-bg: #e3f1e5; --ok-fg: #1f6b35; --wait-bg: #fbefd6; --wait-fg: #8a5a00;
+  --no-bg: #eceae4; --no-fg: #6b6b66; --hold-bg: #f6e1df; --hold-fg: #9a2f24;
+  --display: 'Libre Baskerville', Georgia, serif; --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12191e; --surface: #1b252b; --fg: #ece6d8; --muted: #9aa6ad; --line: #2e3a41;
+  --accent: #e0b04f; --head: #0d1316; --head-fg: #f4ead2;
+  --ok-bg: #1d3a26; --ok-fg: #8fd6a2; --wait-bg: #3d3014; --wait-fg: #f0c467;
+  --no-bg: #262f34; --no-fg: #a3aaa8; --hold-bg: #43211e; --hold-fg: #f2a196; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12191e; --surface: #1b252b; --fg: #ece6d8; --muted: #9aa6ad; --line: #2e3a41;
+  --accent: #e0b04f; --head: #0d1316; --head-fg: #f4ead2;
+  --ok-bg: #1d3a26; --ok-fg: #8fd6a2; --wait-bg: #3d3014; --wait-fg: #f0c467;
+  --no-bg: #262f34; --no-fg: #a3aaa8; --hold-bg: #43211e; --hold-fg: #f2a196; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.45 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 40px }
+main { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px }
+header { display: grid; gap: 4px }
+h1 { font: 700 1.7rem/1.2 var(--display); margin: 0; text-wrap: balance }
+.updated { color: var(--muted); font-size: .92rem; margin: 0 }
+.wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px }
+table { width: 100%; border-collapse: collapse }
+th { background: var(--head); color: var(--head-fg); text-align: left; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; padding: 10px 12px; white-space: nowrap }
+td { padding: 12px; border-top: 1px solid var(--line); vertical-align: top }
+td.book { font-family: var(--display); font-weight: 700; font-size: .98rem; min-width: 12rem }
+td.book small { display: block; font: 400 .85rem var(--body); color: var(--muted); margin-top: 2px }
+td.voice { color: var(--muted); white-space: nowrap }
+td.todo { min-width: 16rem }
+.pill { display: inline-block; font-size: .8rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap }
+.ok { background: var(--ok-bg); color: var(--ok-fg) } .wait { background: var(--wait-bg); color: var(--wait-fg) }
+.no { background: var(--no-bg); color: var(--no-fg) } .hold { background: var(--hold-bg); color: var(--hold-fg) }
+.tag { font-size: .8rem; font-weight: 600; white-space: nowrap; padding-left: 8px; border-left: 3px solid var(--line) }
+.tag.own { border-color: var(--accent) } .tag.court { border-color: #3c7fa8 } .tag.oth { border-color: var(--muted) }
+.note { color: var(--muted); font-size: .9rem; margin: 0 }
+.note b { color: var(--fg) }
+h2 { font: 700 1.05rem var(--display); margin: 8px 0 0 }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px }
+@media (max-width: 720px) {
+  .wrap { background: none; border: 0; overflow: visible }
+  table, tbody, tr, td { display: block } thead { display: none }
+  tr { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px }
+  td { border: 0; padding: 4px 0; display: flex; gap: 10px; align-items: baseline }
+  td::before { content: attr(data-label); flex: 0 0 6.5rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+  td.book { display: block; padding-bottom: 6px } td.book::before { content: none }
+  td.todo, td.book { min-width: 0 }
+}
+</style>
+
+<main>
+  <header>
+    <h1>Freely Given Books: audiobook status</h1>
+    <p class="updated">Updated Thursday, December 3, 2026, 1:25 PM Eastern</p>
+  </header>
+
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Book</th><th>Whose</th><th>Voice</th><th>On site</th><th>Podcast apps</th><th>YouTube</th><th>Still to do</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="book">On the Election of Infants</td>
+          <td data-label="Whose"><span class="tag own">Mine</span></td>
+          <td class="voice" data-label="Voice">British Elder</td>
+          <td data-label="On site"><span class="pill ok">Live</span></td>
+          <td data-label="Podcast apps"><span class="pill ok">All four</span></td>
+          <td data-label="YouTube"><span class="pill ok">Up</span></td>
+          <td class="todo" data-label="Still to do">Let's Church</td>
+        </tr>
+        <tr>
+          <td class="book">Our Sin, His Mercy: Children's Devotions<small>Joe Conkle</small></td>
+          <td data-label="Whose"><span class="tag oth">Other</span></td>
+          <td class="voice" data-label="Voice">Elder Gravel</td>
+          <td data-label="On site"><span class="pill ok">Live</span></td>
+          <td data-label="Podcast apps"><span class="pill ok">All four</span></td>
+          <td data-label="YouTube"><span class="pill ok">Up</span></td>
+          <td class="todo" data-label="Still to do">Let's Church</td>
+        </tr>
+        <tr>
+          <td class="book">Sinners in the Hands of an Angry God<small>Modern English</small></td>
+          <td data-label="Whose"><span class="tag court">Courtney's</span></td>
+          <td class="voice" data-label="Voice">Revival Baritone</td>
+          <td data-label="On site"><span class="pill ok">Live</span></td>
+          <td data-label="Podcast apps"><span class="pill no">Not yet</span></td>
+          <td data-label="YouTube"><span class="pill no">Not yet</span></td>
+          <td class="todo" data-label="Still to do">Submit the feed; upload the video (kit ready)</td>
+        </tr>
+        <tr>
+          <td class="book">Berean Standard Bible<small>Psalms only</small></td>
+          <td data-label="Whose"><span class="tag own">Mine</span></td>
+          <td class="voice" data-label="Voice">British Elder v3</td>
+          <td data-label="On site"><span class="pill ok">Live</span></td>
+          <td data-label="Podcast apps"><span class="pill no">Not yet</span></td>
+          <td data-label="YouTube"><span class="pill hold">Held</span></td>
+          <td class="todo" data-label="Still to do">You're checking each psalm; no video until every psalm is right. Record Psalm 119's Hebrew letters once those are settled.</td>
+        </tr>
+        <tr>
+          <td class="book">Meditations on Psalm 119</td>
+          <td data-label="Whose"><span class="tag own">Mine</span></td>
+          <td class="voice" data-label="Voice">Elder Gravel</td>
+          <td data-label="On site"><span class="pill wait">Not pushed</span></td>
+          <td data-label="Podcast apps"><span class="pill no">Not yet</span></td>
+          <td data-label="YouTube"><span class="pill no">Not yet</span></td>
+          <td class="todo" data-label="Still to do">22 Hebrew letters re-recorded (Merriam-Webster); waiting for your listen, then replace on R2 and push</td>
+        </tr>
+        <tr>
+          <td class="book">All of Grace<small>Modern English</small></td>
+          <td data-label="Whose"><span class="tag court">Courtney's</span></td>
+          <td class="voice" data-label="Voice">Revival Baritone</td>
+          <td data-label="On site"><span class="pill wait">Not pushed</span></td>
+          <td data-label="Podcast apps"><span class="pill no">Not yet</span></td>
+          <td data-label="YouTube"><span class="pill no">Not yet</span></td>
+          <td class="todo" data-label="Still to do">Push; then submit the feed and upload the video (kit ready)</td>
+        </tr>
+        <tr>
+          <td class="book">Our Sin, His Mercy<small>Michael Coughlin</small></td>
+          <td data-label="Whose"><span class="tag own">Mine</span></td>
+          <td class="voice" data-label="Voice">Not chosen</td>
+          <td data-label="On site"><span class="pill no">No</span></td>
+          <td data-label="Podcast apps"><span class="pill no">Not yet</span></td>
+          <td data-label="YouTube"><span class="pill no">Not yet</span></td>
+          <td class="todo" data-label="Still to do">Most of it was recorded in British Elder by mistake; waiting on the final text and your voice choice</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note"><b>Podcast apps</b> means Apple, Spotify, Amazon Music and Podcast Index. Let's Church is tracked separately.</p>
+
+  <h2>Queued, not started</h2>
+  <ul class="note">
+    <li>Sobre la elección de los infantes</li>
+    <li>Meditaciones sobre el Salmo 119</li>
+    <li>Nuestro pecado, su misericordia</li>
+    <li>Nuestro pecado, su misericordia: Devocionales para niños</li>
+  </ul>
+  <p class="note">The Spanish editions wait for their final text.</p>
+</main>

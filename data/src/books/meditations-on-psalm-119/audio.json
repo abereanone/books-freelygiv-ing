@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "meditations-on-psalm-119.html",
  "engine": "elevenlabs|eleven_turbo_v2_5|nmXO1zDz1r1Tojkd4D80|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.5}",
- "duration": 29044.34,
+ "duration": 29057.27,
  "chapters": [
   {
    "n": 1,
@@ -25,8 +25,8 @@
    "n": 3,
    "title": "1. Blessed!",
    "file": "03-1-blessed.mp3",
-   "duration": 375.18,
-   "bytes": 3002135
+   "duration": 376.66,
+   "bytes": 3014047
   },
   {
    "n": 4,
@@ -39,8 +39,8 @@
    "n": 5,
    "title": "3. Purity Is the Objective",
    "file": "05-3-purity-is-the-objective.mp3",
-   "duration": 630.76,
-   "bytes": 5046807
+   "duration": 630.99,
+   "bytes": 5048688
   },
   {
    "n": 6,
@@ -53,8 +53,8 @@
    "n": 7,
    "title": "5. Open My Eyes!",
    "file": "07-5-open-my-eyes.mp3",
-   "duration": 573.27,
-   "bytes": 4586833
+   "duration": 573.09,
+   "bytes": 4585370
   },
   {
    "n": 8,
@@ -67,15 +67,15 @@
    "n": 9,
    "title": "7. Thirst and Life",
    "file": "09-7-thirst-and-life.mp3",
-   "duration": 639.09,
-   "bytes": 5113463
+   "duration": 640.29,
+   "bytes": 5123076
   },
   {
    "n": 10,
    "title": "8. Shame Shifting",
    "file": "10-8-shame-shifting.mp3",
-   "duration": 701.25,
-   "bytes": 5610626
+   "duration": 701.53,
+   "bytes": 5612924
   },
   {
    "n": 11,
@@ -109,22 +109,22 @@
    "n": 15,
    "title": "13. Comfort Amidst Affliction",
    "file": "15-13-comfort-amidst-affliction.mp3",
-   "duration": 642.81,
-   "bytes": 5143150
+   "duration": 643.74,
+   "bytes": 5150674
   },
   {
    "n": 16,
    "title": "14. Righteous Anger?",
    "file": "16-14-righteous-anger.mp3",
-   "duration": 703.51,
-   "bytes": 5628810
+   "duration": 702.49,
+   "bytes": 5620660
   },
   {
    "n": 17,
    "title": "15. What’s Your Portion?",
    "file": "17-15-whats-your-portion.mp3",
-   "duration": 632.17,
-   "bytes": 5058118
+   "duration": 636.03,
+   "bytes": 5088838
   },
   {
    "n": 18,
@@ -151,15 +151,15 @@
    "n": 21,
    "title": "19. Sovereign Creator",
    "file": "21-19-sovereign-creator.mp3",
-   "duration": 819.13,
-   "bytes": 6553755
+   "duration": 823.03,
+   "bytes": 6584892
   },
   {
    "n": 22,
    "title": "20. May God Supply!",
    "file": "22-20-may-god-supply.mp3",
-   "duration": 757.21,
-   "bytes": 6058471
+   "duration": 757.31,
+   "bytes": 6059098
   },
   {
    "n": 23,
@@ -179,15 +179,15 @@
    "n": 25,
    "title": "23. Established",
    "file": "25-23-established.mp3",
-   "duration": 589.65,
-   "bytes": 4717863
+   "duration": 591.32,
+   "bytes": 4731238
   },
   {
    "n": 26,
    "title": "24. Limited Perfection",
    "file": "26-24-limited-perfection.mp3",
-   "duration": 711.24,
-   "bytes": 5690670
+   "duration": 708.09,
+   "bytes": 5665383
   },
   {
    "n": 27,
@@ -214,15 +214,15 @@
    "n": 30,
    "title": "28. Sorrows, Snares, Sons, and a Savior",
    "file": "30-28-sorrows-snares-sons-and-a-savior.mp3",
-   "duration": 715.79,
-   "bytes": 5727049
+   "duration": 713.79,
+   "bytes": 5710958
   },
   {
    "n": 31,
    "title": "29. My Hiding Place and My Shield",
    "file": "31-29-my-hiding-place-and-my-shield.mp3",
-   "duration": 643.42,
-   "bytes": 5147961
+   "duration": 642.68,
+   "bytes": 5142109
   },
   {
    "n": 32,
@@ -235,8 +235,8 @@
    "n": 33,
    "title": "31. Deliverance",
    "file": "33-31-deliverance.mp3",
-   "duration": 691.25,
-   "bytes": 5530584
+   "duration": 694.73,
+   "bytes": 5558588
   },
   {
    "n": 34,
@@ -263,8 +263,8 @@
    "n": 37,
    "title": "35. Zeal + Ignorance = Worthless Religion",
    "file": "37-35-zeal-ignorance-worthless-religion.mp3",
-   "duration": 706.21,
-   "bytes": 5650356
+   "duration": 708.63,
+   "bytes": 5669791
   },
   {
    "n": 38,
@@ -319,8 +319,8 @@
    "n": 45,
    "title": "43. Eruption of Praise",
    "file": "45-43-eruption-of-praise.mp3",
-   "duration": 748.58,
-   "bytes": 5989302
+   "duration": 749.05,
+   "bytes": 5993063
   },
   {
    "n": 46,
@@ -346,8 +346,8 @@
  ],
  "m4b": {
   "file": "meditations-on-psalm-119.m4b",
-  "bytes": 238007166,
-  "duration": 29044.4
+  "bytes": 238148796,
+  "duration": 29057.3
  },
  "base": "https://files.books.freelygiv.ing/meditations-on-psalm-119/audio/",
  "art": "podcast.jpg",

@@ -306,10 +306,16 @@ def from_bsb(only: list | None = None) -> list:
             blocks = [{"kind": "h", "text": heading + "."}]
             if ch[0].get("title"):        # a psalm's superscription ("A Psalm of David...")
                 blocks.append({"kind": "p", "text": ch[0]["title"]})
+            if code == "psa" and n == 119:  # the acrostic: each 8 verses open with the next Hebrew letter
+                from .speech import HEBREW_LETTERS
+                for i, name in enumerate(HEBREW_LETTERS):
+                    blocks.append({"kind": "h", "text": HEBREW_LETTERS[name] + "."})
+                    blocks.append({"kind": "p", "text": " ".join(v["text"] for v in ch[i * 8:i * 8 + 8])})
+                text = None
             chapters.append({
                 "title": title,
                 "book": code, "chapter": n,
-                "blocks": blocks + [{"kind": "p", "text": text}],
+                "blocks": blocks + ([{"kind": "p", "text": text}] if text else []),
             })
     return chapters
 

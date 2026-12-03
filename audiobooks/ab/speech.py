@@ -68,13 +68,13 @@ def _lexicon() -> list:
 
 LEXICON = _lexicon()
 
-# Hebrew letter names (Psalm 119's stanzas). Several are English words (He, Pe, Nun, Mem, Shin),
+# Hebrew letter names (Psalm 119's stanzas), respelled from Merriam-Webster's first pronunciation (2026-12-03). Several are English words (He, Pe, Nun, Mem, Shin),
 # so they are respelled only as a stanza name: "Part 14. Nun." or "the Nun octet".
-HEBREW_LETTERS = {"Aleph": "AH-lef", "Beth": "Bayt", "Gimel": "GHEE-mel", "Daleth": "DAH-let", "He": "Hay",
-                  "Waw": "Vahv", "Zayin": "ZAH-yin", "Heth": "Khet", "Teth": "Tet", "Yodh": "Yode",
-                  "Kaph": "Kahf", "Lamedh": "LAH-med", "Mem": "Mem", "Nun": "Noon", "Samekh": "SAH-mek",
-                  "Ayin": "AH-yin", "Pe": "Pay", "Tsadhe": "TSAH-day", "Qoph": "Kofe", "Resh": "Raysh",
-                  "Shin": "Sheen", "Taw": "Tahv"}
+HEBREW_LETTERS = {"Aleph": "Ah-lef", "Beth": "Bayth", "Gimel": "Ghim-uhl", "Daleth": "Dah-leth", "He": "Hay",
+                  "Waw": "Vahv", "Zayin": "Zah-yin", "Heth": "Khayt", "Teth": "Tayt", "Yodh": "Yawd",
+                  "Kaph": "Kahf", "Lamedh": "Lah-med", "Mem": "Mem", "Nun": "Noon", "Samekh": "Sah-mek",
+                  "Ayin": "Eye-in", "Pe": "Pay", "Tsadhe": "Tsah-duh", "Qoph": "Kofe", "Resh": "Raysh",
+                  "Shin": "Sheen", "Taw": "Tahf"}
 _HEB = "|".join(HEBREW_LETTERS)
 HEBREW_RE = re.compile(rf"(?<=Part \d\. )({_HEB})(?=\.)|(?<=Part \d\d\. )({_HEB})(?=\.)"
                        rf"|\b({_HEB})(?= (?:octet|octave|stanza|section)\b)")
