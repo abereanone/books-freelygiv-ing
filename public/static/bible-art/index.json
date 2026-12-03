@@ -1,6 +1,262 @@
 {
+ "1ch": {
+  "title": "Cedars cut for the Temple",
+  "credit": "Gustave Doré, 1866"
+ },
+ "1co": {
+  "title": "Israel drinks from the rock",
+  "credit": "Gustave Doré, 1866"
+ },
+ "1jn": {
+  "title": "John on Patmos",
+  "credit": "Gustave Doré, 1866"
+ },
+ "1ki": {
+  "title": "The judgment of Solomon",
+  "credit": "Gustave Doré, 1866"
+ },
+ "1pe": {
+  "title": "An angel frees Peter from prison",
+  "credit": "Gustave Doré, 1866"
+ },
+ "1sa": {
+  "title": "David with the head of Goliath",
+  "credit": "Gustave Doré, 1866"
+ },
+ "1th": {
+  "title": "Paul preaches in the synagogue at Thessalonica",
+  "credit": "Gustave Doré, 1866"
+ },
+ "1ti": {
+  "title": "Paul's farewell to the Ephesian elders at Miletus",
+  "credit": "Julius Schnorr von Carolsfeld, 1860"
+ },
+ "2ch": {
+  "title": "The Ammonite and Moabite armies destroyed",
+  "credit": "Gustave Doré, 1866"
+ },
+ "2co": {
+  "title": "Paul shipwrecked on Malta",
+  "credit": "Gustave Doré, 1866"
+ },
+ "2jn": {
+  "title": "An angel shows John the New Jerusalem",
+  "credit": "Gustave Doré, 1866"
+ },
+ "2ki": {
+  "title": "Elijah taken up in a chariot of fire",
+  "credit": "Gustave Doré, 1866"
+ },
+ "2pe": {
+  "title": "Lot flees as Sodom burns",
+  "credit": "Gustave Doré, 1866"
+ },
+ "2sa": {
+  "title": "The death of Absalom",
+  "credit": "Gustave Doré, 1866"
+ },
+ "2th": {
+  "title": "Paul preaches in the synagogue at Thessalonica",
+  "credit": "Gustave Doré, 1866"
+ },
+ "2ti": {
+  "title": "Paul in prison gives a letter to Tychicus",
+  "credit": "Gustave Doré, 1866"
+ },
+ "3jn": {
+  "title": "John on Patmos",
+  "credit": "Gustave Doré, 1866"
+ },
+ "act": {
+  "title": "The stoning of Stephen",
+  "credit": "Gustave Doré, 1866"
+ },
+ "amo": {
+  "title": "The prophet Amos",
+  "credit": "Gustave Doré, 1866"
+ },
+ "col": {
+  "title": "Paul in prison gives a letter to Tychicus",
+  "credit": "Gustave Doré, 1866"
+ },
+ "dan": {
+  "title": "Daniel in the lions' den",
+  "credit": "Gustave Doré, 1866"
+ },
+ "deu": {
+  "title": "Moses breaks the tablets",
+  "credit": "Gustave Doré, 1866"
+ },
+ "ecc": {
+  "title": "King Solomon in old age",
+  "credit": "Gustave Doré, 1866"
+ },
+ "eph": {
+  "title": "Books burned at Ephesus",
+  "credit": "Gustave Doré, 1866"
+ },
+ "est": {
+  "title": "Esther before the king",
+  "credit": "Gustave Doré, 1866"
+ },
+ "exo": {
+  "title": "The Egyptians drown in the Red Sea",
+  "credit": "Gustave Doré, 1866"
+ },
+ "ezk": {
+  "title": "Ezekiel's vision of the valley of dry bones",
+  "credit": "Gustave Doré, 1866"
+ },
+ "ezr": {
+  "title": "Ezra kneels in prayer",
+  "credit": "Gustave Doré, 1866"
+ },
+ "gal": {
+  "title": "Saul struck down on the Damascus road",
+  "credit": "Gustave Doré, 1866"
+ },
+ "gen": {
+  "title": "A dove is sent forth from the ark",
+  "credit": "Gustave Doré, 1866"
+ },
+ "hab": {
+  "title": "Babylon in ruins",
+  "credit": "Gustave Doré, 1866"
+ },
+ "hag": {
+  "title": "The rebuilding of the Temple begins",
+  "credit": "Gustave Doré, 1866"
+ },
+ "heb": {
+  "title": "Abraham sets out for Canaan",
+  "credit": "Gustave Doré, 1866"
+ },
+ "hos": {
+  "title": "Lions in Samaria",
+  "credit": "Gustave Doré, 1866"
+ },
+ "isa": {
+  "title": "The prophet Isaiah",
+  "credit": "Gustave Doré, 1866"
+ },
+ "jas": {
+  "title": "Lazarus at the rich man's gate",
+  "credit": "Gustave Doré, 1866"
+ },
+ "jdg": {
+  "title": "The death of Samson",
+  "credit": "Gustave Doré, 1866"
+ },
+ "jer": {
+  "title": "The prophet Jeremiah",
+  "credit": "Gustave Doré, 1866"
+ },
+ "jhn": {
+  "title": "Peter denies Christ by the fire",
+  "credit": "Gustave Doré, 1866"
+ },
+ "job": {
+  "title": "Job and his friends",
+  "credit": "Gustave Doré, 1866"
+ },
+ "jol": {
+  "title": "The plague of darkness",
+  "credit": "Gustave Doré, 1866"
+ },
  "jon": {
   "title": "Jonah Is Spewed Forth by the Whale",
+  "credit": "Gustave Doré, 1866"
+ },
+ "jos": {
+  "title": "The walls of Jericho fall",
+  "credit": "Gustave Doré, 1866"
+ },
+ "jud": {
+  "title": "Korah and his band swallowed up",
+  "credit": "Gustave Doré, 1866"
+ },
+ "lam": {
+  "title": "Mourning over the ruin of Jerusalem",
+  "credit": "Gustave Doré, 1866"
+ },
+ "lev": {
+  "title": "The Law given at Mount Sinai",
+  "credit": "Gustave Doré, 1866"
+ },
+ "luk": {
+  "title": "The father embraces the prodigal son",
+  "credit": "Gustave Doré, 1866"
+ },
+ "mal": {
+  "title": "Ezra reads the Law",
+  "credit": "Gustave Doré, 1866"
+ },
+ "mat": {
+  "title": "The wise men guided by the star",
+  "credit": "Gustave Doré, 1866"
+ },
+ "mic": {
+  "title": "Micah calls Israel to repent",
+  "credit": "Gustave Doré, 1866"
+ },
+ "mrk": {
+  "title": "John the Baptist preaching in the wilderness",
+  "credit": "Gustave Doré, 1866"
+ },
+ "nah": {
+  "title": "Jonah preaches in Nineveh",
+  "credit": "Gustave Doré, 1866"
+ },
+ "neh": {
+  "title": "Nehemiah views the ruined walls",
+  "credit": "Gustave Doré, 1866"
+ },
+ "num": {
+  "title": "The spies return with grapes from Canaan",
+  "credit": "Gustave Doré, 1866"
+ },
+ "oba": {
+  "title": "Jacob and Esau meet",
+  "credit": "Gustave Doré, 1866"
+ },
+ "phm": {
+  "title": "Paul in prison gives a letter to Tychicus",
+  "credit": "Gustave Doré, 1866"
+ },
+ "php": {
+  "title": "Paul arrested in Jerusalem",
+  "credit": "Gustave Doré, 1866"
+ },
+ "pro": {
+  "title": "Solomon receives the Queen of Sheba",
+  "credit": "Gustave Doré, 1866"
+ },
+ "psa": {
+  "title": "David with his harp as Saul hurls the spear",
+  "credit": "Gustave Doré, 1866"
+ },
+ "rev": {
+  "title": "Death on the pale horse",
+  "credit": "Gustave Doré, 1866"
+ },
+ "rom": {
+  "title": "The apostles preach the gospel",
+  "credit": "Gustave Doré, 1866"
+ },
+ "rut": {
+  "title": "Ruth gleans in the field of Boaz",
+  "credit": "Gustave Doré, 1866"
+ },
+ "tit": {
+  "title": "Paul shipwrecked on Malta",
+  "credit": "Gustave Doré, 1866"
+ },
+ "zec": {
+  "title": "Zechariah's vision of four chariots",
+  "credit": "Gustave Doré, 1866"
+ },
+ "zep": {
+  "title": "The prophets of Baal destroyed",
   "credit": "Gustave Doré, 1866"
  }
 }

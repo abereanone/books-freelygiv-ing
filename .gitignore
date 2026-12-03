@@ -35,3 +35,4 @@ audiobooks/nightly.log
 audiobooks/out/
 __pycache__/
 public/static/audio/
+audiobooks/art/bible/???.jpg

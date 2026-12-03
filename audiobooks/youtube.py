@@ -149,8 +149,9 @@ def main() -> None:
     name = " and ".join(BIBLE_BOOKS[b]["name"] for b in books.split(",")) if books else m["title"]
     card_title, card_by = (name, m["title"]) if books else (m["title"], m["author"])
     yt_cfg = sources.overrides(slug).get("youtube") or {}
-    bart = (yt_cfg.get("art") or {}).get(books.split(",")[0], {}) if books else {}
-    credit = yt_cfg.get("credit", "")
+    import bible_art   # art/bible/picks.json, with books/SLUG.yaml `youtube: art:` taking precedence
+    bart = bible_art.book_art().get(books.split(",")[0], {}) if books else {}
+    credit = bart.get("credit", yt_cfg.get("credit", ""))
 
     def engraving_card(spec: dict, png: Path, line: str, size: tuple) -> Path:
         return art.engraving(ROOT / "art" / "bible" / spec["pic"], png, card_title, card_by, line,
@@ -162,9 +163,12 @@ def main() -> None:
         cards, concat = [], []
         for c in chs:
             png = yt / "_cards" / f"{c['n']:04d}.png"
-            spec = (bart.get("chapters") or {}).get(int(c["title"].split()[-1])) if bart else None
-            if spec:
-                engraving_card(spec, png, f"Chapter {c['title'].split()[-1]}", (1920, 1080))   # the title already says Jonah
+            num = c["title"].split()[-1]
+            num = int(num) if num.isdigit() else None                 # one-chapter books: "Jude"
+            spec = ((bart.get("chapters") or {}).get(num) or bart.get("thumb")) if bart else None
+            if spec:   # the title already names the book
+                engraving_card(spec, png, c["title"] if books == "psa" else f"Chapter {num}" if num else "Audio Bible",
+                               (1920, 1080))
             else:
                 art.frame(pictures.get(c["n"], cover), png, card_title, card_by, c["title"])
             cards.append(png)
@@ -189,7 +193,7 @@ def main() -> None:
                  f"Free to read, download and listen: {SITE}/audio/{slug}/",
                  f"{DISCLOSURE.get(lang, DISCLOSURE['en'])} {m['title']} is {meta.get('license', 'public domain')}."]) + [
                  *([f"{PREPARED.get(lang, PREPARED['en'])} {prep}."] if (prep := sources.author_name(meta, "audioPrepared")) else []),
-                 *([f"Pictures: {credit}, engravings for the Bible (public domain)."] if bart else []),
+                 *([f"Picture: {bart.get('title', '')}, {credit} (public domain)."] if bart else []),
                  "",
                  "Chapters" if lang == "en" else "Capítulos"]
         t = 0.0

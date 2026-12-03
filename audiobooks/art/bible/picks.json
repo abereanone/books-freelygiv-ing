@@ -1,0 +1,706 @@
+{
+ "1ch": {
+  "pic": "1ch.jpg",
+  "title": "Cedars cut for the Temple",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/8/88/085.Cedars_Are_Cut_Down_for_the_Jerusalem_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "085.Cedars Are Cut Down for the Jerusalem Temple.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "1co": {
+  "pic": "1co.jpg",
+  "title": "Israel drinks from the rock",
+  "focus": [
+   0.4,
+   0.6
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/f2/041.Moses_Strikes_the_Rock_at_Horeb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "041.Moses Strikes the Rock at Horeb.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "1jn": {
+  "pic": "1jn.jpg",
+  "title": "John on Patmos",
+  "focus": [
+   0.454,
+   0.33
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/32/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889485903%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89485903).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "1ki": {
+  "pic": "1ki.jpg",
+  "title": "The judgment of Solomon",
+  "focus": [
+   0.47,
+   0.45
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/6/61/084.The_Judgment_of_Solomon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "084.The Judgment of Solomon.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "1pe": {
+  "pic": "1pe.jpg",
+  "title": "An angel frees Peter from prison",
+  "focus": [
+   0.5,
+   0.32
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889485423%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89485423).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "1sa": {
+  "pic": "1sa.jpg",
+  "title": "David with the head of Goliath",
+  "focus": [
+   0.5,
+   0.3
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/071A.David_Slays_Goliath.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "071A.David Slays Goliath.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "1th": {
+  "pic": "1th.jpg",
+  "title": "Paul preaches in the synagogue at Thessalonica",
+  "focus": [
+   0.406,
+   0.479
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889485452%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89485452).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "1ti": {
+  "pic": "1ti.jpg",
+  "title": "Paul's farewell to the Ephesian elders at Miletus",
+  "focus": [
+   0.4,
+   0.45
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_234.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 234.png",
+  "artist": "Julius Schnorr von Carolsfeld, 1860"
+ },
+ "2ch": {
+  "pic": "2ch.jpg",
+  "title": "The Ammonite and Moabite armies destroyed",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/9/94/103.The_Ammonite_and_Moabite_Armies_Are_Destroyed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "103.The Ammonite and Moabite Armies Are Destroyed.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "2co": {
+  "pic": "2co.jpg",
+  "title": "Paul shipwrecked on Malta",
+  "focus": [
+   0.447,
+   0.354
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889485783%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89485783).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "2jn": {
+  "pic": "2jn.jpg",
+  "title": "An angel shows John the New Jerusalem",
+  "focus": [
+   0.507,
+   0.409
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/8/80/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889486509%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89486509).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "2ki": {
+  "pic": "2ki.jpg",
+  "title": "Elijah taken up in a chariot of fire",
+  "focus": [
+   0.55,
+   0.27
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/9/9a/095.Elijah_Ascends_to_Heaven_in_a_Chariot_of_Fire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "095.Elijah Ascends to Heaven in a Chariot of Fire.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "2pe": {
+  "pic": "2pe.jpg",
+  "title": "Lot flees as Sodom burns",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/59/013.Lot_Flees_as_Sodom_and_Gomorrah_Burn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "013.Lot Flees as Sodom and Gomorrah Burn.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "2sa": {
+  "pic": "2sa.jpg",
+  "title": "The death of Absalom",
+  "focus": [
+   0.4,
+   0.45
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/6/6d/080.The_Death_of_Absalom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "080.The Death of Absalom.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "2th": {
+  "pic": "2th.jpg",
+  "title": "Paul preaches in the synagogue at Thessalonica",
+  "focus": [
+   0.406,
+   0.479
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889485452%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89485452).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "2ti": {
+  "pic": "2ti.jpg",
+  "title": "Paul in prison gives a letter to Tychicus",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/a/a1/St_Paul_in_prison.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "St Paul in prison.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "3jn": {
+  "pic": "3jn.jpg",
+  "title": "John on Patmos",
+  "focus": [
+   0.454,
+   0.33
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/32/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889485903%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89485903).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "act": {
+  "pic": "act.jpg",
+  "title": "The stoning of Stephen",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/4/49/The_Death_of_Stephen_%2889485178%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "The Death of Stephen (89485178).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "amo": {
+  "pic": "amo.jpg",
+  "title": "The prophet Amos",
+  "focus": [
+   0.3,
+   0.3
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/c/cf/136.The_Prophet_Amos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "136.The Prophet Amos.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "col": {
+  "pic": "col.jpg",
+  "title": "Paul in prison gives a letter to Tychicus",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/a/a1/St_Paul_in_prison.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "St Paul in prison.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "dan": {
+  "pic": "dan.jpg",
+  "title": "Daniel in the lions' den",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/a/a7/131.Daniel_in_the_Lions%27_Den.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "131.Daniel in the Lions' Den.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "deu": {
+  "pic": "deu.jpg",
+  "title": "Moses breaks the tablets",
+  "focus": [
+   0.47,
+   0.28
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/54/041A.Moses_Breaks_the_Tables_of_the_Law.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "041A.Moses Breaks the Tables of the Law.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "ecc": {
+  "pic": "ecc.jpg",
+  "title": "King Solomon in old age",
+  "focus": [
+   0.5,
+   0.33
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/39/087.King_Solomon_in_Old_Age.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "087.King Solomon in Old Age.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "eph": {
+  "pic": "eph.jpg",
+  "title": "Books burned at Ephesus",
+  "focus": [
+   0.4,
+   0.3
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/4/48/Paul_in_Ephesus_%2889485605%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Paul in Ephesus (89485605).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "est": {
+  "pic": "est.jpg",
+  "title": "Esther before the king",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/1/13/115.Esther_Before_the_King.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "115.Esther Before the King.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "exo": {
+  "pic": "exo.jpg",
+  "title": "The Egyptians drown in the Red Sea",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/4/45/037.The_Egyptians_Drown_in_the_Sea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "037.The Egyptians Drown in the Sea.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "ezk": {
+  "pic": "ezk.jpg",
+  "title": "Ezekiel's vision of the valley of dry bones",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/e/ef/127.Ezekiel%E2%80%99s_Vision_of_the_Valley_of_Dry_Bones.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "127.Ezekiel’s Vision of the Valley of Dry Bones.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "ezr": {
+  "pic": "ezr.jpg",
+  "title": "Ezra kneels in prayer",
+  "focus": [
+   0.4,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/b/bf/107.Ezra_Kneels_in_Prayer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "107.Ezra Kneels in Prayer.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "gal": {
+  "pic": "gal.jpg",
+  "title": "Saul struck down on the Damascus road",
+  "focus": [
+   0.519,
+   0.579
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889485292%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89485292).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "gen": {
+  "pic": "gen.jpg",
+  "title": "A dove is sent forth from the ark",
+  "focus": [
+   0.5,
+   0.38
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/d/d4/008.A_Dove_Is_Sent_Forth_from_the_Ark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "008.A Dove Is Sent Forth from the Ark.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "hab": {
+  "pic": "hab.jpg",
+  "title": "Babylon in ruins",
+  "focus": [
+   0.4,
+   0.6
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/5c/121.Isaiah%27s_Vision_of_the_Destruction_of_Babylon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "121.Isaiah's Vision of the Destruction of Babylon.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "hag": {
+  "pic": "hag.jpg",
+  "title": "The rebuilding of the Temple begins",
+  "focus": [
+   0.55,
+   0.55
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/9/9e/105.The_Rebuilding_of_the_Temple_Is_Begun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "105.The Rebuilding of the Temple Is Begun.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "heb": {
+  "pic": "heb.jpg",
+  "title": "Abraham sets out for Canaan",
+  "focus": [
+   0.7,
+   0.6
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/e/e5/011.Abraham_Goes_to_the_Land_of_Canaan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "011.Abraham Goes to the Land of Canaan.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "hos": {
+  "pic": "hos.jpg",
+  "title": "Lions in Samaria",
+  "focus": [
+   0.55,
+   0.6
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/2/2f/100.Foreign_Nations_Are_Slain_by_Lions_in_Samaria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "100.Foreign Nations Are Slain by Lions in Samaria.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "isa": {
+  "pic": "isa.jpg",
+  "title": "The prophet Isaiah",
+  "focus": [
+   0.5,
+   0.35
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/4/43/120.The_Prophet_Isaiah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "120.The Prophet Isaiah.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "jas": {
+  "pic": "jas.jpg",
+  "title": "Lazarus at the rich man's gate",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/2/24/Lazarus_and_the_Rich_Man_%2889482442%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Lazarus and the Rich Man (89482442).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "jdg": {
+  "pic": "jdg.jpg",
+  "title": "The death of Samson",
+  "focus": [
+   0.45,
+   0.45
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/6/64/064.The_Death_of_Samson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "064.The Death of Samson.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "jer": {
+  "pic": "jer.jpg",
+  "title": "The prophet Jeremiah",
+  "focus": [
+   0.4,
+   0.45
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/d/d3/123.The_Prophet_Jeremiah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "123.The Prophet Jeremiah.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "jhn": {
+  "pic": "jhn.jpg",
+  "title": "Peter denies Christ by the fire",
+  "focus": [
+   0.504,
+   0.522
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/6/62/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889478925%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89478925).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "job": {
+  "pic": "job.jpg",
+  "title": "Job and his friends",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/7/79/119.Job_Speaks_with_His_Friends.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "119.Job Speaks with His Friends.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "jol": {
+  "pic": "jol.jpg",
+  "title": "The plague of darkness",
+  "focus": [
+   0.4,
+   0.45
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/35/034.The_Ninth_Plague._Darkness.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "034.The Ninth Plague. Darkness.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "jos": {
+  "pic": "jos.jpg",
+  "title": "The walls of Jericho fall",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/e/ed/046.The_Walls_of_Jericho_Fall_Down.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "046.The Walls of Jericho Fall Down.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "jud": {
+  "pic": "jud.jpg",
+  "title": "Korah and his band swallowed up",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/5a/040.The_Death_of_Korah%2C_Dathan%2C_and_Abiram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "040.The Death of Korah, Dathan, and Abiram.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "lam": {
+  "pic": "lam.jpg",
+  "title": "Mourning over the ruin of Jerusalem",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/9/9f/124.People_Mourn_over_the_Destruction_of_Jerusalem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "124.People Mourn over the Destruction of Jerusalem.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "lev": {
+  "pic": "lev.jpg",
+  "title": "The Law given at Mount Sinai",
+  "focus": [
+   0.55,
+   0.6
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/8/88/038.The_Giving_of_the_Law_on_Mount_Sinai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "038.The Giving of the Law on Mount Sinai.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "luk": {
+  "pic": "luk.jpg",
+  "title": "The father embraces the prodigal son",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889482272%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89482272).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "mal": {
+  "pic": "mal.jpg",
+  "title": "Ezra reads the Law",
+  "focus": [
+   0.45,
+   0.3
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/b/b0/109.Ezra_Reads_the_Law_to_the_People.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "109.Ezra Reads the Law to the People.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "mat": {
+  "pic": "mat.jpg",
+  "title": "The wise men guided by the star",
+  "focus": [
+   0.556,
+   0.39
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889474948%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89474948).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "mic": {
+  "pic": "mic.jpg",
+  "title": "Micah calls Israel to repent",
+  "focus": [
+   0.4,
+   0.45
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/2/29/139.Micah_Exhorts_the_Israelites_to_Repent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "139.Micah Exhorts the Israelites to Repent.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "mrk": {
+  "pic": "mrk.jpg",
+  "title": "John the Baptist preaching in the wilderness",
+  "focus": [
+   0.397,
+   0.3
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889475438%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89475438).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "nah": {
+  "pic": "nah.jpg",
+  "title": "Jonah preaches in Nineveh",
+  "focus": [
+   0.55,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/e/e9/138.Jonah_Preaches_to_the_Ninevites.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "138.Jonah Preaches to the Ninevites.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "neh": {
+  "pic": "neh.jpg",
+  "title": "Nehemiah views the ruined walls",
+  "focus": [
+   0.4,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/53/108.Nehemiah_Views_the_Ruins_of_Jerusalem%27s_Walls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "108.Nehemiah Views the Ruins of Jerusalem's Walls.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "num": {
+  "pic": "num.jpg",
+  "title": "The spies return with grapes from Canaan",
+  "focus": [
+   0.42,
+   0.45
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/3b/041B.The_Spies_Return_from_the_Promised_Land.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "041B.The Spies Return from the Promised Land.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "oba": {
+  "pic": "oba.jpg",
+  "title": "Jacob and Esau meet",
+  "focus": [
+   0.52,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/1/1c/025.Jacob_and_Esau_Meet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "025.Jacob and Esau Meet.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "phm": {
+  "pic": "phm.jpg",
+  "title": "Paul in prison gives a letter to Tychicus",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/a/a1/St_Paul_in_prison.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "St Paul in prison.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "php": {
+  "pic": "php.jpg",
+  "title": "Paul arrested in Jerusalem",
+  "focus": [
+   0.55,
+   0.35
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Paul_Addresses_the_Crowd_After_His_Arrest_%2889485728%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Paul Addresses the Crowd After His Arrest (89485728).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "pro": {
+  "pic": "pro.jpg",
+  "title": "Solomon receives the Queen of Sheba",
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/7/7d/086.Solomon_Receives_the_Queen_of_Sheba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "086.Solomon Receives the Queen of Sheba.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "psa": {
+  "pic": "psa.jpg",
+  "title": "David with his harp as Saul hurls the spear",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/4/4e/072.Saul_Attempts_to_Kill_David.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "072.Saul Attempts to Kill David.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "rev": {
+  "pic": "rev.jpg",
+  "title": "Death on the pale horse",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/6/67/Gustave_Dore_-_Death_on_the_Pale_Horse.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Gustave Dore - Death on the Pale Horse.png",
+  "artist": "Gustave Doré, 1866"
+ },
+ "rom": {
+  "pic": "rom.jpg",
+  "title": "The apostles preach the gospel",
+  "focus": [
+   0.34,
+   0.3
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889484816%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89484816).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "rut": {
+  "pic": "rut.jpg",
+  "title": "Ruth gleans in the field of Boaz",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/2/2e/069.Ruth_and_Boaz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "069.Ruth and Boaz.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "tit": {
+  "pic": "tit.jpg",
+  "title": "Paul shipwrecked on Malta",
+  "focus": [
+   0.447,
+   0.354
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Pismo_Swiete_Starego_i_Nowego_Testamentu._T._2_1874_%2889485783%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "Pismo Swiete Starego i Nowego Testamentu. T. 2 1874 (89485783).jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "zec": {
+  "pic": "zec.jpg",
+  "title": "Zechariah's vision of four chariots",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/5d/140.Zechariah%27s_Vision_of_Four_Chariots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "140.Zechariah's Vision of Four Chariots.jpg",
+  "artist": "Gustave Doré, 1866"
+ },
+ "zep": {
+  "pic": "zep.jpg",
+  "title": "The prophets of Baal destroyed",
+  "focus": [
+   0.4,
+   0.4
+  ],
+  "source": "https://upload.wikimedia.org/wikipedia/commons/2/26/090.The_Prophets_of_Baal_Are_Slaughtered.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "file": "090.The Prophets of Baal Are Slaughtered.jpg",
+  "artist": "Gustave Doré, 1866"
+ }
+}
