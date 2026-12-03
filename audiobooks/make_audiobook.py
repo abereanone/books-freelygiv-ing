@@ -49,13 +49,14 @@ def segments_for(book: dict, chapters: set, prepared: dict | None = None) -> lis
         if ci not in chapters:
             continue
         blocks = list(ch["blocks"])
-        if ci == 0:
+        bible = ch.get("book") is not None   # each Bible chapter stands alone: no book title, no "The end of"
+        if ci == 0 and not bible:
             by, end = WORDS.get(book["lang"], WORDS["en"])
             opening = f"{book['title']}." + (f" {by} {book['author']}." if book["author"] else "")
             if blocks and blocks[0]["kind"] == "h" and blocks[0]["text"].rstrip(".") == book["title"]:
                 blocks = blocks[1:]
             blocks.insert(0, {"kind": "h", "text": opening})
-        if ci == len(chs) - 1:
+        if ci == len(chs) - 1 and not bible:
             blocks.append({"kind": "h", "text": f"{WORDS.get(book['lang'], WORDS['en'])[1]} {book['title']}."})
         for bi, b in enumerate(blocks):
             src = b.get("rich") or b["text"]
