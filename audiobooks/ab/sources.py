@@ -303,10 +303,13 @@ def from_bsb(only: list | None = None) -> list:
             else:
                 heading, title = f"{b['spoken']}, chapter {n}", f"{b['name']} {n}"
             text = " ".join(v["text"] for v in ch)
+            blocks = [{"kind": "h", "text": heading + "."}]
+            if ch[0].get("title"):        # a psalm's superscription ("A Psalm of David...")
+                blocks.append({"kind": "p", "text": ch[0]["title"]})
             chapters.append({
                 "title": title,
                 "book": code, "chapter": n,
-                "blocks": [{"kind": "h", "text": heading + "."}, {"kind": "p", "text": text}],
+                "blocks": blocks + [{"kind": "p", "text": text}],
             })
     return chapters
 

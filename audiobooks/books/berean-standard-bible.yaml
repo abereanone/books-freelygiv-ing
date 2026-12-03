@@ -1,0 +1,3 @@
+# Psalms first (Michael, 2026-12-02). Remove `books` to record the whole Bible;
+# the Psalms already recorded are reused (audio is cached by text).
+books: [psa]
