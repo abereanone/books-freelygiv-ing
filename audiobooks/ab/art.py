@@ -105,3 +105,68 @@ def frame(cover_path: Path, out: Path, title: str, author: str, chapter: str,
     out.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out, "PNG", optimize=True)
     return out
+
+
+# --- Bible books: an engraving card (Doré, public domain) -----------------------------------
+NIGHT, CREAM, GOLD, DIM = (16, 18, 22), (240, 230, 208), (201, 164, 92), (150, 140, 120)
+
+
+def _tracked(d, xy, text: str, font, fill, spacing: float) -> int:
+    """Letter-spaced text; returns its width."""
+    x, y = xy
+    for ch in text:
+        d.text((x, y), ch, font=font, fill=fill)
+        x += d.textlength(ch, font=font) + spacing
+    return int(x - xy[0] - spacing)
+
+
+def engraving(picture: Path, out: Path, title: str, label: str, line: str, focus: tuple = (0.5, 0.5),
+              zoom: float = 1.0, credit: str = "", size: tuple = (1920, 1080)) -> Path:
+    """A dark card: the engraving, tinted ink-and-parchment, fills the right two thirds and fades into a
+    night panel on the left that holds a gold label, the title in large capitals, and one line under it.
+    focus is the point of the picture (fractions) to keep in view; zoom > 1 crops closer."""
+    W, H = size
+    pw = int(W * 0.66)
+    src = Image.open(picture).convert("L")
+    aspect = pw / H
+    cw = min(src.width / zoom, src.height * aspect / zoom)
+    ch_ = cw / aspect
+    cx = min(max(focus[0] * src.width - cw / 2, 0), src.width - cw)
+    cy = min(max(focus[1] * src.height - ch_ / 2, 0), src.height - ch_)
+    pic = src.crop((int(cx), int(cy), int(cx + cw), int(cy + ch_))).resize((pw, H), Image.LANCZOS)
+    pic = ImageOps.autocontrast(pic, cutoff=1)
+    pic = ImageOps.colorize(pic, black=NIGHT, white=CREAM, mid=(118, 102, 80))
+    canvas = Image.new("RGB", size, NIGHT)
+    canvas.paste(pic, (W - pw, 0))
+    fade = int(W * 0.16)                                   # picture melts into the panel
+    grad = ImageOps.invert(Image.linear_gradient("L").rotate(90)).resize((fade, H))   # solid at the panel side
+    canvas.paste(Image.new("RGB", (fade, H), NIGHT), (W - pw, 0), grad)
+    shade = Image.linear_gradient("L").resize((W, H)).point(lambda v: int(v * 0.35))   # darker toward the foot
+    canvas.paste(Image.new("RGB", size, NIGHT), (0, 0), shade)
+
+    d = ImageDraw.Draw(canvas)
+    x = int(W * 0.06)
+    max_w = int(W * 0.40)
+    lf = ImageFont.truetype(SANS, int(H * 0.030))
+    size_t = int(H * 0.22)
+    tf = ImageFont.truetype(SERIF_B, size_t)
+    caps = title.upper()
+    while size_t > 40 and d.textlength(caps, font=tf) + len(caps) * size_t * 0.04 > max_w:
+        size_t -= 4
+        tf = ImageFont.truetype(SERIF_B, size_t)
+    sf = ImageFont.truetype(SERIF_I, int(H * 0.058))
+    block = int(H * 0.03) + int(H * 0.05) + size_t + int(H * 0.06) + int(H * 0.07)
+    y = (H - block) // 2
+    _tracked(d, (x + 4, y), label.upper(), lf, GOLD, H * 0.006)
+    y += int(H * 0.03) + int(H * 0.035)
+    _tracked(d, (x, y), caps, tf, CREAM, size_t * 0.04)
+    y += size_t + int(H * 0.045)
+    d.line((x + 4, y, x + 4 + int(W * 0.06), y), fill=GOLD, width=max(2, H // 360))
+    y += int(H * 0.03)
+    d.text((x + 2, y), line, font=sf, fill=CREAM)
+    if credit:
+        cf = ImageFont.truetype(SERIF_I, max(14, int(H * 0.018)))
+        d.text((W - int(W * 0.015) - d.textlength(credit, font=cf), H - int(H * 0.04)), credit, font=cf, fill=DIM)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out, "PNG", optimize=True)
+    return out

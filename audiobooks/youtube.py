@@ -148,13 +148,25 @@ def main() -> None:
     # One Bible book: its own video in the BSB series (PLAN.md section 5), titled by the book.
     name = " and ".join(BIBLE_BOOKS[b]["name"] for b in books.split(",")) if books else m["title"]
     card_title, card_by = (name, m["title"]) if books else (m["title"], m["author"])
+    yt_cfg = sources.overrides(slug).get("youtube") or {}
+    bart = (yt_cfg.get("art") or {}).get(books.split(",")[0], {}) if books else {}
+    credit = yt_cfg.get("credit", "")
+
+    def engraving_card(spec: dict, png: Path, line: str, size: tuple) -> Path:
+        return art.engraving(ROOT / "art" / "bible" / spec["pic"], png, card_title, card_by, line,
+                             focus=tuple(spec.get("focus", (0.5, 0.5))), zoom=spec.get("zoom", 1.0),
+                             credit=credit, size=size)
     for pi, chs in enumerate(parts, 1):
         title = (f"{name}: {m['title']} (Audio Bible)" if books else
                  m["title"] + (f" (Part {pi} of {len(parts)})" if len(parts) > 1 else "") + (" (Audiobook)" if lang == "en" else " (Audiolibro)"))
         cards, concat = [], []
         for c in chs:
             png = yt / "_cards" / f"{c['n']:04d}.png"
-            art.frame(pictures.get(c["n"], cover), png, card_title, card_by, c["title"])
+            spec = (bart.get("chapters") or {}).get(int(c["title"].split()[-1])) if bart else None
+            if spec:
+                engraving_card(spec, png, f"Chapter {c['title'].split()[-1]}", (1920, 1080))   # the title already says Jonah
+            else:
+                art.frame(pictures.get(c["n"], cover), png, card_title, card_by, c["title"])
             cards.append(png)
             concat.append(f"file '{png.as_posix()}'\nduration {c['duration']:.3f}\n")
         concat.append(f"file '{cards[-1].as_posix()}'\n")  # concat demuxer needs the last file twice
@@ -177,6 +189,7 @@ def main() -> None:
                  f"Free to read, download and listen: {SITE}/audio/{slug}/",
                  f"{DISCLOSURE.get(lang, DISCLOSURE['en'])} {m['title']} is {meta.get('license', 'public domain')}."]) + [
                  *([f"{PREPARED.get(lang, PREPARED['en'])} {prep}."] if (prep := sources.author_name(meta, "audioPrepared")) else []),
+                 *([f"Pictures: {credit}, engravings for the Bible (public domain)."] if bart else []),
                  "",
                  "Chapters" if lang == "en" else "Capítulos"]
         t = 0.0
@@ -191,8 +204,11 @@ def main() -> None:
             encoding="utf-8")
         print(f"{mp4.name}  ({t / 3600:.2f} h, {mp4.stat().st_size / 1e6:.0f} MB)")
 
-    art.frame(cover, yt / "thumbnail.png", card_title, card_by,
-              "Audiobook" if lang == "en" else "Audiolibro")
+    if bart.get("thumb"):
+        engraving_card(bart["thumb"], yt / "thumbnail.png", "Audio Bible", (1280, 720))
+    else:
+        art.frame(cover, yt / "thumbnail.png", card_title, card_by,
+                  "Audiobook" if lang == "en" else "Audiolibro")
     print(f"kit: {yt}")
 
 
