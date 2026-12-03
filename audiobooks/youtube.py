@@ -1,6 +1,7 @@
 """YouTube upload kit for a finished audiobook: one video per book (decided 2026-12-01).
 
     python audiobooks/youtube.py SLUG
+    python audiobooks/youtube.py berean-standard-bible --books jon   # one Bible book (out/berean-standard-bible-jon/)
 
 Writes out/SLUG/youtube/:
   <Title>.mp4        the book, each chapter showing its own card (cover, book title, chapter
@@ -70,7 +71,7 @@ def captions(chapters: list, timeline: dict, segs: dict) -> list:
     cues, offset = [], 0.0
     for c in chapters:
         for start, end, sid in timeline[c["n"]]:
-            text = unrespell(segs.get(sid, ""))
+            text = unrespell(re.sub(r"\[[^\]]*\]\s*", "", segs.get(sid, "")))   # v3 delivery notes are not spoken
             sentences = [s for s in re.split(r"(?<=[.!?”])\s+", text) if s.strip()]
             total = sum(len(s) for s in sentences) or 1
             t = start
@@ -126,9 +127,13 @@ def pdf_pictures(slug: str, chapters: list, yt: Path) -> dict:
     return out
 
 
+BIBLE_BOOKS = json.loads((ROOT / "ab" / "bible_books.json").read_text(encoding="utf-8"))
+
+
 def main() -> None:
     slug = sys.argv[1]
-    out = ROOT / "out" / slug
+    books = sys.argv[sys.argv.index("--books") + 1] if "--books" in sys.argv else None
+    out = ROOT / "out" / (f"{slug}-{books.replace(',', '-')}" if books else slug)
     yt = out / "youtube"
     yt.mkdir(parents=True, exist_ok=True)
     m = json.loads((out / "audio.json").read_text(encoding="utf-8"))
@@ -140,12 +145,16 @@ def main() -> None:
     parts = parts_of(m["chapters"])
     pictures = pdf_pictures(slug, m["chapters"], yt)
 
+    # One Bible book: its own video in the BSB series (PLAN.md section 5), titled by the book.
+    name = " and ".join(BIBLE_BOOKS[b]["name"] for b in books.split(",")) if books else m["title"]
+    card_title, card_by = (name, m["title"]) if books else (m["title"], m["author"])
     for pi, chs in enumerate(parts, 1):
-        title = m["title"] + (f" (Part {pi} of {len(parts)})" if len(parts) > 1 else "") + (" (Audiobook)" if lang == "en" else " (Audiolibro)")
+        title = (f"{name}: {m['title']} (Audio Bible)" if books else
+                 m["title"] + (f" (Part {pi} of {len(parts)})" if len(parts) > 1 else "") + (" (Audiobook)" if lang == "en" else " (Audiolibro)"))
         cards, concat = [], []
         for c in chs:
             png = yt / "_cards" / f"{c['n']:04d}.png"
-            art.frame(pictures.get(c["n"], cover), png, m["title"], m["author"], c["title"])
+            art.frame(pictures.get(c["n"], cover), png, card_title, card_by, c["title"])
             cards.append(png)
             concat.append(f"file '{png.as_posix()}'\nduration {c['duration']:.3f}\n")
         concat.append(f"file '{cards[-1].as_posix()}'\n")  # concat demuxer needs the last file twice
@@ -160,9 +169,13 @@ def main() -> None:
                        check=True)
         suffix = f"-part{pi}" if len(parts) > 1 else ""
 
-        lines = [plain(meta.get("description", "")), "",
+        lines = ([f"The Book of {name} from the {m['title']} (BSB), read by a narrator with a voice for each speaker.", "",
+                  f"Listen free, by book and chapter: {SITE}/audio/{slug}/",
+                  "Narrated by AI voices. The BSB is dedicated to the public domain; this text prints the divine name "
+                  "Yahweh and marks a plural \"you\" where English hides it."] if books else
+                 [plain(meta.get("description", "")), "",
                  f"Free to read, download and listen: {SITE}/audio/{slug}/",
-                 f"{DISCLOSURE.get(lang, DISCLOSURE['en'])} {m['title']} is {meta.get('license', 'public domain')}.",
+                 f"{DISCLOSURE.get(lang, DISCLOSURE['en'])} {m['title']} is {meta.get('license', 'public domain')}."]) + [
                  *([f"{PREPARED.get(lang, PREPARED['en'])} {prep}."] if (prep := sources.author_name(meta, "audioPrepared")) else []),
                  "",
                  "Chapters" if lang == "en" else "Capítulos"]
@@ -178,7 +191,7 @@ def main() -> None:
             encoding="utf-8")
         print(f"{mp4.name}  ({t / 3600:.2f} h, {mp4.stat().st_size / 1e6:.0f} MB)")
 
-    art.frame(cover, yt / "thumbnail.png", m["title"], m["author"],
+    art.frame(cover, yt / "thumbnail.png", card_title, card_by,
               "Audiobook" if lang == "en" else "Audiolibro")
     print(f"kit: {yt}")
 
