@@ -1,25 +1,29 @@
 # The order books are recorded in by nightly.py (PLAN.md section 1).
-# A book may override engine/voice: - {slug: x, voice: VOICE_ID}
+# Each book names one of the voices below: - {slug: x, voice: NAME}
 defaults:
   engine: elevenlabs
   preparer: michael-coughlin   # person credited "Audiobook prepared by" (publish.py)
-  voice: ZdXJeo3TwcwO3wHMBwGV   # "BFG British Elder", chosen by ear on Election (2026-12-02)
+  voice: british-elder         # only used to read the account's credits; every book picks its own
 
-# Saved voices, chosen by Michael (ElevenLabs Voice Design, owned by the account):
-#   ZdXJeo3TwcwO3wHMBwGV  BFG British Elder      (Election)
-#   nmXO1zDz1r1Tojkd4D80  BFG Elder Gravel       (Psalm 119, Joe's children's devotions)
-#   xupYcx58OsSKvvp8PnWI  BFG Revival Baritone   (Sinners, All of Grace)
-#   DyDP4SRZBEXAuX7W0Flm  BFG Booming Preacher   (saved for a future book, 2026-12-02)
+# Michael's named voices (ElevenLabs Voice Design, owned by the account). Pick one per book by name.
+# Turbo costs ~0.24 credits a character; v3 about twice that. v3 stability is 0.0, 0.5 or 1.0 only.
+voices:
+  british-elder:      {id: ZdXJeo3TwcwO3wHMBwGV, model: eleven_turbo_v2_5, stability: 0.5}   # Election
+  british-elder-v3:   {id: ZdXJeo3TwcwO3wHMBwGV, model: eleven_v3, stability: 0.0}           # BSB; Michael's pick on Psalm 117, 2026-12-02
+  elder-gravel:       {id: nmXO1zDz1r1Tojkd4D80, model: eleven_turbo_v2_5, stability: 0.5}   # Psalm 119, children's devotions
+  elder-gravel-v3:    {id: nmXO1zDz1r1Tojkd4D80, model: eleven_v3, stability: 0.5}           # sampled on Psalm 117, 2026-12-02
+  revival-baritone:   {id: xupYcx58OsSKvvp8PnWI, model: eleven_turbo_v2_5, stability: 0.5}   # Sinners, All of Grace
+  booming-preacher:   {id: DyDP4SRZBEXAuX7W0Flm, model: eleven_turbo_v2_5, stability: 0.5}   # saved for a future book
 
 books:
   # Phase 1: Michael's, Joe's, the BSB, then their Spanish editions
-  - on-the-election-of-infants
-  - {slug: meditations-on-psalm-119, voice: nmXO1zDz1r1Tojkd4D80}   # "BFG Elder Gravel", Michael's choice 2026-12-02
-  - {slug: sinners-in-the-hands-of-an-angry-god-modern, voice: xupYcx58OsSKvvp8PnWI}   # "BFG Revival Baritone", Michael's pick 2026-12-02
-  - {slug: all-of-grace-modern, voice: xupYcx58OsSKvvp8PnWI}                         # same voice, Michael 2026-12-02
+  - {slug: on-the-election-of-infants, voice: british-elder}
+  - {slug: meditations-on-psalm-119, voice: elder-gravel}   # Michael's choice 2026-12-02
+  - {slug: sinners-in-the-hands-of-an-angry-god-modern, voice: revival-baritone}   # Michael's pick 2026-12-02
+  - {slug: all-of-grace-modern, voice: revival-baritone}   # Michael 2026-12-02
   - our-sin-his-mercy   # voice not chosen; 1140/1190 segments already in British Elder (runner bug, 2026-12-02)
-  - {slug: our-sin-his-mercy-childrens-devotions, voice: nmXO1zDz1r1Tojkd4D80}   # "BFG Elder Gravel", chosen 2026-12-02
-  - berean-standard-bible
+  - {slug: our-sin-his-mercy-childrens-devotions, voice: elder-gravel}   # chosen 2026-12-02
+  - {slug: berean-standard-bible, voice: british-elder-v3}   # Michael 2026-12-02
   - sobre-la-eleccion-de-los-infantes
   - meditaciones-sobre-el-salmo-119
   - nuestro-pecado-su-misericordia

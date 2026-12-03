@@ -24,7 +24,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     qtext = (ROOT / "queue.yaml").read_text(encoding="utf-8")
     q = yaml.safe_load(qtext)
-    names = dict(re.findall(r"^#\s+(\w{20})\s+(.+?)\s{2,}", qtext, re.M))   # saved voices, from the comments
+    names = {n: f"{n}, {v.get('model', '').replace('eleven_', '')}" for n, v in (q.get("voices") or {}).items()}
     queue = [(i["slug"], i.get("voice")) if isinstance(i, dict) else (i, None) for i in q["books"]]
     qpos = {s: n for n, (s, _) in enumerate(queue, 1)}
 

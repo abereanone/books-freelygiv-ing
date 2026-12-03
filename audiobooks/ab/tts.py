@@ -105,7 +105,7 @@ class ElevenLabs:
     URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps"
 
     def __init__(self, voice: str, model: str = "eleven_turbo_v2_5", lang: str = "en",
-                 stability: float = 0.5, similarity: float = 0.75, speed: float = 1.0):
+                 stability: float = 0.5, similarity: float = 0.75, speed: float = 1.0, style: float | None = None):
         import requests
         self.http = requests.Session()
         self.key_ = env("ELEVENLABS_API_KEY")
@@ -113,6 +113,8 @@ class ElevenLabs:
             raise SystemExit("ELEVENLABS_API_KEY is not set (add it to books-freelygiv-ing/.env)")
         self.voice, self.model, self.lang = voice, model, lang
         self.settings = {"stability": stability, "similarity_boost": similarity, "speed": speed}
+        if style is not None:
+            self.settings["style"] = style
 
     def key(self) -> str:
         return f"elevenlabs|{self.model}|{self.voice}|{json.dumps(self.settings, sort_keys=True)}"
@@ -124,8 +126,9 @@ class ElevenLabs:
         return {"used": j["character_count"], "limit": j["character_limit"], "reset_unix": j.get("next_character_count_reset_unix")}
 
     def synth(self, text: str, prev: str = "", nxt: str = "") -> tuple[np.ndarray, dict | None]:
-        body = {"text": text, "model_id": self.model, "voice_settings": self.settings,
-                "previous_text": prev[-1000:] or None, "next_text": nxt[:1000] or None}
+        body = {"text": text, "model_id": self.model, "voice_settings": self.settings}
+        if self.model != "eleven_v3":   # v3 takes no previous/next text
+            body.update({"previous_text": prev[-1000:] or None, "next_text": nxt[:1000] or None})
         if self.lang != "en":
             body["language_code"] = self.lang
         for attempt in range(6):
@@ -142,12 +145,24 @@ class ElevenLabs:
         raise RuntimeError("ElevenLabs kept failing")
 
 
+def presets() -> dict:
+    """Michael's named voices: queue.yaml `voices:` (voice id, model, stability, style)."""
+    import yaml
+    q = yaml.safe_load((Path(__file__).resolve().parent.parent / "queue.yaml").read_text(encoding="utf-8")) or {}
+    return q.get("voices") or {}
+
+
 def engine(name: str, voice: str | None, lang: str):
     if name == "kokoro":
         return Kokoro(voice, lang)
     if name == "elevenlabs":
         if not voice:
-            raise SystemExit("--voice is required for elevenlabs (a voice id)")
+            raise SystemExit("--voice is required for elevenlabs (a preset name from queue.yaml, or a voice id)")
+        p = presets().get(voice)
+        if p:
+            return ElevenLabs(p["id"], model=p.get("model", "eleven_turbo_v2_5"), lang=lang,
+                              stability=p.get("stability", 0.5), similarity=p.get("similarity", 0.75),
+                              speed=p.get("speed", 1.0), style=p.get("style"))
         return ElevenLabs(voice, lang=lang)
     raise SystemExit(f"unknown engine {name}")
 
