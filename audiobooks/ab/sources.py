@@ -301,7 +301,7 @@ def from_bsb(only: list | None = None) -> list:
             elif code == "psa":
                 heading, title = f"Psalm {n}", f"Psalm {n}"
             else:
-                heading, title = f"{b['spoken']}, chapter {n}", f"{b['name']} {n}"
+                heading, title = f"{b['spoken']} {n}", f"{b['name']} {n}"   # "Jonah 4" (Michael, 2026-12-03)
             text = " ".join(v["text"] for v in ch)
             blocks = [{"kind": "h", "text": heading + "."}]
             if ch[0].get("title"):        # a psalm's superscription ("A Psalm of David...")
@@ -417,7 +417,7 @@ def from_pdf(path: Path, cfg: dict) -> list:
     return chapters
 
 
-def load(slug: str, source: str | None = None) -> dict:
+def load(slug: str, source: str | None = None, bible_books: list | None = None) -> dict:
     meta = book_yaml(slug)
     ov = overrides(slug)
     source = source or ov.get("source")
@@ -425,7 +425,7 @@ def load(slug: str, source: str | None = None) -> dict:
     htmls = sorted(content.glob("*.html")) if content.exists() else []
     epubs = sorted(content.glob("*.epub")) if content.exists() else []
     if slug == "berean-standard-bible" or source == "bsb":
-        chapters, used = from_bsb(ov.get("books")), "bsb"
+        chapters, used = from_bsb(bible_books or ov.get("books")), "bsb"
     elif (source in (None, "html")) and htmls:
         chapters, used = from_html(htmls[0]), htmls[0].name
     elif (source in (None, "epub")) and epubs:

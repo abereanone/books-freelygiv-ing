@@ -1,3 +1,25 @@
 # Psalms first (Michael, 2026-12-02). Remove `books` to record the whole Bible;
 # the Psalms already recorded are reused (audio is cached by text).
 books: [psa]
+
+# Character voices (ab/cast.py, bible-voices.html). Only `books` listed here get them; the rest,
+# and any role with no voice yet, are read by the narrator. Fix one quotation: override: {jon-1-q3: narrator}
+cast:
+  books: [jon]
+  voices:
+    god: cast-god
+    man-middle: cast-man-middle
+    man-old: cast-man-old
+    ruler: cast-ruler
+    crowd: cast-crowd
+  override: {}
+  # Delivery notes (eleven_v3 audio tags) for one quotation; character voices only, never the narrator.
+  # Jonah 1-3 were kept without notes ("FANTASTIC already", Michael 2026-12-03); chapter 4 got these.
+  notes:
+    jon-4-q1: ["[exasperated]", "[angry]", "[bitter, sarcastic]", "[despairing]"]   # one per sentence
+    jon-4-q2: "[gently]"
+    jon-4-q3: "[faint, despairing]"
+    jon-4-q4: "[gently]"
+    jon-4-q5: "[angry]"
+    jon-4-q6: "[angry]"
+    jon-4-q7: "[tender, compassionate]"

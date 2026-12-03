@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -23,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from ab import prep, assemble, check, sources, speech, tts  # noqa: E402
+from ab import prep, assemble, cast, check, sources, speech, tts  # noqa: E402
 
 MONTHLY_CHARS = 2_500_000  # Pro: 610k credits a month at ~0.24 credits per char (measured on Psalm 119, 2026-12-02)
 CHARS_PER_HOUR = 49_000   # measured: Psalm 119 in Elder Gravel, 392,917 chars = 8.07 h (2026-12-02)
@@ -42,7 +43,36 @@ def parse_range(s: str | None, n: int) -> set:
     return out
 
 
-def segments_for(book: dict, chapters: set, prepared: dict | None = None) -> list:
+def cast_segments(ci: int, bi: int, ch: dict, text: str, cfg: dict, lang: str) -> list:
+    """One Bible paragraph cut into narration and quotation runs, each with its own voice (ab/cast.py)."""
+    runs, report = cast.runs_for(ch["book"], ch["chapter"], ch["title"], text, cfg)
+    cast_segments.report += [f"\n## {ch['title']}\n"] + report
+    segs = []
+    for ri, r in enumerate(runs):
+        t = speech.spoken(r["text"], "p", lang)
+        if not t or not any(c.isalnum() for c in t):
+            continue
+        # v3 delivery note, e.g. "[bitter, angry]", or a list: one note per sentence, in order (a single note
+        # fades over a long speech). Added after speech.spoken, which would read the brackets aloud.
+        note = (cfg.get("notes") or {}).get(r.get("qid", ""))
+        if note and r.get("voice"):
+            if isinstance(note, list):
+                sents = re.split(r"(?<=[.!?])\s+", t)
+                t = " ".join(f"{note[i]} {s}" if i < len(note) else s for i, s in enumerate(sents))
+            else:
+                t = f"{note} {t}"
+        pieces = speech.split_long(t, SEGMENT_LIMIT)
+        for pi, piece in enumerate(pieces):
+            segs.append({"id": f"{ci + 1}.{bi + 1}.{ri + 1}.{pi + 1}", "chapter": ci, "kind": "p", "text": piece,
+                         "voice": r["voice"], "speaker": r.get("speaker", ""), "cast": True,
+                         "cont": not (ri == len(runs) - 1 and pi == len(pieces) - 1)})
+    return segs
+
+
+cast_segments.report = []
+
+
+def segments_for(book: dict, chapters: set, prepared: dict | None = None, cast_cfg: dict | None = None) -> list:
     segs = []
     chs = book["chapters"]
     for ci, ch in enumerate(chs):
@@ -59,6 +89,9 @@ def segments_for(book: dict, chapters: set, prepared: dict | None = None) -> lis
         if ci == len(chs) - 1 and not bible:
             blocks.append({"kind": "h", "text": f"{WORDS.get(book['lang'], WORDS['en'])[1]} {book['title']}."})
         for bi, b in enumerate(blocks):
+            if bible and cast_cfg and b["kind"] == "p" and ch["book"] in (cast_cfg.get("books") or []):
+                segs += cast_segments(ci, bi, ch, b["text"], cast_cfg, book["lang"])
+                continue
             src = b.get("rich") or b["text"]
             text = speech.spoken((prepared or {}).get(src, b["text"]), b["kind"], book["lang"])
             if not text or not any(c.isalnum() for c in text):
@@ -91,10 +124,13 @@ def main() -> None:
     ap.add_argument("--fix", action="store_true", help="with check: re-generate flagged segments once")
     ap.add_argument("--max-chars", type=int, help="stop generating after this many new characters")
     ap.add_argument("--no-prep", action="store_true", help="skip the narration prep (ab/prep.py)")
+    ap.add_argument("--books", help="Bible only: these books (e.g. jon,rut) instead of books/SLUG.yaml's; "
+                                    "built into out/SLUG-<books>/ so the published set is untouched")
     a = ap.parse_args()
 
     work = ROOT / "work" / a.slug
-    out = ROOT / "out" / a.slug
+    bible_books = a.books.split(",") if a.books else None
+    out = ROOT / "out" / (f"{a.slug}-{'-'.join(bible_books)}" if bible_books else a.slug)
     work.mkdir(parents=True, exist_ok=True)
     logf = (work / "log.txt").open("a", encoding="utf-8")
 
@@ -104,7 +140,8 @@ def main() -> None:
         logf.write(line + "\n")
         logf.flush()
 
-    book = sources.load(a.slug, a.source)
+    book = sources.load(a.slug, a.source, bible_books)
+    cast_cfg = sources.overrides(a.slug).get("cast") if book["source"] == "bsb" else None
     warn = sources.compare_sources(a.slug) if book["source"] != "bsb" else None
     if warn:
         log("WARNING " + warn)
@@ -119,7 +156,13 @@ def main() -> None:
             log(f"narration prep incomplete: {prep.prepare.missing} paragraphs not prepared; "
                 "not recording until prep finishes (re-run later, or --no-prep to record as printed)")
             sys.exit(PREP_INCOMPLETE)
-    segs = segments_for(book, chosen, prepared)
+    segs = segments_for(book, chosen, prepared, cast_cfg)
+    if cast_segments.report:
+        (work / "cast.md").write_text("# Who reads each quotation\n" + "\n".join(cast_segments.report) + "\n",
+                                      encoding="utf-8")
+        voices = sorted({s["voice"] for s in segs if s.get("voice")})
+        log(f"cast: {sum(1 for s in segs if s.get('voice'))} segments in {len(voices)} character voices "
+            f"({', '.join(voices)}); who says what: {work / 'cast.md'}")
     chars = sum(len(s["text"]) for s in segs)
     write_script(book, segs, work / "script.txt")
     log(f"{book['title']} ({book['source']}): {len(book['chapters'])} chapters, {len(segs)} segments, "
@@ -129,9 +172,15 @@ def main() -> None:
         return
 
     eng = tts.engine(a.engine, a.voice, book["lang"])
+    engines = {None: eng}                      # the narrator, plus one engine per character voice
+    for s in segs:
+        if s.get("voice") and s["voice"] not in engines:
+            engines[s["voice"]] = tts.engine(a.engine, s["voice"], book["lang"])
+    def eng_of(s):
+        return engines[s.get("voice")]
     for i, s in enumerate(segs):
-        s["engine"] = eng.key()
-        s["wav"] = str(tts.cache_path(work, eng, s["text"]))
+        s["engine"] = eng_of(s).key()
+        s["wav"] = str(tts.cache_path(work, eng_of(s), s["text"]))
 
     new = 0
     if a.stage in ("tts", "all"):
@@ -143,7 +192,7 @@ def main() -> None:
                 break
             prev = segs[i - 1]["text"] if i and segs[i - 1]["chapter"] == s["chapter"] else ""
             nxt = segs[i + 1]["text"] if i + 1 < len(segs) and segs[i + 1]["chapter"] == s["chapter"] else ""
-            _, made = tts.render(eng, work, s["text"], prev, nxt)
+            _, made = tts.render(eng_of(s), work, s["text"], prev, nxt)
             if made:
                 new += len(s["text"])
             if (i + 1) % 20 == 0 or i + 1 == len(segs):
@@ -166,7 +215,7 @@ def main() -> None:
         if a.fix and flagged and a.engine == "elevenlabs":
             for f in flagged:
                 Path(f["wav"]).unlink(missing_ok=True)
-                tts.render(eng, work, f["text"])
+                tts.render(eng_of(next(x for x in segs if x["id"] == f["id"])), work, f["text"])
             flagged = check.check_segments([s for s in segs if s["id"] in {f["id"] for f in flagged}], book["lang"], log)
         (work / "check.json").write_text(json.dumps(flagged, indent=1, ensure_ascii=False), encoding="utf-8")
         avg = sum(s.get("match", 1) for s in segs) / max(1, len(segs))

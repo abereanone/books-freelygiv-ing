@@ -38,15 +38,44 @@ def probe(path: Path) -> float:
     return float(r.stdout.strip() or 0)
 
 
+CAST_GAP = {"same": 0.22, "turn": 0.38}   # cast runs: same voice continuing, or the voice changing
+TARGET_RMS = 10 ** (-20 / 20)              # cast runs: every voice brought to the same speaking level
+
+
+def tidy(a: np.ndarray) -> np.ndarray:
+    """A cast run: silence trimmed to 40 ms each end, speech level matched across voices."""
+    win = int(0.01 * RATE)
+    if len(a) < win * 4:
+        return a
+    frames = np.sqrt(np.mean(a[:len(a) // win * win].reshape(-1, win) ** 2, axis=1))
+    loud = np.nonzero(frames > 10 ** (-45 / 20))[0]
+    if not len(loud):
+        return a
+    a = a[max(0, loud[0] * win - int(0.04 * RATE)):min(len(a), (loud[-1] + 1) * win + int(0.04 * RATE))]
+    speech = frames[loud[0]:loud[-1] + 1]
+    speech = speech[speech > 10 ** (-40 / 20)]
+    rms = float(np.sqrt(np.mean(speech ** 2))) if len(speech) else 0
+    if rms:
+        gain = min(TARGET_RMS / rms, 10 ** (12 / 20))      # at most +12 dB
+        peak = float(np.max(np.abs(a))) or 1
+        a = a * min(gain, 0.97 / peak)
+    return a
+
+
 def chapter_wav(segs: list, out: Path) -> list:
     """Concatenate one chapter's segment WAVs with pauses. Returns [(start, end, seg_id)]."""
     parts, t, timeline = [], 0.0, []
+    cast = any(s.get("cast") for s in segs)
     for i, s in enumerate(segs):
         a = read_wav(Path(s["wav"]))
+        if cast:                                     # a dramatized chapter: every segment levelled alike
+            a = tidy(a)
         timeline.append((round(t, 3), round(t + len(a) / RATE, 3), s["id"]))
         parts.append(a)
         t += len(a) / RATE
         gap = PAUSE["end"] if i == len(segs) - 1 else PAUSE[s["kind"]] if not s.get("cont") else 0.25
+        if s.get("cast") and s.get("cont") and i + 1 < len(segs):
+            gap = CAST_GAP["same" if segs[i + 1].get("voice") == s.get("voice") else "turn"]
         parts.append(np.zeros(int(gap * RATE), dtype=np.float32))
         t += gap
     write_wav(out, np.concatenate(parts) if parts else np.zeros(RATE, dtype=np.float32))

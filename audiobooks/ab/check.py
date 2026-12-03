@@ -31,6 +31,7 @@ def model(lang: str):
 
 
 def words(text: str) -> list:
+    text = re.sub(r"\[[^\]]*\]", " ", text)          # v3 delivery notes ("[angry]") are not spoken
     text = text.lower().replace("’", "'")
     ws = re.findall(r"[a-záéíóúñü']+", text)
     ws = [w.strip("'") for w in ws if w.strip("'") and w not in NUMBER_WORDS]

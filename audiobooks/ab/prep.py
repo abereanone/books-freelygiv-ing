@@ -124,8 +124,17 @@ def words_ok(original: str, prepared: str) -> bool:
 def _call(batch: list[str], lang: str) -> dict[int, str]:
     prompt = ("Language of the book: " + ("Spanish" if lang == "es" else "English") + ".\n\n"
               + "\n\n".join(f"@@{i + 1}\n{src}" for i, src in enumerate(batch)))
+    text = ask(SYSTEM, prompt)
+    out = {}
+    for m in re.finditer(r"^@@(\d+)\s*\n(.*?)(?=^@@\d+\s*$|\Z)", text, re.S | re.M):
+        out[int(m.group(1)) - 1] = m.group(2).strip()
+    return out
+
+
+def ask(system: str, prompt: str, model: str = MODEL) -> str:
+    """One `claude -p` call with the local login; moves to the next account at a usage limit."""
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
-        f.write(SYSTEM)
+        f.write(system)
         sysfile = f.name
     acct = _account[0]
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDECODE", "CLAUDE_CODE_"))}
@@ -133,7 +142,7 @@ def _call(batch: list[str], lang: str) -> dict[int, str]:
         env["CLAUDE_CONFIG_DIR"] = ACCOUNT_DIRS[acct]
     try:
         r = subprocess.run(
-            ["claude", "-p", "--model", MODEL, "--output-format", "json", "--no-session-persistence",
+            ["claude", "-p", "--model", model, "--output-format", "json", "--no-session-persistence",
              "--system-prompt-file", sysfile, "--tools", "", "--setting-sources", "", "--disable-slash-commands"],
             input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=tempfile.gettempdir(),
             timeout=900, shell=os.name == "nt", env=env)
@@ -152,11 +161,7 @@ def _call(batch: list[str], lang: str) -> dict[int, str]:
                 _account[0] = acct + 1
             raise UsageLimit(f"account {ACCOUNT_DIRS[acct] or 'default'}: {detail}")
         raise RuntimeError(f"claude -p failed: {detail}")
-    text = json.loads(r.stdout).get("result", "")
-    out = {}
-    for m in re.finditer(r"^@@(\d+)\s*\n(.*?)(?=^@@\d+\s*$|\Z)", text, re.S | re.M):
-        out[int(m.group(1)) - 1] = m.group(2).strip()
-    return out
+    return json.loads(r.stdout).get("result", "")
 
 
 def prepare(blocks: list[dict], lang: str, log=print, workers: int = 3) -> dict:

@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 17523.29,
+ "duration": 17973.82,
  "chapters": [
   {
    "n": 1,
@@ -1056,6 +1056,34 @@
    "file": "psa-150.mp3",
    "duration": 37.14,
    "bytes": 297732
+  },
+  {
+   "n": 151,
+   "title": "Jonah 1",
+   "file": "jon-001.mp3",
+   "duration": 164.0,
+   "bytes": 1312742
+  },
+  {
+   "n": 152,
+   "title": "Jonah 2",
+   "file": "jon-002.mp3",
+   "duration": 88.2,
+   "bytes": 706284
+  },
+  {
+   "n": 153,
+   "title": "Jonah 3",
+   "file": "jon-003.mp3",
+   "duration": 87.16,
+   "bytes": 697924
+  },
+  {
+   "n": 154,
+   "title": "Jonah 4",
+   "file": "jon-004.mp3",
+   "duration": 111.17,
+   "bytes": 889977
   }
  ],
  "m4b": {
