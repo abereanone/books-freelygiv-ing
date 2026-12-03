@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 17973.82,
+ "duration": 17523.03,
  "chapters": [
   {
    "n": 1,
@@ -452,8 +452,8 @@
    "n": 64,
    "title": "Psalm 64",
    "file": "psa-064.mp3",
-   "duration": 72.06,
-   "bytes": 577136
+   "duration": 71.8,
+   "bytes": 575046
   },
   {
    "n": 65,
@@ -1088,8 +1088,8 @@
  ],
  "m4b": {
   "file": "berean-standard-bible.m4b",
-  "bytes": 142543195,
-  "duration": 17523.3
+  "bytes": 142546094,
+  "duration": 17523.1
  },
  "base": "https://files.books.freelygiv.ing/berean-standard-bible/audio/",
  "art": "podcast.jpg",
