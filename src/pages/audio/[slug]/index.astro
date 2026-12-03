@@ -4,6 +4,8 @@
 import Base from '../../../layouts/Base.astro';
 import { getAudiobooks, authorNames, bookAuthorSlug, bookCredits, clock } from '../../../lib/data.js';
 import BIBLE_BOOKS from '../../../../audiobooks/ab/bible_books.json';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export function getStaticPaths() {
   return getAudiobooks({ includeDrafts: import.meta.env.DEV }).map(({ slug, book, audio }) => ({
@@ -31,6 +33,10 @@ if (bible) {
     b.chs.push({ i, n: +n });
   });
 }
+// An engraving per Bible book (audiobooks/bible_art.py): shown above its chapters, loaded only once picked.
+const artIndex = path.join(process.cwd(), 'public', 'static', 'bible-art', 'index.json');
+const bibleArt: Record<string, { title: string; credit: string }> =
+  bible && fs.existsSync(artIndex) ? JSON.parse(fs.readFileSync(artIndex, 'utf-8')) : {};
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 // Listening apps that carry this book (the Audiobook button's outside sources in book.yaml).
 const APPS = ['Apple Podcasts', 'Spotify', 'Amazon Music', 'YouTube'];
@@ -100,6 +106,13 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
         )}
         {bibleBooks.map((b) => (
           <div class="ab-book" data-book={b.code} hidden={bibleBooks.length > 1}>
+            {bibleArt[b.code] && (
+              <figure class="ab-art mb-2">
+                <img src={`/static/bible-art/${b.code}.webp`} width="720" height="300" loading="lazy" decoding="async"
+                  alt={bibleArt[b.code].title} class="rounded" />
+                <figcaption class="small text-body-secondary">{bibleArt[b.code].title}{bibleArt[b.code].credit && ` · ${bibleArt[b.code].credit}`}</figcaption>
+              </figure>
+            )}
             <h2 class="h6 mb-2">{b.name}</h2>
             <div class="ab-chapters ab-grid" aria-label={`${b.name}: chapters`}>
               {b.chs.map(({ i, n }) => (
@@ -130,6 +143,8 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
   <style>
     .ab-chapters li { cursor: pointer; }
     .ab-chapters li.active { background: var(--bs-secondary-bg); font-weight: 600; }
+    .ab-art { margin: 0; max-width: 720px; }
+    .ab-art img { display: block; width: 100%; height: auto; }
     .ab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: .375rem; }
     .ab-grid .active, .ab-books .active { background: var(--bs-secondary-bg); font-weight: 600; }
   </style>

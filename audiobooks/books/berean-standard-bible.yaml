@@ -30,7 +30,9 @@ youtube:
   credit: "Gustave Doré, 1866"
   art:
     jon:
+      title: Jonah Is Spewed Forth by the Whale
       thumb: {pic: jon-dore-137-jonah-spewed-forth.jpg, focus: [0.55, 0.6]}
+      banner: {pic: jon-dore-137-jonah-spewed-forth.jpg, focus: [0.5, 0.5]}   # the site's Bible audio page (bible_art.py)
       chapters:
         1: {pic: jon-dore-137-jonah-spewed-forth.jpg, focus: [0.55, 0.6]}
         2: {pic: jon-dore-137-jonah-spewed-forth.jpg, focus: [0.62, 0.62], zoom: 1.3}
