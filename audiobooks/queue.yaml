@@ -14,6 +14,12 @@ voices:
   elder-gravel-v3:    {id: nmXO1zDz1r1Tojkd4D80, model: eleven_v3, stability: 0.5}           # sampled on Psalm 117, 2026-12-02
   revival-baritone:   {id: xupYcx58OsSKvvp8PnWI, model: eleven_turbo_v2_5, stability: 0.5}   # Sinners, All of Grace
   booming-preacher:   {id: DyDP4SRZBEXAuX7W0Flm, model: eleven_turbo_v2_5, stability: 0.5}   # saved for a future book
+  # BSB cast (bible-voices.html), Michael's picks 2026-12-03; v3 like the narrator (british-elder-v3)
+  cast-god:           {id: TTpccrqql0aHw03lzPsL, model: eleven_v3, stability: 0.0}   # God / the LORD
+  cast-man-middle:    {id: ulfFPg3jGbtneUgUAtXP, model: eleven_v3, stability: 0.0}   # Jonah, Aaron, Gideon...
+  cast-man-old:       {id: LNmGpcaDIIHOkjLyn4nE, model: eleven_v3, stability: 0.0}   # captain, Boaz, Eli...
+  cast-ruler:         {id: TqQOZaZQAi31h9WUI62C, model: eleven_v3, stability: 0.0}   # kings, Pharaoh, Pilate...
+  cast-crowd:         {id: u1mjn7hmCIbLJm0AZBVH, model: eleven_v3, stability: 0.0}   # sailors, crowds
 
 books:
   # Phase 1: Michael's, Joe's, the BSB, then their Spanish editions

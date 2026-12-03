@@ -191,6 +191,7 @@ const NT = [
   ['rev','Revelation',58449,96,'john jesus god angel crowd']
 ];
 
+const MADE = ['narrator', 'god', 'manM', 'manO', 'ruler', 'crowd'];   // saved account voices (queue.yaml cast-*)
 const CHARS_PER_HOUR = 42300;   // Psalms: 205,917 chars = 4 h 52 min
 const CREDITS_PER_CHAR = 0.489; // eleven_v3, measured on Psalms
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -207,7 +208,7 @@ let castRows = '';
   castRows += `<tr class="sep"><td colspan="4">${kinds[k]}</td></tr>`;
   Object.entries(CAST).filter(([,c]) => c[1]===k).forEach(([id,c]) => {
     const list = id === 'narrator' ? 'All 66 books' : uses[id].join(', ');
-    const st = id === 'narrator' ? '<span class="pill ok">Made</span>' : c[3] ? `<span class="pill wait">${esc(CAST[c[3]][0])}</span>` : '<span class="pill no">To design</span>';
+    const st = MADE.includes(id) ? '<span class="pill ok">Made</span>' : c[3] ? `<span class="pill wait">${esc(CAST[c[3]][0])}</span>` : '<span class="pill no">To design</span>';
     castRows += `<tr><td class="name">${esc(c[0])}${c[2]?`<small>${esc(c[2])}</small>`:''}</td><td data-label="Kind">${k==='core'?'Recurring':k==='book'?'Book':'Pool'}</td><td data-label="Speaks in">${esc(list)}</td><td data-label="Status">${st}</td></tr>`;
   });
 });
@@ -233,7 +234,7 @@ const left = all.filter(b => b[5] !== 'ok').reduce((s,b) => s + b[2], 0);
 const count = k => Object.values(CAST).filter(c => c[1]===k).length;
 const solo = all.filter(b => !b[4]).length, single = all.filter(b => b[4] && b[4].split(' ').length === 1).length;
 document.getElementById('tiles').innerHTML = [
-  [count('core') + count('pool'), `voices: ${count('core')} recurring, ${count('pool')} pool (narrator made)`],
+  [count('core') + count('pool'), `voices: ${count('core')} recurring, ${count('pool')} pool (${MADE.length} made)`],
   [solo, 'books narrator only'],
   [single, 'books with one voice (author reads)'],
   [all.length - solo - single, 'books with a cast'],
