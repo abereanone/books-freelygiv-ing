@@ -33,7 +33,8 @@ def model(lang: str):
 def words(text: str) -> list:
     text = text.lower().replace("’", "'")
     ws = re.findall(r"[a-záéíóúñü']+", text)
-    return [w.strip("'") for w in ws if w.strip("'") and w not in NUMBER_WORDS]
+    ws = [w.strip("'") for w in ws if w.strip("'") and w not in NUMBER_WORDS]
+    return [w[1:] if w.startswith("ps") else w for w in ws]   # silent p: "a psalm" is heard as "Assam"
 
 
 def duration(wav: Path) -> float:
@@ -41,11 +42,64 @@ def duration(wav: Path) -> float:
         return w.getnframes() / w.getframerate()
 
 
+def _close(x: str, y: str) -> bool:
+    return difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() >= 0.75
+
+
+def _respelled() -> list:
+    """lexicon.yaml respellings, reversed: Whisper may write the real spelling (Asaph) or not."""
+    try:
+        from .speech import LEXICON
+    except ImportError:
+        return []
+    return [(re.compile(rf"\b{re.escape(v)}\b"), re.sub(r"\\(.)", r"\1", pat.pattern[2:-2])) for pat, v in LEXICON]
+
+
+RESPELLED = _respelled()
+
+
+def _align(a: list, b: list) -> list:
+    """Spelling slack for long words only (5+ letters): Whisper splits compounds ("choir master",
+    "a sense" for ascents) and spells proper names its own way (Jeduthen, Esrahite). A heard word,
+    or two heard words joined, within 75% of an expected word is taken as that word; one heard word
+    within 75% of two expected words run together ("Assam" for "a psalm") is taken as both."""
+    want = set(a)
+    long = [w for w in want if len(w) >= 5]
+    pairs = {x + y: (x, y) for x, y in zip(a, a[1:]) if len(x + y) >= 5}
+    out, i = [], 0
+    while i < len(b):
+        w = b[i]
+        nxt = b[i + 1] if i + 1 < len(b) else ""
+        if nxt and nxt not in want and not any(_close(nxt, x) or _close(w, x) for x in long):
+            hit = next((x for x in long if _close(w + nxt, x)), None)
+            if hit:
+                out.append(hit)
+                i += 2
+                continue
+        if w not in want:
+            pair = next((pairs[x] for x in pairs if _close(w, x)), None)
+            if pair:
+                out.extend(pair)
+                i += 1
+                continue
+            w = next((x for x in long if _close(w, x)), w)
+        out.append(w)
+        i += 1
+    return out
+
+
 def match(expected: str, heard: str) -> float:
-    a, b = words(expected), words(heard)
-    if not a:
-        return 1.0
-    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+    real = expected
+    for p, k in RESPELLED:
+        real = p.sub(lambda _m, k=k: k, real)
+    best = 0.0
+    for text in {expected, real}:
+        a = words(text)
+        if not a:
+            return 1.0
+        b = _align(a, words(heard))
+        best = max(best, difflib.SequenceMatcher(None, a, b, autojunk=False).ratio())
+    return best
 
 
 def transcribe(wav: Path, lang: str, hint: str = "", beam: int = 1) -> str:

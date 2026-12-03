@@ -67,7 +67,7 @@ podcast art comes from `ab/art.py`. Directory submissions are tracked in `direct
 ## Nightly
 
 Windows task "BFG Audiobooks Nightly" (01:00 daily, from 2026-12-02) runs `nightly.py`. ElevenLabs
-bills credits, not characters: each run measures credits per character into
+bills credits, not characters: each run measures credits per character (per model: v3 costs about twice Turbo) into
 `credits_per_char.json` and sizes the next night's budget by it. `nightly.py --budget N` spends N
 characters now instead of tonight's share. A lock (`work/_nightly.lock`) stops two runs
 overlapping. Finished books go to `READY.md` to be heard; failures to `PROBLEMS.md`.

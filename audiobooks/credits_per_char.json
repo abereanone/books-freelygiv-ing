@@ -1,1 +1,7 @@
-{"ratio": 0.489, "measured": "2026-12-03"}
+{
+ "models": {
+  "eleven_turbo_v2_5": 0.24,
+  "eleven_v3": 0.489
+ },
+ "measured": "2026-12-03"
+}
