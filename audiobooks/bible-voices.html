@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSB Audiobook: Voice Cast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --bg: #f6f3ec; --surface: #ffffff; --fg: #1b2a33; --muted: #5d6a71; --line: #dcd6c8;
+  --accent: #a87a1f; --head: #1b2a33; --head-fg: #f4ead2;
+  --ok-bg: #e3f1e5; --ok-fg: #1f6b35; --wait-bg: #fbefd6; --wait-fg: #8a5a00;
+  --no-bg: #eceae4; --no-fg: #6b6b66; --core-bg: #e4ecf3; --core-fg: #1f4f75;
+  --display: 'Libre Baskerville', Georgia, serif; --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #12191e; --surface: #1b252b; --fg: #ece6d8; --muted: #9aa6ad; --line: #2e3a41;
+  --accent: #e0b04f; --head: #0d1316; --head-fg: #f4ead2;
+  --ok-bg: #1d3a26; --ok-fg: #8fd6a2; --wait-bg: #3d3014; --wait-fg: #f0c467;
+  --no-bg: #262f34; --no-fg: #a3aaa8; --core-bg: #1c3347; --core-fg: #9cc8ee; color-scheme: dark } }
+body { background: var(--bg); color: var(--fg); font: 16px/1.45 var(--body); margin: 0; padding: 28px 16px 40px }
+main { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px }
+header { display: grid; gap: 4px }
+h1 { font: 700 1.7rem/1.2 var(--display); margin: 0 }
+h2 { font: 700 1.15rem var(--display); margin: 10px 0 0 }
+.updated, .note { color: var(--muted); font-size: .92rem; margin: 0 }
+.updated a { color: var(--accent) }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px }
+.tile b { display: block; font: 700 1.6rem var(--display) }
+.tile span { color: var(--muted); font-size: .88rem }
+.wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px }
+table { width: 100%; border-collapse: collapse }
+th { background: var(--head); color: var(--head-fg); text-align: left; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; padding: 10px 12px; white-space: nowrap }
+td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top }
+tr.sep td { background: var(--bg); font: 700 .8rem var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 12px }
+td.name { font-family: var(--display); font-weight: 700; font-size: .98rem; white-space: nowrap }
+td.name small { display: block; font: 400 .85rem var(--body); color: var(--muted); white-space: normal; max-width: 22rem }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums }
+.chips { display: flex; flex-wrap: wrap; gap: 4px }
+.chip { font-size: .8rem; padding: 1px 8px; border-radius: 999px; background: var(--no-bg); color: var(--no-fg); white-space: nowrap }
+.chip.core { background: var(--core-bg); color: var(--core-fg); font-weight: 600 }
+.chip.book { background: var(--wait-bg); color: var(--wait-fg) }
+.pill { display: inline-block; font-size: .8rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap }
+.ok { background: var(--ok-bg); color: var(--ok-fg) } .wait { background: var(--wait-bg); color: var(--wait-fg) } .no { background: var(--no-bg); color: var(--no-fg) }
+.bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--accent); vertical-align: middle; margin-right: 6px }
+ol, ul { margin: 0; padding-left: 1.3em; display: grid; gap: 4px }
+@media (max-width: 720px) {
+  .wrap { background: none; border: 0; overflow: visible }
+  table, tbody, tr, td { display: block } thead { display: none }
+  tr { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px }
+  tr.sep { background: none; border: 0; padding: 0 }
+  td { border: 0; padding: 3px 0; display: flex; gap: 10px; align-items: baseline }
+  td::before { content: attr(data-label); flex: 0 0 6rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+  td.name { display: block; white-space: normal } td.name::before, tr.sep td::before { content: none }
+  td.num { text-align: left }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Berean Standard Bible audiobook: voice cast</h1>
+    <p class="updated">Updated Thursday, December 3, 2026 · <a href="status.html">Audiobook status</a></p>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Voices</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Voice</th><th>Kind</th><th>Speaks in</th><th>Status</th></tr></thead>
+    <tbody id="cast"></tbody>
+  </table></div>
+
+  <h2>Books</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Book</th><th>Size</th><th>Speech</th><th>Voices besides the narrator</th><th>Status</th></tr></thead>
+    <tbody id="books"></tbody>
+  </table></div>
+
+  <h2>Suggested order</h2>
+  <ol>
+    <li><b>Jonah</b>: 6k characters (~3k credits). Tests narrator → God → Jonah → sailors → king switching cheaply.</li>
+    <li><b>Ruth</b>: 13k characters, half dialogue, three pool voices (Ruth, Naomi, Boaz).</li>
+    <li><b>Mark</b>: sets Jesus and Peter.</li>
+    <li><b>1 and 2 Peter</b>: Peter's voice reads his own letters.</li>
+    <li><b>Acts</b>: Peter and Paul together; sets Paul and James.</li>
+    <li><b>Paul's 13 letters, James, Jude</b>: one voice each, no switching.</li>
+    <li><b>Matthew, Luke, John, then 1–3 John and Revelation</b> (John's voice).</li>
+    <li><b>Genesis onward</b>, then the prophets once that choice is made.</li>
+  </ol>
+
+  <h2>Decided</h2>
+  <ul>
+    <li>Peter and Paul keep one voice across the Gospels, Acts and their own letters.</li>
+    <li>Recurring and pool voices only; one-book characters are played by a pool voice.</li>
+    <li>Prophets: the narrator reads the oracles, as with Psalms.</li>
+    <li>First-person books (Proverbs, Ecclesiastes, Nehemiah, Deuteronomy, Revelation): author's voice or narrator, decided book by book.</li>
+    <li>First multi-voice book: Jonah.</li>
+  </ul>
+</main>
+
+<script>
+// Cast. kind: core = recurs across many books; book = one book or a few; pool = shared generic voice.
+const CAST = {
+  narrator: ['Narrator', 'core', 'BFG British Elder, eleven_v3 (british-elder-v3)'],
+  god:      ['God / the LORD', 'core', 'Also the voice from heaven in the Gospels'],
+  jesus:    ['Jesus', 'core', 'Gospels, Acts, Revelation 1–3 and 22'],
+  peter:    ['Peter', 'core', 'Gospels, Acts, 1–2 Peter'],
+  paul:     ['Paul', 'core', 'Acts 9 on, Romans–Philemon'],
+  john:     ['John (apostle)', 'core', 'Gospels, Acts, 1–3 John, Revelation'],
+  moses:    ['Moses', 'core', 'Exodus–Deuteronomy'],
+  david:    ['David', 'core', 'Samuel, Kings, Chronicles'],
+  angel:    ['Angel', 'core', 'Gabriel, the angel of the LORD, Revelation\'s angels'],
+  satan:    ['Satan', 'core', 'The serpent, Job 1–2, the temptation'],
+  // Decided 2026-12-03: no voice of their own; each is played by the pool voice named last.
+  abraham:  ['Abraham', 'book', '', 'manO'], jacob: ['Jacob', 'book', '', 'manM'], joseph: ['Joseph', 'book', '', 'manY'],
+  joshua:   ['Joshua', 'book', '', 'manM'], samuel: ['Samuel', 'book', '', 'manO'], saul: ['King Saul', 'book', '', 'ruler'],
+  solomon:  ['Solomon', 'book', '', 'manM'], elijah: ['Elijah', 'book', '', 'manO'], elisha: ['Elisha', 'book', '', 'manM'],
+  job:      ['Job', 'book', '', 'manM'], eliphaz: ['Eliphaz', 'book', '', 'manO'], bildad: ['Bildad', 'book', '', 'ruler'],
+  zophar:   ['Zophar', 'book', '', 'manO'], elihu: ['Elihu', 'book', 'The young one', 'manY'], daniel: ['Daniel', 'book', '', 'manY'],
+  james:    ['James', 'book', 'Acts 15 and 21, his letter', 'manM'], jude: ['Jude', 'book', 'Or the narrator', 'manY'],
+  nehemiah: ['Nehemiah', 'book', 'Memoir in first person', 'manM'], ezra: ['Ezra', 'book', 'Ezra 7–10 first person', 'manO'],
+  manY:  ['Man, young', 'pool', 'Esau, Jonathan, Absalom, disciples, Shadrach'],
+  manM:  ['Man, middle-aged', 'pool', 'Aaron, Gideon, Jonah, Joab, Haman, Thomas, Stephen'],
+  manO:  ['Man, old', 'pool', 'Isaac, Eli, Boaz, Mordecai, Zechariah, Simeon'],
+  womY:  ['Woman, young', 'pool', 'Rachel, Ruth, Esther, Mary, the Bride'],
+  womO:  ['Woman, older', 'pool', 'Sarah, Deborah, Hannah, Naomi, Elizabeth, Martha'],
+  ruler: ['Ruler', 'pool', 'Pharaoh, Ahab, Nebuchadnezzar, Pilate, Herod, Festus'],
+  crowd: ['Crowd', 'pool', 'Israelites, sailors, Pharisees, elders, multitudes']
+};
+
+// [code, name, chars (modified BSB), % of text inside quotation marks, voices, status, note]
+const OT = [
+  ['gen','Genesis',183556,44,'god abraham jacob joseph satan angel manY manO womY womO ruler'],
+  ['exo','Exodus',151200,79,'god moses manM ruler crowd'],
+  ['lev','Leviticus',113785,100,'god moses','','Nearly all God speaking'],
+  ['num','Numbers',153237,65,'god moses joshua manM ruler crowd angel'],
+  ['deu','Deuteronomy',131805,39,'moses god','','Mostly Moses in first person'],
+  ['jos','Joshua',88683,35,'joshua god womY manM'],
+  ['jdg','Judges',88924,36,'god angel manM manY womO womY ruler'],
+  ['rut','Ruth',12561,56,'womY womO manO'],
+  ['1sa','1 Samuel',118092,47,'samuel saul david god manO manY womO womY ruler'],
+  ['2sa','2 Samuel',98134,45,'david god manM manY womY'],
+  ['1ki','1 Kings',117569,39,'solomon david elijah god ruler womO womY'],
+  ['2ki','2 Kings',114384,31,'elisha elijah god ruler manM womO crowd'],
+  ['1ch','1 Chronicles',103151,18,'david god','','Long genealogies'],
+  ['2ch','2 Chronicles',129694,27,'solomon god ruler'],
+  ['ezr','Ezra',36409,17,'ezra ruler'],
+  ['neh','Nehemiah',52896,31,'nehemiah ruler manM'],
+  ['est','Esther',27820,26,'womY manO ruler manM'],
+  ['job','Job',86234,97,'job eliphaz bildad zophar elihu god satan womO'],
+  ['psa','Psalms',205917,7,'','ok','Narrator only (decided)'],
+  ['pro','Proverbs',74611,12,'solomon','','Solomon or narrator: decide when recorded'],
+  ['ecc','Ecclesiastes',26334,5,'solomon','','"The Preacher"'],
+  ['sng','Song of Songs',13202,5,'womY solomon crowd','','Bride, beloved, friends'],
+  ['isa','Isaiah',178334,58,'','','Narrator reads the oracles'],
+  ['jer','Jeremiah',208291,98,'','','Narrator reads the oracles'],
+  ['lam','Lamentations',16997,3,''],
+  ['ezk','Ezekiel',189118,97,'','','Narrator reads the oracles'],
+  ['dan','Daniel',57042,67,'daniel ruler angel manY god'],
+  ['hos','Hosea',25846,98,'','','Narrator reads the oracles'],
+  ['jol','Joel',9991,51,'','','Narrator reads the oracles'],
+  ['amo','Amos',20311,74,'','','Narrator reads the oracles'],
+  ['oba','Obadiah',3240,78,'','','Narrator reads the oracles'],
+  ['jon','Jonah',6241,50,'god manM ruler crowd','','Jonah from the pool'],
+  ['mic','Micah',15116,28,'','','Narrator reads the oracles'],
+  ['nah','Nahum',6265,16,''],
+  ['hab','Habakkuk',7284,47,'','','Narrator reads the oracles'],
+  ['zep','Zephaniah',7882,60,'','','Narrator reads the oracles'],
+  ['hag','Haggai',5493,70,'','','Narrator reads the oracles'],
+  ['zec','Zechariah',29841,70,'angel','','Narrator reads the oracles'],
+  ['mal','Malachi',8878,95,'','','Narrator reads the oracles']
+];
+const NT = [
+  ['mat','Matthew',117191,93,'jesus peter god satan angel ruler crowd manM womY'],
+  ['mrk','Mark',74110,46,'jesus peter god satan ruler crowd manM womY'],
+  ['luk','Luke',125987,60,'jesus peter god satan angel ruler crowd manM manO womY womO'],
+  ['jhn','John',94784,71,'jesus peter john ruler crowd manM womY womO'],
+  ['act','Acts',122134,45,'peter paul james jesus angel ruler crowd manM womY'],
+  ['rom','Romans',49951,10,'paul'], ['1co','1 Corinthians',48220,4,'paul'], ['2co','2 Corinthians',31361,3,'paul'],
+  ['gal','Galatians',16264,6,'paul'], ['eph','Ephesians',16021,2,'paul'], ['php','Philippians',11380,0,'paul'],
+  ['col','Colossians',10773,1,'paul'], ['1th','1 Thessalonians',9751,0,'paul'], ['2th','2 Thessalonians',5539,1,'paul'],
+  ['1ti','1 Timothy',13028,1,'paul'], ['2ti','2 Timothy',9045,1,'paul'], ['tit','Titus',5231,1,'paul'], ['phm','Philemon',2298,0,'paul'],
+  ['heb','Hebrews',36468,12,'','','Author unknown: narrator'],
+  ['jas','James',11988,4,'james'],
+  ['1pe','1 Peter',12999,8,'peter'], ['2pe','2 Peter',8590,3,'peter'],
+  ['1jn','1 John',12719,0,'john'], ['2jn','2 John',1522,0,'john'], ['3jn','3 John',1603,0,'john'],
+  ['jud','Jude',3481,9,'jude'],
+  ['rev','Revelation',58449,96,'john jesus god angel crowd']
+];
+
+const CHARS_PER_HOUR = 42300;   // Psalms: 205,917 chars = 4 h 52 min
+const CREDITS_PER_CHAR = 0.489; // eleven_v3, measured on Psalms
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const chip = id => `<span class="chip ${CAST[id][1]==='pool'?'':CAST[id][1]}">${esc(CAST[id][0])}</span>`;
+const hrs = c => { const m = Math.round(c / CHARS_PER_HOUR * 60); return m < 60 ? m + ' min' : Math.floor(m/60) + ' h ' + (m%60) + ' min'; };
+
+// Which books each voice appears in.
+const uses = {}; Object.keys(CAST).forEach(k => uses[k] = []);
+[...OT, ...NT].forEach(b => { uses.narrator.push(b[1]); (b[4]||'').split(' ').filter(Boolean).forEach(v => uses[v].push(b[1])); });
+
+const kinds = { core: 'Recurring: own voice', pool: 'Shared pool: own voice', book: 'One book or a few: played by a pool voice' };
+let castRows = '';
+['core','pool','book'].forEach(k => {
+  castRows += `<tr class="sep"><td colspan="4">${kinds[k]}</td></tr>`;
+  Object.entries(CAST).filter(([,c]) => c[1]===k).forEach(([id,c]) => {
+    const list = id === 'narrator' ? 'All 66 books' : uses[id].join(', ');
+    const st = id === 'narrator' ? '<span class="pill ok">Made</span>' : c[3] ? `<span class="pill wait">${esc(CAST[c[3]][0])}</span>` : '<span class="pill no">To design</span>';
+    castRows += `<tr><td class="name">${esc(c[0])}${c[2]?`<small>${esc(c[2])}</small>`:''}</td><td data-label="Kind">${k==='core'?'Recurring':k==='book'?'Book':'Pool'}</td><td data-label="Speaks in">${esc(list)}</td><td data-label="Status">${st}</td></tr>`;
+  });
+});
+document.getElementById('cast').innerHTML = castRows;
+
+let bookRows = '';
+[['Old Testament', OT], ['New Testament', NT]].forEach(([label, list]) => {
+  bookRows += `<tr class="sep"><td colspan="5">${label}</td></tr>`;
+  list.forEach(([code,name,chars,pct,voices,status,note]) => {
+    const v = (voices||'').split(' ').filter(Boolean);
+    const vc = v.length ? `<div class="chips">${v.map(chip).join('')}</div>` : '<span class="note">Narrator only</span>';
+    const st = status === 'ok' ? '<span class="pill ok">Recorded</span>' : '<span class="pill no">Not started</span>';
+    bookRows += `<tr><td class="name">${name}${note?`<small>${esc(note)}</small>`:''}</td>`
+      + `<td class="num" data-label="Size">${(chars/1000).toFixed(0)}k · ${hrs(chars)}</td>`
+      + `<td class="num" data-label="Speech"><span class="bar" style="width:${Math.max(2,pct*0.5)}px"></span>${pct}%</td>`
+      + `<td data-label="Voices">${vc}</td><td data-label="Status">${st}</td></tr>`;
+  });
+});
+document.getElementById('books').innerHTML = bookRows;
+
+const all = [...OT, ...NT];
+const left = all.filter(b => b[5] !== 'ok').reduce((s,b) => s + b[2], 0);
+const count = k => Object.values(CAST).filter(c => c[1]===k).length;
+const solo = all.filter(b => !b[4]).length, single = all.filter(b => b[4] && b[4].split(' ').length === 1).length;
+document.getElementById('tiles').innerHTML = [
+  [count('core') + count('pool'), `voices: ${count('core')} recurring, ${count('pool')} pool (narrator made)`],
+  [solo, 'books narrator only'],
+  [single, 'books with one voice (author reads)'],
+  [all.length - solo - single, 'books with a cast'],
+  [Math.round(left * CREDITS_PER_CHAR / 1000) + 'k', `credits left to record (${(left/1e6).toFixed(2)}M chars, v3)`],
+  [Math.round(left / CHARS_PER_HOUR) + ' h', 'audio left to record']
+].map(([n,t]) => `<div class="tile"><b>${n}</b><span>${t}</span></div>`).join('');
+</script>
+</body>
+</html>
