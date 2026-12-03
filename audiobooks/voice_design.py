@@ -69,6 +69,41 @@ PREACHER = {  # Michael 2026-12-02: "a booming preacher voice, deep baritone wit
                         "accent. He speaks slowly with gravity and fire, rising with conviction, warm underneath the "
                         "thunder. Studio-quality audiobook narration, no background noise.",
 }
+# BSB cast voices (bible-voices.html). Each has its own lines, from Jonah where it speaks there.
+# Narrator is british-elder-v3; these must sound clearly apart from it and from each other.
+STUDIO = " Studio-quality audiobook recording, close microphone, no background noise."
+CAST = {
+    "god": ("A deep, calm, resonant male voice of great authority and gentleness. Unhurried and steady, never shouting, "
+            "weighty and warm, majestic but tender, with a light British accent. Rich low tone without rasp." + STUDIO,
+            "Get up! Go to the great city of Nineveh and proclaim to it the message that I give you. Have you any right "
+            "to be angry? You cared about the plant, which you neither tended nor made grow. It sprang up in a night and "
+            "perished in a night. So should I not care about the great city of Nineveh, which has more than one hundred "
+            "and twenty thousand people who cannot tell their right hand from their left, and many cattle as well?"),
+    "man-middle": ("A man in his late thirties with a clear, natural, mid-range baritone and a light British accent. "
+                   "Expressive and human: he can sound afraid, stubborn, desperate in prayer, and bitterly angry. "
+                   "Younger and lighter than an elderly narrator, not nasal." + STUDIO,
+                   "I am a Hebrew. I worship Yahweh, the God of the heavens, who made the sea and the dry land. Pick me up, "
+                   "and cast me into the sea, so it may quiet down for you. In my distress I called to Yahweh, and He "
+                   "answered me. O Yahweh, is this not what I said while I was still in my own country? Please take my "
+                   "life from me, for it is better for me to die than to live. I am angry enough to die!"),
+    "man-old": ("A weathered man in his late sixties with a rough, slightly hoarse, lived-in voice and a plain working "
+                "man's English accent. Kindly but urgent, the voice of an old ship's captain or a village elder." + STUDIO,
+                "How can you sleep? Get up and call upon your God. Perhaps this God will consider us, so that we may not "
+                "perish. The LORD be with you. Listen carefully, my daughter. Do not go and glean in another field, and do "
+                "not go away from this place. Stay here close to my servant girls."),
+    "ruler": ("A proud, commanding king in his fifties with a strong, cultured, resonant voice and a faintly foreign, "
+              "Middle Eastern accent. Formal and regal, used to being obeyed, now sober and afraid." + STUDIO,
+              "By the decree of the king and his nobles: Let no man or beast, herd or flock, taste anything at all. They "
+              "must not eat or drink. Furthermore, let both man and beast be covered with sackcloth, and have everyone "
+              "call out earnestly to God. Let each one turn from his evil ways and from the violence in his hands. Who "
+              "knows? God may turn and relent; He may turn from His fierce anger, so that we will not perish."),
+    "crowd": ("A group of several rough sailors speaking together in unison, many men's voices at once, frightened and "
+              "urgent, shouting over a storm, as a chorus." + STUDIO,
+              "Come! Let us cast lots to find out who is responsible for this calamity that is upon us. Tell us now, who "
+              "is to blame for this calamity? What is your occupation, and where have you come from? What have you done? "
+              "Please, O Yahweh, do not let us perish on account of this man's life! Do not charge us with innocent blood!"),
+}
+
 DESCRIPTIONS = {
     "warm-baritone": "A mature American man in his fifties with a warm, rich baritone voice. He reads slowly and "
                      "clearly, with calm authority and gentle warmth, like a pastor reading Scripture aloud. "
@@ -127,10 +162,15 @@ if __name__ == "__main__":
     ap.add_argument("--contemporary", action="store_true", help="modern raspy baritones, two previews each")
     ap.add_argument("--western", action="store_true", help="the early-1900s western set, one preview each")
     ap.add_argument("--preacher", action="store_true", help="booming British preacher set (Sinners, All of Grace)")
+    ap.add_argument("--cast", action="store_true", help="BSB cast voices (bible-voices.html), each with its own lines")
     ap.add_argument("--save", nargs=2, metavar=("GENERATED_ID", "NAME"))
     a = ap.parse_args()
     if a.save:
         save(*a.save)
+    elif a.cast:
+        for name, (desc, text) in CAST.items():
+            if not a.only or name in a.only:
+                design(None, {name: desc}, text, previews=3)
     elif a.contemporary:
         design(a.only, CONTEMPORARY, WESTERN_TEXT, previews=2)
     elif a.preacher:
