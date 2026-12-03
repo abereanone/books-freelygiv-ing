@@ -1,5 +1,6 @@
 // Upload one book's finished audiobook (audiobooks/out/<slug>/) to R2 at <slug>/audio/<file>.
 //   node audiobooks/upload-audio.mjs <slug> [--force]
+//   node audiobooks/upload-audio.mjs <slug> psa-038.mp3 [...]   # replace just these files (after a fix)
 // Uses the same .env as scripts/upload-to-r2.js. Skips files already there unless --force.
 import { S3Client, PutObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
 import { readFileSync, readdirSync, statSync } from "fs";
@@ -20,7 +21,8 @@ if (!R2_ACCOUNT_ID || !R2_ACCESS_KEY_ID || !R2_SECRET_KEY || !R2_BUCKET) {
 }
 const [slug, ...flags] = process.argv.slice(2);
 if (!slug) { console.error("usage: node audiobooks/upload-audio.mjs <slug> [--force]"); process.exit(1); }
-const force = flags.includes("--force");
+const only = flags.filter((f) => !f.startsWith("--"));
+const force = flags.includes("--force") || only.length > 0;
 const dir = join(ROOT, "audiobooks", "out", slug);
 const TYPES = { ".mp3": "audio/mpeg", ".m4b": "audio/mp4", ".jpg": "image/jpeg", ".srt": "text/plain; charset=utf-8" };
 
@@ -33,7 +35,7 @@ const s3 = new S3Client({
 let sent = 0, skipped = 0;
 for (const name of readdirSync(dir).sort()) {
   const type = TYPES[extname(name)];
-  if (!type || name.startsWith("_")) continue;
+  if (!type || name.startsWith("_") || (only.length && !only.includes(name))) continue;
   const Key = `${slug}/audio/${name}`;
   if (!force) {
     try { await s3.send(new HeadObjectCommand({ Bucket: R2_BUCKET, Key })); skipped++; continue; } catch {}

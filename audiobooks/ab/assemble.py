@@ -66,7 +66,9 @@ def build(book: dict, segments: list, out_dir: Path, cover: Path | None, log=pri
         segs = by_ch.get(ci, [])
         if not segs:
             continue
-        name = f"{ci + 1:0{width}d}-{slugify(ch['title'])}"
+        # The Bible is named by book and chapter (psa-023), so adding more books later keeps every URL.
+        name = (f"{ch['book']}-{ch['chapter']:03d}" if ch.get("book")
+                else f"{ci + 1:0{width}d}-{slugify(ch['title'])}")
         wav = tmp / f"{name}.wav"
         timeline = chapter_wav(segs, wav)
         mp3 = out_dir / f"{name}.mp3"

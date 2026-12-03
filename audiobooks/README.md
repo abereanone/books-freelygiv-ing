@@ -57,10 +57,11 @@ python audiobooks/youtube.py SLUG            # out/SLUG/youtube/: MP4, thumbnail
 python audiobooks/publish.py SLUG --local     # dev preview at /audio/SLUG/ (not live, not on R2)
 python audiobooks/publish.py SLUG            # R2 upload, audio.json published, Audiobook button in book.yaml
 python audiobooks/publish.py SLUG --youtube URL   # once the video is up: adds YouTube to the button
+node audiobooks/upload-audio.mjs SLUG psa-038.mp3   # after a fix: replace just that file on R2 (and the .m4b)
 ```
 
 The site side: `src/pages/audio/[slug]/index.astro` (player) and `feed.xml.ts` (podcast feed),
-fed by `getAudiobooks()` in `src/lib/data.js` from `data/src/books/SLUG/audio.json`. Square
+fed by `getAudiobooks()` (the Bible's files are named by book and chapter, `psa-023.mp3`, and its page picks a book, then a chapter) in `src/lib/data.js` from `data/src/books/SLUG/audio.json`. Square
 podcast art comes from `ab/art.py`. Directory submissions are tracked in `directories.md`.
 
 ## Nightly

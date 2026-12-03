@@ -3,6 +3,7 @@
 // loaded. Remembers where the listener stopped (localStorage) and the speed they chose.
 import Base from '../../../layouts/Base.astro';
 import { getAudiobooks, authorNames, bookAuthorSlug, bookCredits, clock } from '../../../lib/data.js';
+import BIBLE_BOOKS from '../../../../audiobooks/ab/bible_books.json';
 
 export function getStaticPaths() {
   return getAudiobooks({ includeDrafts: import.meta.env.DEV }).map(({ slug, book, audio }) => ({
@@ -17,6 +18,19 @@ const by = book.authors?.length ? authorNames(book.authors) : '';
 const audioPreparers = bookCredits(book, 'audioPreparer');
 const bookLang = book.lang && book.lang !== 'en' ? book.lang : undefined;
 const chapters = audio.chapters.map((c: any) => ({ ...c, src: audio.base + c.file }));
+// The Bible (files named by book and chapter, "psa-023.mp3"): pick a book, then a chapter,
+// instead of one list of every chapter.
+const BIBLE_FILE = /^([a-z0-9]+)-(\d{3})\.mp3$/;
+const bible = chapters.every((c: any) => BIBLE_FILE.test(c.file) && (BIBLE_BOOKS as any)[c.file.match(BIBLE_FILE)[1]]);
+const bibleBooks: { code: string; name: string; chs: { i: number; n: number }[] }[] = [];
+if (bible) {
+  chapters.forEach((c: any, i: number) => {
+    const [, code, n] = c.file.match(BIBLE_FILE);
+    let b = bibleBooks.find((x) => x.code === code);
+    if (!b) bibleBooks.push((b = { code, name: (BIBLE_BOOKS as any)[code].name, chs: [] }));
+    b.chs.push({ i, n: +n });
+  });
+}
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 // Listening apps that carry this book (the Audiobook button's outside sources in book.yaml).
 const APPS = ['Apple Podcasts', 'Spotify', 'Amazon Music', 'YouTube'];
@@ -42,7 +56,7 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
         <h1 class="h3 mb-1"><span lang={bookLang}>{book.title}</span></h1>
         {by && <p class="text-body-secondary mb-1">by {by}</p>}
         <p class="text-body-secondary small mb-0">
-          {chapters.length} chapters · {clock(audio.duration)} · narrated by an AI voice
+          {bible && bibleBooks.length === 1 ? `${bibleBooks[0].name} · ` : ''}{chapters.length} chapters · {clock(audio.duration)} · narrated by an AI voice
         </p>
         {audioPreparers.length > 0 && (
           <p class="text-body-secondary small mb-0">
@@ -75,14 +89,37 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
       {' '}<a href={`/audio/${slug}/feed.xml`}>{book.lang === 'es' ? 'otras apps (RSS)' : 'other apps (RSS)'}</a>
     </p>
 
-    <ol class="ab-chapters list-group list-group-numbered mb-4" lang={bookLang}>
-      {chapters.map((c: any, i: number) => (
-        <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" data-i={i} data-src={c.src} tabindex="0">
-          <span class="ms-2 me-auto">{c.title}</span>
-          <span class="text-body-secondary small">{clock(c.duration)}</span>
-        </li>
-      ))}
-    </ol>
+    {bible ? (
+      <div class="ab-bible mb-4" lang={bookLang}>
+        {bibleBooks.length > 1 && (
+          <div class="ab-books d-flex flex-wrap gap-1 mb-3" role="group" aria-label="Book">
+            {bibleBooks.map((b) => (
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-book={b.code}>{b.name}</button>
+            ))}
+          </div>
+        )}
+        {bibleBooks.map((b) => (
+          <div class="ab-book" data-book={b.code} hidden={bibleBooks.length > 1}>
+            <h2 class="h6 mb-2">{b.name}</h2>
+            <div class="ab-chapters ab-grid" aria-label={`${b.name}: chapters`}>
+              {b.chs.map(({ i, n }) => (
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-i={i} data-src={chapters[i].src}
+                  data-title={chapters[i].title} aria-label={chapters[i].title}>{n}</button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <ol class="ab-chapters list-group list-group-numbered mb-4" lang={bookLang}>
+        {chapters.map((c: any, i: number) => (
+          <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" data-i={i} data-src={c.src} data-title={c.title} tabindex="0">
+            <span class="ms-2 me-auto">{c.title}</span>
+            <span class="text-body-secondary small">{clock(c.duration)}</span>
+          </li>
+        ))}
+      </ol>
+    )}
 
     <p class="small">
       <a href={audio.base + audio.m4b.file} download>Download the whole book</a> (M4B with chapters, {Math.round(audio.m4b.bytes / 1e6)} MB)
@@ -93,6 +130,8 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
   <style>
     .ab-chapters li { cursor: pointer; }
     .ab-chapters li.active { background: var(--bs-secondary-bg); font-weight: 600; }
+    .ab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: .375rem; }
+    .ab-grid .active, .ab-books .active { background: var(--bs-secondary-bg); font-weight: 600; }
   </style>
 
   <script is:inline>
@@ -101,7 +140,15 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
       const key = 'audiobook:' + root.dataset.slug;
       const audio = document.getElementById('ab-audio');
       const now = document.getElementById('ab-now');
-      const items = [...root.querySelectorAll('.ab-chapters li')];
+      const items = [...root.querySelectorAll('.ab-chapters [data-i]')];
+      const books = [...root.querySelectorAll('.ab-book')];
+      const bookBtns = [...root.querySelectorAll('.ab-books button')];
+      function showBook(code) {
+        if (books.length < 2) return;
+        books.forEach((b) => { b.hidden = b.dataset.book !== code; });
+        bookBtns.forEach((b) => b.classList.toggle('active', b.dataset.book === code));
+      }
+      bookBtns.forEach((b) => b.addEventListener('click', () => showBook(b.dataset.book)));
       const store = {
         get() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } },
         set(v) { try { localStorage.setItem(key, JSON.stringify({ ...store.get(), ...v })); } catch {} },
@@ -111,7 +158,9 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
       function load(i, at = 0, play = false) {
         cur = i;
         items.forEach((el, j) => el.classList.toggle('active', j === i));
-        now.textContent = items[i].querySelector('span').textContent;
+        now.textContent = items[i].dataset.title;
+        const bk = items[i].closest('.ab-book');
+        if (bk) showBook(bk.dataset.book);
         audio.src = items[i].dataset.src;
         pendingSeek = at;
         audio.playbackRate = store.get().rate || 1;
