@@ -17,10 +17,16 @@ voices:
   # BSB cast (bible-voices.html), Michael's picks 2026-12-03; v3 like the narrator (british-elder-v3)
   cast-god:           {id: TTpccrqql0aHw03lzPsL, model: eleven_v3, stability: 0.0}   # God / the LORD
   cast-man-middle:    {id: ulfFPg3jGbtneUgUAtXP, model: eleven_v3, stability: 0.0}   # Jonah, Aaron, Gideon...
-  cast-man-old:       {id: LNmGpcaDIIHOkjLyn4nE, model: eleven_v3, stability: 0.0}   # captain, Boaz, Eli...
+  cast-man-old:       {id: LNmGpcaDIIHOkjLyn4nE, model: eleven_v3, stability: 0.0}   # captain, Eli...
   cast-ruler:         {id: TqQOZaZQAi31h9WUI62C, model: eleven_v3, stability: 0.0}   # kings, Pharaoh, Pilate...
   cast-crowd:         {id: u1mjn7hmCIbLJm0AZBVH, model: eleven_v3, stability: 0.0}   # sailors, crowds
-  cast-woman-young:   {id: riFoQdNtubyfuCBrCJzY, model: eleven_v3, stability: 0.0}   # Ruth, Esther, Mary
+  cast-woman-young:   {id: riFoQdNtubyfuCBrCJzY, model: eleven_v3, stability: 0.0}   # Ruth, Mary
+  cast-amos:          {id: 0QufWS6ppHzLovG1rtsk, model: eleven_v3, stability: 0.0}   # Amos only
+  cast-hosea:         {id: AcPvK5BtIM2AcoQCTSQk, model: eleven_v3, stability: 0.0}   # Hosea only
+  cast-boaz:          {id: jAcNqC27p80fT5SdApne, model: eleven_v3, stability: 0.0}   # Boaz only
+  cast-esther:        {id: jevDhTt21QtN3jeVDV04, model: eleven_v3, stability: 0.0}   # Esther only
+  cast-mordecai:      {id: fQch6akVBasXH2o88iLs, model: eleven_v3, stability: 0.0}   # Mordecai only
+  cast-haman:         {id: 1WmpBGqZqkeYFvkME35t, model: eleven_v3, stability: 0.0}   # Haman only
   cast-woman-older:   {id: EBu3qCuP4JPNgb61qNiS, model: eleven_v3, stability: 0.0}   # Naomi, Hannah, Elizabeth
 
 books:

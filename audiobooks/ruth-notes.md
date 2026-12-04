@@ -20,8 +20,8 @@ Everything not listed is read with no note.
 
 ## Casting
 
-- Naomi: Older woman. Ruth: Young woman. Boaz: Older man.
+- Naomi: Older woman. Ruth: Young woman. Boaz: his own voice (warm, soft Scottish; picked 2026-12-04).
 - The other relative: Middle-aged man.
-- The foreman (2:6–7): Middle-aged man, so he doesn't sound like Boaz.
+- The foreman (2:6–7): Middle-aged man, a different accent from Boaz.
 - Orpah and Ruth together (1:10), "Can this be Naomi?" (1:19), the women's blessing (4:14–15), "A son has been born to Naomi" (4:17): the new women's chorus.
 - The harvesters (2:4), the elders and people (4:11–12): the Crowd voice.

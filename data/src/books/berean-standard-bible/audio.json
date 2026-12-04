@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 31663.55,
+ "duration": 31658.53,
  "chapters": [
   {
    "n": 1,
@@ -1110,8 +1110,8 @@
    "n": 158,
    "title": "Hosea 3",
    "file": "hos-003.mp3",
-   "duration": 55.05,
-   "bytes": 441088
+   "duration": 54.77,
+   "bytes": 438790
   },
   {
    "n": 159,
@@ -1257,15 +1257,15 @@
    "n": 179,
    "title": "Amos 7",
    "file": "amo-007.mp3",
-   "duration": 180.02,
-   "bytes": 1440846
+   "duration": 174.79,
+   "bytes": 1399050
   },
   {
    "n": 180,
    "title": "Amos 8",
    "file": "amo-008.mp3",
-   "duration": 145.49,
-   "bytes": 1164575
+   "duration": 145.98,
+   "bytes": 1168545
   },
   {
    "n": 181,

@@ -6,8 +6,8 @@ Every Bible book's state is in the table at the end (`python audiobooks/tools_to
 
 ## Listen and check
 On BFG: https://books.freely.giving/audio/berean-standard-bible/ (pick the book). Every book below passed the word check (97.9–99.8%; Micah 1's heading was redone after a glitch).
-- [ ] Hosea (14, 33 min): God's voice in chapters 1 and 3, Hosea's line in 3:3
-- [ ] Amos (9, 25 min): the visions in 7:1–8:3 (God, Amos) and Amaziah in 7:10–17
+- [ ] Hosea (14, 33 min): God's voice in chapters 1 and 3, Hosea's own new voice in 3:3 (re-recorded Dec 4)
+- [ ] Amos (9, 25 min): the visions in 7:1–8:3 (God, and Amos's own new voice, re-recorded Dec 4) and Amaziah in 7:10–17
 - [ ] Habakkuk (3, 9 min): narrator only
 - [ ] Haggai (2, 7 min): Haggai and the priests in 2:11–14
 - [ ] Lamentations (5 chapters, 22 min)
@@ -57,7 +57,7 @@ Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 | 14 | 2 Chronicles | Voices all made: Solomon (middle-aged man); God; Ruler | 130 |
 | 15 | Ezra | Can record now; first person in 7–10: narrator or Ezra's voice (your call) | 36 |
 | 16 | Nehemiah | Can record now; first-person memoir: narrator or Nehemiah's voice (your call) | 53 |
-| 17 | Esther | Voices all made: Young woman; Older man; Ruler; Middle-aged man | 28 |
+| 17 | Esther | Voices all made: Esther; Mordecai; Haman; Ruler | 28 |
 | 18 | Job | Waits on voices: Young man, Satan | 86 |
 | 19 | Psalms | Live; you're checking each psalm | 206 |
 | 20 | Proverbs | Can record now: narrator, or Solomon (your call) | 75 |

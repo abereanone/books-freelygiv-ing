@@ -36,6 +36,9 @@ ROLES = {
     "man-old": "an old man, an elder, a captain or master", "woman-young": "a young woman or girl",
     "woman-older": "a mature or old woman", "ruler": "a male king, ruler, governor, Pharaoh, high priest or official (a queen is a woman role)",
     "crowd": "a group speaking together: sailors, people, crowds, Pharisees as a body, elders, multitudes",
+    # Main characters with a voice of their own (Michael 2026-12-04)
+    "amos": "Amos the prophet", "hosea": "Hosea the prophet", "boaz": "Boaz", "esther": "Queen Esther",
+    "mordecai": "Mordecai", "haman": "Haman",
 }
 
 # Fixed roles (bible-voices.html): the same character always gets the same voice.
@@ -48,7 +51,8 @@ CHARACTERS = {
     "solomon": "man-middle", "elijah": "man-old", "elisha": "man-middle", "job": "man-middle",
     "eliphaz": "man-old", "bildad": "ruler", "zophar": "man-old", "elihu": "man-young", "daniel": "man-young",
     "james": "man-middle", "jude": "man-young", "nehemiah": "man-middle", "ezra": "man-old",
-    "jonah": "man-middle", "boaz": "man-old", "ruth": "woman-young", "naomi": "woman-older",
+    "jonah": "man-middle", "boaz": "boaz", "amos": "amos", "hosea": "hosea",
+    "esther": "esther", "queen esther": "esther", "mordecai": "mordecai", "haman": "haman", "ruth": "woman-young", "naomi": "woman-older",
 }
 
 SYSTEM = """You cast a dramatized Bible audiobook. Each quotation in the chapter is marked
@@ -60,7 +64,7 @@ Roles:
 Rules:
 - Use the speaker's plain name ("Jonah", "the captain", "the sailors", "the king of Nineveh").
 - Some characters always have the same role: Abraham man-old, Jacob man-middle, Joseph man-young,
-  Jonah man-middle, Boaz man-old, Ruth woman-young, Naomi woman-older, Solomon man-middle.
+  Jonah man-middle, Boaz boaz, Amos amos, Hosea hosea, Esther esther, Ruth woman-young, Naomi woman-older, Solomon man-middle.
 - Saul the king of Israel is "King Saul" (ruler); Saul of Tarsus is "Paul".
 - A quotation that is not someone speaking (a name given, a word, a title, a sign) is "narrator".
 - A prayer is spoken by the one praying. A decree or letter read out is spoken by its author.

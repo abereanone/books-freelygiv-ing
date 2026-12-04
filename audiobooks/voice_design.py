@@ -116,6 +116,43 @@ CAST = {
                   "to your dead and to me. Do not call me Naomi. Call me Mara, because the Almighty has dealt quite "
                   "bitterly with me. I went away full, but Yahweh has brought me back empty. Wait, my daughter, until "
                   "you find out how things go, for he will not rest unless he has resolved the matter today."),
+    # Main characters get their own voice (Michael 2026-12-04): clearly apart from the narrator (British
+    # elder), God, Jonah (man-middle), the captain/Haggai (man-old) and Ruler (Middle Eastern accent).
+    "amos": ("A rugged shepherd and fig farmer in his forties, plain-spoken and blunt, with an earthy, slightly rough "
+             "tenor-baritone and a broad Yorkshire accent. Honest, urgent, unpolished, a countryman not a priest." + STUDIO,
+             "Lord Yahweh, please forgive! How will Jacob survive, since he is so small? Lord Yahweh, please stop! How "
+             "will Jacob survive, since he is so small? A plumb line. A basket of summer fruit. I was not a prophet, nor "
+             "was I the son of a prophet; rather, I was a herdsman and a tender of sycamore-fig trees. But Yahweh took me "
+             "from following the flock and said to me, Go, prophesy to My people Israel."),
+    "hosea": ("A man in his early thirties, soft-spoken and wounded yet tender and faithful, with a warm light tenor "
+              "and a gentle Irish lilt. Heartbroken love, quiet resolve." + STUDIO,
+              "You must live with me for many days; you must not be promiscuous or belong to another, and I will do the "
+              "same for you. Come, let us return to Yahweh. For He has torn us to pieces, but He will heal us; He has "
+              "wounded us, but He will bind up our wounds. So let us know, let us press on to know Yahweh."),
+    "boaz": ("A wealthy, gracious landowner in his fifties, warm and generous, with a rich, rounded, resonant baritone "
+             "and a soft Scottish accent. Kindly, dignified, protective, a man of standing who speaks gently." + STUDIO,
+             "Listen, my daughter. Do not go and glean in another field, and do not go away from this place, but stay "
+             "here close to my servant girls. I have been made fully aware of all you have done for your mother-in-law. "
+             "May Yahweh repay your work, and may you receive a rich reward from Yahweh, the God of Israel, under whose "
+             "wings you have taken refuge. And now do not be afraid, my daughter. I will do for you whatever you request."),
+    "esther": ("A young queen in her twenties, poised and graceful, with a clear, bright, refined voice and an elegant "
+               "English accent. Brave though afraid, composed, regal yet humble." + STUDIO,
+               "Go and assemble all the Jews who can be found in Susa, and fast for me. After that, I will go to the "
+               "king, even though it is against the law. And if I perish, I perish! If I have found favor in your sight, "
+               "O king, grant me my life as my petition, and the lives of my people as my request. The adversary and "
+               "enemy is this wicked man: Haman!"),
+    "mordecai": ("A grave, steadfast older man in his sixties, a faithful official at the king's gate, with a deep, "
+                 "measured, slightly gravelly voice and a cultured Welsh accent. Wise, solemn, unbending." + STUDIO,
+                 "Do not imagine that because you are in the king's palace you alone will escape the fate of all the "
+                 "Jews. For if you remain silent at this time, relief and deliverance for the Jews will arise from "
+                 "another place, but you and your father's house will perish. And who knows if perhaps you have come to "
+                 "the kingdom for such a time as this?"),
+    "haman": ("A proud, scheming royal official in his forties with a smooth, silky, self-satisfied voice and a crisp, "
+              "upper-class English accent. Oily flattery to the king, contempt and wounded pride underneath." + STUDIO,
+              "There is a certain people scattered and dispersed among the peoples of every province of your kingdom. "
+              "Their laws are different from everyone else's, and they do not obey the king's laws. If it pleases the "
+              "king, let a decree be issued to destroy them. Queen Esther invited no one but me to join the king at the "
+              "banquet. Yet none of this satisfies me as long as I see Mordecai the Jew sitting at the king's gate."),
     "crowd-women": ("A group of several village women speaking together in unison, many women's voices at once, "
                     "warm and joyful, some young and some older, as a chorus." + STUDIO,
                     "Can this be Naomi? Blessed be Yahweh, who has not left you this day without a kinsman-redeemer. "
