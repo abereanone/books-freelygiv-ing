@@ -36,6 +36,7 @@ ROLES = {
     "man-old": "an old man, an elder, a captain or master", "woman-young": "a young woman or girl",
     "woman-older": "a mature or old woman", "ruler": "a male king, ruler, governor, Pharaoh, high priest or official (a queen is a woman role)",
     "crowd": "a group speaking together: sailors, people, crowds, Pharisees as a body, elders, multitudes",
+    "crowd-women": "a group of women speaking together: the women of a town, daughters, two women at once",
     # Main characters with a voice of their own (Michael 2026-12-04)
     "amos": "Amos the prophet", "hosea": "Hosea the prophet", "boaz": "Boaz", "esther": "Queen Esther",
     "mordecai": "Mordecai", "haman": "Haman",
@@ -68,7 +69,8 @@ Rules:
 - Saul the king of Israel is "King Saul" (ruler); Saul of Tarsus is "Paul".
 - A quotation that is not someone speaking (a name given, a word, a title, a sign) is "narrator".
 - A prayer is spoken by the one praying. A decree or letter read out is spoken by its author.
-- Several people speaking together, or "they said", is crowd unless one person is meant.
+- Several people speaking together, or "they said", is crowd unless one person is meant;
+  only women speaking together is crowd-women.
 
 Answer one line per quotation, nothing else:
 Q<n> | speaker | role"""

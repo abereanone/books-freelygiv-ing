@@ -134,7 +134,8 @@ const CAST = {
   womY:  ['Woman, young', 'pool', 'Rachel, Ruth, Mary, the Bride'],
   womO:  ['Woman, older', 'pool', 'Sarah, Deborah, Hannah, Naomi, Elizabeth, Martha'],
   ruler: ['Ruler', 'pool', 'Pharaoh, Ahab, Nebuchadnezzar, Pilate, Herod, Festus'],
-  crowd: ['Crowd', 'pool', 'Israelites, sailors, Pharisees, elders, multitudes']
+  crowd: ['Crowd', 'pool', 'Israelites, sailors, Pharisees, elders, multitudes'],
+  crowdW: ['Women's chorus', 'pool', 'Orpah and Ruth, the women of Bethlehem, the daughters of Jerusalem']
 };
 
 // [code, name, chars (modified BSB), % of text inside quotation marks, voices, status, note]
@@ -146,7 +147,7 @@ const OT = [
   ['deu','Deuteronomy',131805,39,'moses god','','Mostly Moses in first person'],
   ['jos','Joshua',88683,35,'joshua god womY manM'],
   ['jdg','Judges',88924,36,'god angel manM manY womO womY ruler'],
-  ['rut','Ruth',12561,56,'womY womO boaz manM crowd'],
+  ['rut','Ruth',12561,56,'womY womO boaz manM crowd crowdW'],
   ['1sa','1 Samuel',118092,47,'samuel saul david god manO manY womO womY ruler'],
   ['2sa','2 Samuel',98134,45,'david god manM manY womY'],
   ['1ki','1 Kings',117569,39,'solomon david elijah god ruler womO womY'],
@@ -197,7 +198,7 @@ const NT = [
   ['rev','Revelation',58449,96,'john jesus god angel crowd']
 ];
 
-const MADE = ['narrator', 'god', 'manM', 'manO', 'ruler', 'crowd', 'womY', 'womO', 'amos', 'hosea', 'boaz', 'esther', 'mordecai', 'haman'];   // saved account voices (queue.yaml cast-*)
+const MADE = ['narrator', 'god', 'manM', 'manO', 'ruler', 'crowd', 'womY', 'womO', 'amos', 'hosea', 'boaz', 'esther', 'mordecai', 'haman', 'crowdW'];   // saved account voices (queue.yaml cast-*)
 const CHARS_PER_HOUR = 42300;   // Psalms: 205,917 chars = 4 h 52 min
 const CREDITS_PER_CHAR = 0.489; // eleven_v3, measured on Psalms
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');

@@ -28,7 +28,7 @@ Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 - [ ] Hebrews (heb), James (jas), Jude (jud)
 
 ## Talk through before recording
-- [ ] Ruth: pick a women's chorus take (`audiobooks/out/_samples/design-crowd-women-*.mp3`), OK `audiobooks/ruth-notes.md`, say go
+- [ ] Ruth: women's chorus saved (take 2, cast-crowd-women); OK `audiobooks/ruth-notes.md`, say go
 
 ## Decide later
 - [ ] The order after Ruth (you don't think Mark is next)
@@ -48,7 +48,7 @@ Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 | 5 | Deuteronomy | Waits on voices: Moses | 132 |
 | 6 | Joshua | Voices all made: Joshua (middle-aged man); God; Young woman; Middle-aged man | 89 |
 | 7 | Judges | Waits on voices: Angel, Young man | 89 |
-| 8 | Ruth | Next: voices made; pick the women's chorus and OK ruth-notes.md | 13 |
+| 8 | Ruth | Next: all voices made; OK ruth-notes.md and say go | 13 |
 | 9 | 1 Samuel | Waits on voices: David, Young man | 118 |
 | 10 | 2 Samuel | Waits on voices: David, Young man | 98 |
 | 11 | 1 Kings | Waits on voices: David | 118 |
@@ -62,7 +62,7 @@ Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 | 19 | Psalms | Live; you're checking each psalm | 206 |
 | 20 | Proverbs | Can record now: narrator, or Solomon (your call) | 75 |
 | 21 | Ecclesiastes | Can record now: narrator, or Solomon (your call) | 26 |
-| 22 | Song of Songs | Can record once the women's chorus is saved (Ruth); still needs a picture | 13 |
+| 22 | Song of Songs | Women's chorus saved; still needs a picture | 13 |
 | 23 | Isaiah | Can record now like Hosea: narrator for oracles, cast in the Hezekiah scenes (36–39) | 178 |
 | 24 | Jeremiah | Can record now like Hosea: narrator for oracles, cast in the scenes with kings | 208 |
 | 25 | Lamentations | **Live**: listen on BFG | 17 |

@@ -20,6 +20,7 @@ voices:
   cast-man-old:       {id: LNmGpcaDIIHOkjLyn4nE, model: eleven_v3, stability: 0.0}   # captain, Eli...
   cast-ruler:         {id: TqQOZaZQAi31h9WUI62C, model: eleven_v3, stability: 0.0}   # kings, Pharaoh, Pilate...
   cast-crowd:         {id: u1mjn7hmCIbLJm0AZBVH, model: eleven_v3, stability: 0.0}   # sailors, crowds
+  cast-crowd-women:   {id: s7D37YzNg5Y6TBw3dBRt, model: eleven_v3, stability: 0.0}   # women together (Ruth, Song of Songs); take 2, Michael 2026-12-04
   cast-woman-young:   {id: riFoQdNtubyfuCBrCJzY, model: eleven_v3, stability: 0.0}   # Ruth, Mary
   cast-amos:          {id: 0QufWS6ppHzLovG1rtsk, model: eleven_v3, stability: 0.0}   # Amos only
   cast-hosea:         {id: AcPvK5BtIM2AcoQCTSQk, model: eleven_v3, stability: 0.0}   # Hosea only
