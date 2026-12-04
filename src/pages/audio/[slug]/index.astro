@@ -39,7 +39,7 @@ const bibleArt: Record<string, { title: string; credit: string }> =
   bible && fs.existsSync(artIndex) ? JSON.parse(fs.readFileSync(artIndex, 'utf-8')) : {};
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 // Listening apps that carry this book (the Audiobook button's outside sources in book.yaml).
-const APPS = ['Apple Podcasts', 'Spotify', 'Amazon Music', 'YouTube'];
+const APPS = ['Apple Podcasts', 'Spotify', 'Amazon Music', 'YouTube', "Let's Church"];
 const sources = (book.mediaTypes ?? []).filter((m: any) => m.type === 'audiobook').flatMap((m: any) => m.sources ?? []);
 const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filter(Boolean);
 ---
@@ -118,6 +118,11 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
               </figure>
             )}
             <h2 class="h6 mb-2">{b.name}</h2>
+            {book.videos?.[b.code] && (
+              <p class="small mb-2"><span class="text-body-secondary">Watch:</span>
+                {Object.entries(book.videos[b.code]).map(([name, url], k) => (<>{k > 0 && ' ·'} <a href={url as string}>{name}</a></>))}
+              </p>
+            )}
             <div class="ab-chapters ab-grid" aria-label={`${b.name}: chapters`}>
               {b.chs.map(({ i, n }) => (
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-i={i} data-src={chapters[i].src}
