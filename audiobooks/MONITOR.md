@@ -30,3 +30,26 @@ Morning checks of the nightly run (audiobook-morning-check task). Newest at the 
   and replace psa-050, 073, 074, 078, 079 and 082 on R2. Also check by ear: Psalm 16's "Miktam"
   (heard "MCTAM") and Psalm 81's "Asaph" (heard "Aseth").
 - No voice is chosen for our-sin-his-mercy yet (1140 of 1190 segments already in British Elder).
+
+## 2026-12-04
+
+- **What ran:** the 01:00 nightly ran (result 0) and recorded nothing again: every queued book is
+  `audio: not-ready` except our-sin-his-mercy, which still has no voice. All recording was done by hand
+  in other sessions: Bible books in british-elder-v3 with cast voices (Jonah, James, Jude, Lamentations,
+  Joel, Obadiah, Micah, Nahum, Zephaniah, Malachi, Hebrews yesterday; Hosea, Amos, Haggai, Habakkuk
+  this morning).
+- **Cost:** 186,108 new chars for 97,410 credits (07:40 yesterday to 07:44 today), 0.52 credits/char.
+  Over 0.35, but that is v3 (0.489 measured) plus the cast voice designs. **184,752 credits left for 29
+  nights.** A day of hand runs spent about 18 nights' share (tonight's share is 22,162 Turbo chars, about
+  5,300 credits). At yesterday's pace the allowance runs out in two days, and the nightly books get nothing.
+- **Real fault:** the take of "Jonah 1." says "Jonah, Chapter 1" (heard the same three ways; 1.84 s, a
+  pause after "Jonah"). Flagged in the evening run and left in; Jonah is already on R2. Not re-recorded:
+  replacing jon-001 on R2 needs Michael.
+- **False alarms, checker fixed (`ab/check.py`):** the length test counted v3 delivery notes
+  ("[faint, despairing]"), which are not spoken, so every noted cast line looked short (Jonah 4:3, 4:9).
+  And it timed cast lines with v3's trailing air (2.35 s after Jonah 2:10), which the build trims. Notes
+  are now left out of the character count and cast lines are timed trimmed, as the build does. Jonah
+  re-checked: 3 flags down to 1 (the real one).
+- **Michael:** listen to the start of Jonah 1; if it says "Chapter", re-record that line and replace
+  jon-001 on R2. Decide whether hand-run Bible books keep their pace with the allowance this low. Still
+  open from yesterday: the Asaph headings (Psalms 50, 73, 74, 78, 79, 82) and a voice for our-sin-his-mercy.

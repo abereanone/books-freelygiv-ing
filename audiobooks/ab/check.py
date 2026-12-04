@@ -43,6 +43,19 @@ def duration(wav: Path) -> float:
         return w.getnframes() / w.getframerate()
 
 
+def cast_duration(wav: Path) -> float:
+    """A cast segment's length once the build trims its silence (assemble.tidy: -45 dB, 40 ms kept)."""
+    import numpy as np
+    from .tts import RATE, read_wav
+    a = read_wav(wav)
+    win = int(0.01 * RATE)
+    if len(a) < win * 4:
+        return len(a) / RATE
+    frames = np.sqrt(np.mean(a[:len(a) // win * win].reshape(-1, win) ** 2, axis=1))
+    loud = np.nonzero(frames > 10 ** (-45 / 20))[0]
+    return (loud[-1] + 1 - loud[0]) * 0.01 + 0.08 if len(loud) else len(a) / RATE
+
+
 def _close(x: str, y: str) -> bool:
     return difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() >= 0.75
 
@@ -111,10 +124,16 @@ def transcribe(wav: Path, lang: str, hint: str = "", beam: int = 1) -> str:
 
 def check_segments(segments: list, lang: str, log=print) -> list:
     """segments: [{"id", "text", "wav"}]. Returns the flagged ones with the reason."""
-    rates = [duration(Path(s["wav"])) / max(1, len(s["text"])) for s in segments]
+    # v3 delivery notes ("[faint, despairing]") are not spoken: leave them out of the length per
+    # character, or every cast line with a note looks short (Jonah 4, 2026-12-03).
+    spoken = [re.sub(r"\[[^\]]*\]\s*", "", s["text"]) for s in segments]
+    # A cast line's silence at either end is trimmed in the build, so measure it trimmed: v3 can leave
+    # 2 s of air after a line (Jonah 2:10, 2026-12-03). Narrator segments keep theirs, and so do the MP3s.
+    rates = [(cast_duration if s.get("cast") else duration)(Path(s["wav"])) / max(1, len(t))
+             for s, t in zip(segments, spoken)]
     med = statistics.median(rates) if rates else 0
     flagged = []
-    for i, (s, rate) in enumerate(zip(segments, rates)):
+    for i, (s, rate, said) in enumerate(zip(segments, rates, spoken)):
         heard = transcribe(Path(s["wav"]), lang)
         m = match(s["text"], heard)
         if m < MIN_MATCH:
@@ -128,7 +147,7 @@ def check_segments(segments: list, lang: str, log=print) -> list:
         reasons = []
         if m < MIN_MATCH:
             reasons.append(f"words match {m:.0%}")
-        if len(s["text"]) > 40 and med and not (0.6 * med <= rate <= 1.6 * med):
+        if len(said) > 40 and med and not (0.6 * med <= rate <= 1.6 * med):
             reasons.append(f"length {rate / med:.1f}x the usual")
         s["match"] = round(m, 3)
         if reasons:
