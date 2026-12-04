@@ -186,7 +186,10 @@ def main() -> None:
         suffix = f"-part{pi}" if len(parts) > 1 else ""
 
         lines = ([f"The Book of {name} from the {m['title']} (BSB), read by a narrator with a voice for each speaker.", "",
+                  "Freely given: free to watch, listen, download, copy and share. "
+                  "“Freely you+ have received; freely give.” (Matthew 10:8)", "",
                   f"Listen free, by book and chapter: {SITE}/audio/{slug}/",
+                  f"More freely given books, Bibles and audiobooks: {SITE}/",
                   "Narrated by AI voices. The BSB is dedicated to the public domain; this text prints the divine name "
                   "Yahweh and marks a plural \"you\" where English hides it."] if books else
                  [plain(meta.get("description", "")), "",
