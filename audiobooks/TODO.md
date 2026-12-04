@@ -2,6 +2,8 @@
 
 Updated December 4, 2026, 7:05 AM Eastern.
 
+Every Bible book's state is in the table at the end (`python audiobooks/tools_todo_books.py` refreshes it).
+
 ## Listen and check
 On BFG: https://books.freely.giving/audio/berean-standard-bible/ (pick the book). Every book below passed the word check (97.9–99.8%; Micah 1's heading was redone after a glitch).
 - [ ] Hosea (14, 33 min): God's voice in chapters 1 and 3, Hosea's line in 3:3
@@ -33,3 +35,76 @@ Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 - [ ] Proverbs and Ecclesiastes: narrator or Solomon; Zechariah: narrator or an angel voice
 - [ ] Song of Songs picture: Doré's "The Meeting of Isaac and Rebekah", or keep looking
 - [ ] Psalm 119's Hebrew letters, once they're settled
+
+<!-- BOOKS -->
+## All 66 books
+
+| # | Book | Where it stands | Size (k chars) |
+|---|---|---|---|
+| 1 | Genesis | Waits on voices: Young man, Satan, Angel | 184 |
+| 2 | Exodus | Waits on voices: Moses | 151 |
+| 3 | Leviticus | Waits on voices: Moses | 114 |
+| 4 | Numbers | Waits on voices: Moses, Angel | 153 |
+| 5 | Deuteronomy | Waits on voices: Moses | 132 |
+| 6 | Joshua | Can record now (voices we have) | 89 |
+| 7 | Judges | Waits on voices: Angel, Young man | 89 |
+| 8 | Ruth | Next: voices made; pick the women's chorus and OK ruth-notes.md | 13 |
+| 9 | 1 Samuel | Waits on voices: David, Young man | 118 |
+| 10 | 2 Samuel | Waits on voices: David, Young man | 98 |
+| 11 | 1 Kings | Waits on voices: David | 118 |
+| 12 | 2 Kings | Can record now (voices we have) | 114 |
+| 13 | 1 Chronicles | Waits on voices: David | 103 |
+| 14 | 2 Chronicles | Can record now (voices we have) | 130 |
+| 15 | Ezra | Can record now; first person in 7–10: narrator or Ezra's voice (your call) | 36 |
+| 16 | Nehemiah | Can record now; first-person memoir: narrator or Nehemiah's voice (your call) | 53 |
+| 17 | Esther | Can record now (voices we have) | 28 |
+| 18 | Job | Waits on voices: Young man, Satan | 86 |
+| 19 | Psalms | Live; you're checking each psalm | 206 |
+| 20 | Proverbs | Can record now: narrator, or Solomon (your call) | 75 |
+| 21 | Ecclesiastes | Can record now: narrator, or Solomon (your call) | 26 |
+| 22 | Song of Songs | Can record once the women's chorus is saved (Ruth); still needs a picture | 13 |
+| 23 | Isaiah | Can record now like Hosea: narrator for oracles, cast in the Hezekiah scenes (36–39) | 178 |
+| 24 | Jeremiah | Can record now like Hosea: narrator for oracles, cast in the scenes with kings | 208 |
+| 25 | Lamentations | **Live**: listen on BFG | 17 |
+| 26 | Ezekiel | Can record now like Hosea: narrator for oracles | 189 |
+| 27 | Daniel | Waits on voices: Young man, Angel | 57 |
+| 28 | Hosea | **Live**: listen on BFG | 26 |
+| 29 | Joel | **Live**: listen on BFG | 10 |
+| 30 | Amos | **Live**: listen on BFG | 20 |
+| 31 | Obadiah | **Live**: listen on BFG | 3 |
+| 32 | Jonah | **Live**: listen on BFG | 6 |
+| 33 | Micah | **Live**: listen on BFG | 15 |
+| 34 | Nahum | **Live**: listen on BFG | 6 |
+| 35 | Habakkuk | **Live**: listen on BFG | 7 |
+| 36 | Zephaniah | **Live**: listen on BFG | 8 |
+| 37 | Haggai | **Live**: listen on BFG | 5 |
+| 38 | Zechariah | Can record now: narrator, or an Angel voice for the visions (your call) | 30 |
+| 39 | Malachi | **Live**: listen on BFG | 9 |
+| 40 | Matthew | Waits on voices: Jesus, Peter, Satan, Angel | 117 |
+| 41 | Mark | Waits on voices: Jesus, Peter, Satan | 74 |
+| 42 | Luke | Waits on voices: Jesus, Peter, Satan, Angel | 126 |
+| 43 | John | Waits on voices: Jesus, Peter, John (apostle) | 95 |
+| 44 | Acts | Waits on voices: Peter, Paul, Jesus, Angel | 122 |
+| 45 | Romans | Waits on voices: Paul | 50 |
+| 46 | 1 Corinthians | Waits on voices: Paul | 48 |
+| 47 | 2 Corinthians | Waits on voices: Paul | 31 |
+| 48 | Galatians | Waits on voices: Paul | 16 |
+| 49 | Ephesians | Waits on voices: Paul | 16 |
+| 50 | Philippians | Waits on voices: Paul | 11 |
+| 51 | Colossians | Waits on voices: Paul | 11 |
+| 52 | 1 Thessalonians | Waits on voices: Paul | 10 |
+| 53 | 2 Thessalonians | Waits on voices: Paul | 6 |
+| 54 | 1 Timothy | Waits on voices: Paul | 13 |
+| 55 | 2 Timothy | Waits on voices: Paul | 9 |
+| 56 | Titus | Waits on voices: Paul | 5 |
+| 57 | Philemon | Waits on voices: Paul | 2 |
+| 58 | Hebrews | **Live**: listen on BFG | 36 |
+| 59 | James | **Live**: listen on BFG | 12 |
+| 60 | 1 Peter | Waits on voices: Peter | 13 |
+| 61 | 2 Peter | Waits on voices: Peter | 9 |
+| 62 | 1 John | Waits on voices: John (apostle) | 13 |
+| 63 | 2 John | Waits on voices: John (apostle) | 2 |
+| 64 | 3 John | Waits on voices: John (apostle) | 2 |
+| 65 | Jude | **Live**: listen on BFG | 3 |
+| 66 | Revelation | Waits on voices: John (apostle), Jesus, Angel | 58 |
+<!-- /BOOKS -->
