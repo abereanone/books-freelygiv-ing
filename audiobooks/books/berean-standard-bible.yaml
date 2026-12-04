@@ -12,6 +12,8 @@ cast:
     man-old: cast-man-old
     ruler: cast-ruler
     crowd: cast-crowd
+    woman-young: cast-woman-young
+    woman-older: cast-woman-older
   override: {}
   # Delivery notes (eleven_v3 audio tags) for one quotation; character voices only, never the narrator.
   # Jonah 1-3 were kept without notes ("FANTASTIC already", Michael 2026-12-03); chapter 4 got these.

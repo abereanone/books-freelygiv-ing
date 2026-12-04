@@ -20,6 +20,8 @@ voices:
   cast-man-old:       {id: LNmGpcaDIIHOkjLyn4nE, model: eleven_v3, stability: 0.0}   # captain, Boaz, Eli...
   cast-ruler:         {id: TqQOZaZQAi31h9WUI62C, model: eleven_v3, stability: 0.0}   # kings, Pharaoh, Pilate...
   cast-crowd:         {id: u1mjn7hmCIbLJm0AZBVH, model: eleven_v3, stability: 0.0}   # sailors, crowds
+  cast-woman-young:   {id: riFoQdNtubyfuCBrCJzY, model: eleven_v3, stability: 0.0}   # Ruth, Esther, Mary
+  cast-woman-older:   {id: EBu3qCuP4JPNgb61qNiS, model: eleven_v3, stability: 0.0}   # Naomi, Hannah, Elizabeth
 
 books:
   # Phase 1: Michael's, Joe's, the BSB, then their Spanish editions

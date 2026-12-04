@@ -102,6 +102,20 @@ CAST = {
               "Come! Let us cast lots to find out who is responsible for this calamity that is upon us. Tell us now, who "
               "is to blame for this calamity? What is your occupation, and where have you come from? What have you done? "
               "Please, O Yahweh, do not let us perish on account of this man's life! Do not charge us with innocent blood!"),
+    # Ruth first (2026-12-03): Ruth, Esther, Mary, the Bride / Naomi, Hannah, Elizabeth.
+    "woman-young": ("A young woman in her twenties with a warm, clear, gentle voice and a light British accent. "
+                    "Sincere, humble and steadfast, soft but not breathy, tender and resolute in devotion." + STUDIO,
+                    "Do not urge me to leave you or to turn from following you. For wherever you go, I will go, and "
+                    "wherever you live, I will live; your people will be my people, and your God will be my God. Why "
+                    "have I found such favor in your eyes that you should take notice of me, even though I am a "
+                    "foreigner? I am your servant Ruth. Spread the corner of your garment over me, for you are a "
+                    "kinsman-redeemer."),
+    "woman-old": ("A woman in her sixties with a low, warm, slightly worn voice and a light British accent. Motherly "
+                  "and wise, marked by grief and loss, able to sound bitter and then tender again." + STUDIO,
+                  "Go back, each of you, to your mother's home. May Yahweh show you loving devotion, as you have shown "
+                  "to your dead and to me. Do not call me Naomi. Call me Mara, because the Almighty has dealt quite "
+                  "bitterly with me. I went away full, but Yahweh has brought me back empty. Wait, my daughter, until "
+                  "you find out how things go, for he will not rest unless he has resolved the matter today."),
 }
 
 DESCRIPTIONS = {
