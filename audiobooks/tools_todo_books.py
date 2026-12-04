@@ -12,7 +12,7 @@ made = set(re.search(r"const MADE = \[([^\]]*)\]", html).group(1).replace("'", "
 live = {c["file"].split("-")[0] for c in json.loads((ROOT.parent / "data/src/books/berean-standard-bible/audio.json").read_text(encoding="utf-8"))["chapters"]}
 special = {
     "psa": "Live; you're checking each psalm",
-    "rut": "Next: all voices made; OK ruth-notes.md and say go",
+    "rut": "**Live**: listen on BFG; video kit ready",
     "pro": "Can record now: narrator, or Solomon (your call)",
     "ecc": "Can record now: narrator, or Solomon (your call)",
     "zec": "Can record now: narrator, or an Angel voice for the visions (your call)",

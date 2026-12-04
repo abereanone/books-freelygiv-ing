@@ -5,1592 +5,1620 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 31661.9,
+ "duration": 32553.55,
  "chapters": [
   {
    "n": 1,
+   "title": "Ruth 1",
+   "file": "rut-001.mp3",
+   "duration": 225.57,
+   "bytes": 1805306
+  },
+  {
+   "n": 2,
+   "title": "Ruth 2",
+   "file": "rut-002.mp3",
+   "duration": 255.5,
+   "bytes": 2044588
+  },
+  {
+   "n": 3,
+   "title": "Ruth 3",
+   "file": "rut-003.mp3",
+   "duration": 186.01,
+   "bytes": 1488702
+  },
+  {
+   "n": 4,
+   "title": "Ruth 4",
+   "file": "rut-004.mp3",
+   "duration": 224.57,
+   "bytes": 1797156
+  },
+  {
+   "n": 5,
    "title": "Psalm 1",
    "file": "psa-001.mp3",
    "duration": 45.94,
    "bytes": 368155
   },
   {
-   "n": 2,
+   "n": 6,
    "title": "Psalm 2",
    "file": "psa-002.mp3",
    "duration": 78.82,
    "bytes": 631260
   },
   {
-   "n": 3,
+   "n": 7,
    "title": "Psalm 3",
    "file": "psa-003.mp3",
    "duration": 56.86,
    "bytes": 455508
   },
   {
-   "n": 4,
+   "n": 8,
    "title": "Psalm 4",
    "file": "psa-004.mp3",
    "duration": 68.38,
    "bytes": 547668
   },
   {
-   "n": 5,
+   "n": 9,
    "title": "Psalm 5",
    "file": "psa-005.mp3",
    "duration": 102.62,
    "bytes": 821640
   },
   {
-   "n": 6,
+   "n": 10,
    "title": "Psalm 6",
    "file": "psa-006.mp3",
    "duration": 74.78,
    "bytes": 598868
   },
   {
-   "n": 7,
+   "n": 11,
    "title": "Psalm 7",
    "file": "psa-007.mp3",
    "duration": 132.22,
    "bytes": 1058414
   },
   {
-   "n": 8,
+   "n": 12,
    "title": "Psalm 8",
    "file": "psa-008.mp3",
    "duration": 68.94,
    "bytes": 552266
   },
   {
-   "n": 9,
+   "n": 13,
    "title": "Psalm 9",
    "file": "psa-009.mp3",
    "duration": 146.78,
    "bytes": 1174816
   },
   {
-   "n": 10,
+   "n": 14,
    "title": "Psalm 10",
    "file": "psa-010.mp3",
    "duration": 140.1,
    "bytes": 1121528
   },
   {
-   "n": 11,
+   "n": 15,
    "title": "Psalm 11",
    "file": "psa-011.mp3",
    "duration": 61.58,
    "bytes": 493335
   },
   {
-   "n": 12,
+   "n": 16,
    "title": "Psalm 12",
    "file": "psa-012.mp3",
    "duration": 61.66,
    "bytes": 493962
   },
   {
-   "n": 13,
+   "n": 17,
    "title": "Psalm 13",
    "file": "psa-013.mp3",
    "duration": 50.3,
    "bytes": 403056
   },
   {
-   "n": 14,
+   "n": 18,
    "title": "Psalm 14",
    "file": "psa-014.mp3",
    "duration": 63.5,
    "bytes": 508591
   },
   {
-   "n": 15,
+   "n": 19,
    "title": "Psalm 15",
    "file": "psa-015.mp3",
    "duration": 47.34,
    "bytes": 379441
   },
   {
-   "n": 16,
+   "n": 20,
    "title": "Psalm 16",
    "file": "psa-016.mp3",
    "duration": 89.02,
    "bytes": 712764
   },
   {
-   "n": 17,
+   "n": 21,
    "title": "Psalm 17",
    "file": "psa-017.mp3",
    "duration": 122.38,
    "bytes": 979631
   },
   {
-   "n": 18,
+   "n": 22,
    "title": "Psalm 18",
    "file": "psa-018.mp3",
    "duration": 356.56,
    "bytes": 2853133
   },
   {
-   "n": 19,
+   "n": 23,
    "title": "Psalm 19",
    "file": "psa-019.mp3",
    "duration": 123.98,
    "bytes": 992588
   },
   {
-   "n": 20,
+   "n": 24,
    "title": "Psalm 20",
    "file": "psa-020.mp3",
    "duration": 68.38,
    "bytes": 547670
   },
   {
-   "n": 21,
+   "n": 25,
    "title": "Psalm 21",
    "file": "psa-021.mp3",
    "duration": 89.9,
    "bytes": 719869
   },
   {
-   "n": 22,
+   "n": 26,
    "title": "Psalm 22",
    "file": "psa-022.mp3",
    "duration": 227.11,
    "bytes": 1817639
   },
   {
-   "n": 23,
+   "n": 27,
    "title": "Psalm 23",
    "file": "psa-023.mp3",
    "duration": 49.9,
    "bytes": 399921
   },
   {
-   "n": 24,
+   "n": 28,
    "title": "Psalm 24",
    "file": "psa-024.mp3",
    "duration": 75.1,
    "bytes": 601378
   },
   {
-   "n": 25,
+   "n": 29,
    "title": "Psalm 25",
    "file": "psa-025.mp3",
    "duration": 145.58,
    "bytes": 1165205
   },
   {
-   "n": 26,
+   "n": 30,
    "title": "Psalm 26",
    "file": "psa-026.mp3",
    "duration": 73.58,
    "bytes": 589257
   },
   {
-   "n": 27,
+   "n": 31,
    "title": "Psalm 27",
    "file": "psa-027.mp3",
    "duration": 120.54,
    "bytes": 965002
   },
   {
-   "n": 28,
+   "n": 32,
    "title": "Psalm 28",
    "file": "psa-028.mp3",
    "duration": 86.38,
    "bytes": 691657
   },
   {
-   "n": 29,
+   "n": 33,
    "title": "Psalm 29",
    "file": "psa-029.mp3",
    "duration": 75.02,
    "bytes": 600751
   },
   {
-   "n": 30,
+   "n": 34,
    "title": "Psalm 30",
    "file": "psa-030.mp3",
    "duration": 95.74,
    "bytes": 766681
   },
   {
-   "n": 31,
+   "n": 35,
    "title": "Psalm 31",
    "file": "psa-031.mp3",
    "duration": 192.79,
    "bytes": 1543040
   },
   {
-   "n": 32,
+   "n": 36,
    "title": "Psalm 32",
    "file": "psa-032.mp3",
    "duration": 95.58,
    "bytes": 765218
   },
   {
-   "n": 33,
+   "n": 37,
    "title": "Psalm 33",
    "file": "psa-033.mp3",
    "duration": 141.46,
    "bytes": 1132395
   },
   {
-   "n": 34,
+   "n": 38,
    "title": "Psalm 34",
    "file": "psa-034.mp3",
    "duration": 152.06,
    "bytes": 1217241
   },
   {
-   "n": 35,
+   "n": 39,
    "title": "Psalm 35",
    "file": "psa-035.mp3",
    "duration": 213.59,
    "bytes": 1709388
   },
   {
-   "n": 36,
+   "n": 40,
    "title": "Psalm 36",
    "file": "psa-036.mp3",
    "duration": 93.34,
    "bytes": 747455
   },
   {
-   "n": 37,
+   "n": 41,
    "title": "Psalm 37",
    "file": "psa-037.mp3",
    "duration": 270.07,
    "bytes": 2161201
   },
   {
-   "n": 38,
+   "n": 42,
    "title": "Psalm 38",
    "file": "psa-038.mp3",
    "duration": 136.62,
    "bytes": 1093525
   },
   {
-   "n": 39,
+   "n": 43,
    "title": "Psalm 39",
    "file": "psa-039.mp3",
    "duration": 128.22,
    "bytes": 1026442
   },
   {
-   "n": 40,
+   "n": 44,
    "title": "Psalm 40",
    "file": "psa-040.mp3",
    "duration": 160.55,
    "bytes": 1285159
   },
   {
-   "n": 41,
+   "n": 45,
    "title": "Psalm 41",
    "file": "psa-041.mp3",
    "duration": 94.46,
    "bytes": 756441
   },
   {
-   "n": 42,
+   "n": 46,
    "title": "Psalm 42",
    "file": "psa-042.mp3",
    "duration": 115.82,
    "bytes": 927177
   },
   {
-   "n": 43,
+   "n": 47,
    "title": "Psalm 43",
    "file": "psa-043.mp3",
    "duration": 51.7,
    "bytes": 414341
   },
   {
-   "n": 44,
+   "n": 48,
    "title": "Psalm 44",
    "file": "psa-044.mp3",
    "duration": 180.07,
    "bytes": 1441267
   },
   {
-   "n": 45,
+   "n": 49,
    "title": "Psalm 45",
    "file": "psa-045.mp3",
    "duration": 150.46,
    "bytes": 1204284
   },
   {
-   "n": 46,
+   "n": 50,
    "title": "Psalm 46",
    "file": "psa-046.mp3",
    "duration": 89.5,
    "bytes": 716735
   },
   {
-   "n": 47,
+   "n": 51,
    "title": "Psalm 47",
    "file": "psa-047.mp3",
    "duration": 66.46,
    "bytes": 532415
   },
   {
-   "n": 48,
+   "n": 52,
    "title": "Psalm 48",
    "file": "psa-048.mp3",
    "duration": 99.82,
    "bytes": 799281
   },
   {
-   "n": 49,
+   "n": 53,
    "title": "Psalm 49",
    "file": "psa-049.mp3",
    "duration": 140.14,
    "bytes": 1121737
   },
   {
-   "n": 50,
+   "n": 54,
    "title": "Psalm 50",
    "file": "psa-050.mp3",
    "duration": 146.79,
    "bytes": 1175027
   },
   {
-   "n": 51,
+   "n": 55,
    "title": "Psalm 51",
    "file": "psa-051.mp3",
    "duration": 147.42,
    "bytes": 1180042
   },
   {
-   "n": 52,
+   "n": 56,
    "title": "Psalm 52",
    "file": "psa-052.mp3",
    "duration": 85.02,
    "bytes": 680790
   },
   {
-   "n": 53,
+   "n": 57,
    "title": "Psalm 53",
    "file": "psa-053.mp3",
    "duration": 65.18,
    "bytes": 522175
   },
   {
-   "n": 54,
+   "n": 58,
    "title": "Psalm 54",
    "file": "psa-054.mp3",
    "duration": 63.74,
    "bytes": 510681
   },
   {
-   "n": 55,
+   "n": 59,
    "title": "Psalm 55",
    "file": "psa-055.mp3",
    "duration": 162.71,
    "bytes": 1302295
   },
   {
-   "n": 56,
+   "n": 60,
    "title": "Psalm 56",
    "file": "psa-056.mp3",
    "duration": 104.62,
    "bytes": 837525
   },
   {
-   "n": 57,
+   "n": 61,
    "title": "Psalm 57",
    "file": "psa-057.mp3",
    "duration": 107.1,
    "bytes": 857378
   },
   {
-   "n": 58,
+   "n": 62,
    "title": "Psalm 58",
    "file": "psa-058.mp3",
    "duration": 83.34,
    "bytes": 667415
   },
   {
-   "n": 59,
+   "n": 63,
    "title": "Psalm 59",
    "file": "psa-059.mp3",
    "duration": 143.9,
    "bytes": 1151830
   },
   {
-   "n": 60,
+   "n": 64,
    "title": "Psalm 60",
    "file": "psa-060.mp3",
    "duration": 104.62,
    "bytes": 837525
   },
   {
-   "n": 61,
+   "n": 65,
    "title": "Psalm 61",
    "file": "psa-061.mp3",
    "duration": 64.14,
    "bytes": 513815
   },
   {
-   "n": 62,
+   "n": 66,
    "title": "Psalm 62",
    "file": "psa-062.mp3",
    "duration": 105.02,
    "bytes": 840868
   },
   {
-   "n": 63,
+   "n": 67,
    "title": "Psalm 63",
    "file": "psa-063.mp3",
    "duration": 77.82,
    "bytes": 623321
   },
   {
-   "n": 64,
+   "n": 68,
    "title": "Psalm 64",
    "file": "psa-064.mp3",
    "duration": 71.8,
    "bytes": 575046
   },
   {
-   "n": 65,
+   "n": 69,
    "title": "Psalm 65",
    "file": "psa-065.mp3",
    "duration": 106.78,
    "bytes": 854870
   },
   {
-   "n": 66,
+   "n": 70,
    "title": "Psalm 66",
    "file": "psa-066.mp3",
    "duration": 138.7,
    "bytes": 1110243
   },
   {
-   "n": 67,
+   "n": 71,
    "title": "Psalm 67",
    "file": "psa-067.mp3",
    "duration": 55.9,
    "bytes": 447778
   },
   {
-   "n": 68,
+   "n": 72,
    "title": "Psalm 68",
    "file": "psa-068.mp3",
    "duration": 282.71,
    "bytes": 2262348
   },
   {
-   "n": 69,
+   "n": 73,
    "title": "Psalm 69",
    "file": "psa-069.mp3",
    "duration": 248.71,
    "bytes": 1990256
   },
   {
-   "n": 70,
+   "n": 74,
    "title": "Psalm 70",
    "file": "psa-070.mp3",
    "duration": 46.06,
    "bytes": 369201
   },
   {
-   "n": 71,
+   "n": 75,
    "title": "Psalm 71",
    "file": "psa-071.mp3",
    "duration": 183.87,
    "bytes": 1471569
   },
   {
-   "n": 72,
+   "n": 76,
    "title": "Psalm 72",
    "file": "psa-072.mp3",
    "duration": 152.79,
    "bytes": 1222883
   },
   {
-   "n": 73,
+   "n": 77,
    "title": "Psalm 73",
    "file": "psa-073.mp3",
    "duration": 172.87,
    "bytes": 1383588
   },
   {
-   "n": 74,
+   "n": 78,
    "title": "Psalm 74",
    "file": "psa-074.mp3",
    "duration": 153.03,
    "bytes": 1224973
   },
   {
-   "n": 75,
+   "n": 79,
    "title": "Psalm 75",
    "file": "psa-075.mp3",
    "duration": 80.7,
    "bytes": 646308
   },
   {
-   "n": 76,
+   "n": 80,
    "title": "Psalm 76",
    "file": "psa-076.mp3",
    "duration": 86.7,
    "bytes": 694165
   },
   {
-   "n": 77,
+   "n": 81,
    "title": "Psalm 77",
    "file": "psa-077.mp3",
    "duration": 141.58,
    "bytes": 1133231
   },
   {
-   "n": 78,
+   "n": 82,
    "title": "Psalm 78",
    "file": "psa-078.mp3",
    "duration": 442.97,
    "bytes": 3544437
   },
   {
-   "n": 79,
+   "n": 83,
    "title": "Psalm 79",
    "file": "psa-079.mp3",
    "duration": 108.54,
    "bytes": 869081
   },
   {
-   "n": 80,
+   "n": 84,
    "title": "Psalm 80",
    "file": "psa-080.mp3",
    "duration": 148.14,
    "bytes": 1185685
   },
   {
-   "n": 81,
+   "n": 85,
    "title": "Psalm 81",
    "file": "psa-081.mp3",
    "duration": 112.38,
    "bytes": 899801
   },
   {
-   "n": 82,
+   "n": 86,
    "title": "Psalm 82",
    "file": "psa-082.mp3",
    "duration": 57.58,
    "bytes": 461361
   },
   {
-   "n": 83,
+   "n": 87,
    "title": "Psalm 83",
    "file": "psa-083.mp3",
    "duration": 110.14,
    "bytes": 881828
   },
   {
-   "n": 84,
+   "n": 88,
    "title": "Psalm 84",
    "file": "psa-084.mp3",
    "duration": 100.78,
    "bytes": 806805
   },
   {
-   "n": 85,
+   "n": 89,
    "title": "Psalm 85",
    "file": "psa-085.mp3",
    "duration": 99.98,
    "bytes": 800535
   },
   {
-   "n": 86,
+   "n": 90,
    "title": "Psalm 86",
    "file": "psa-086.mp3",
    "duration": 128.3,
    "bytes": 1027069
   },
   {
-   "n": 87,
+   "n": 91,
    "title": "Psalm 87",
    "file": "psa-087.mp3",
    "duration": 58.78,
    "bytes": 470975
   },
   {
-   "n": 88,
+   "n": 92,
    "title": "Psalm 88",
    "file": "psa-088.mp3",
    "duration": 149.58,
    "bytes": 1197388
   },
   {
-   "n": 89,
+   "n": 93,
    "title": "Psalm 89",
    "file": "psa-089.mp3",
    "duration": 366.4,
    "bytes": 2931918
   },
   {
-   "n": 90,
+   "n": 94,
    "title": "Psalm 90",
    "file": "psa-090.mp3",
    "duration": 118.54,
    "bytes": 948911
   },
   {
-   "n": 91,
+   "n": 95,
    "title": "Psalm 91",
    "file": "psa-091.mp3",
    "duration": 98.1,
    "bytes": 785489
   },
   {
-   "n": 92,
+   "n": 96,
    "title": "Psalm 92",
    "file": "psa-092.mp3",
    "duration": 92.62,
    "bytes": 741603
   },
   {
-   "n": 93,
+   "n": 97,
    "title": "Psalm 93",
    "file": "psa-093.mp3",
    "duration": 46.66,
    "bytes": 374008
   },
   {
-   "n": 94,
+   "n": 98,
    "title": "Psalm 94",
    "file": "psa-094.mp3",
    "duration": 144.18,
    "bytes": 1154129
   },
   {
-   "n": 95,
+   "n": 99,
    "title": "Psalm 95",
    "file": "psa-095.mp3",
    "duration": 79.38,
    "bytes": 635650
   },
   {
-   "n": 96,
+   "n": 100,
    "title": "Psalm 96",
    "file": "psa-096.mp3",
    "duration": 91.94,
    "bytes": 736170
   },
   {
-   "n": 97,
+   "n": 101,
    "title": "Psalm 97",
    "file": "psa-097.mp3",
    "duration": 84.1,
    "bytes": 673476
   },
   {
-   "n": 98,
+   "n": 102,
    "title": "Psalm 98",
    "file": "psa-098.mp3",
    "duration": 70.3,
    "bytes": 563135
   },
   {
-   "n": 99,
+   "n": 103,
    "title": "Psalm 99",
    "file": "psa-099.mp3",
    "duration": 65.62,
    "bytes": 525727
   },
   {
-   "n": 100,
+   "n": 104,
    "title": "Psalm 100",
    "file": "psa-100.mp3",
    "duration": 41.42,
    "bytes": 332005
   },
   {
-   "n": 101,
+   "n": 105,
    "title": "Psalm 101",
    "file": "psa-101.mp3",
    "duration": 70.7,
    "bytes": 566271
   },
   {
-   "n": 102,
+   "n": 106,
    "title": "Psalm 102",
    "file": "psa-102.mp3",
    "duration": 187.19,
    "bytes": 1498111
   },
   {
-   "n": 103,
+   "n": 107,
    "title": "Psalm 103",
    "file": "psa-103.mp3",
    "duration": 149.34,
    "bytes": 1195300
   },
   {
-   "n": 104,
+   "n": 108,
    "title": "Psalm 104",
    "file": "psa-104.mp3",
    "duration": 233.95,
    "bytes": 1872185
   },
   {
-   "n": 105,
+   "n": 109,
    "title": "Psalm 105",
    "file": "psa-105.mp3",
    "duration": 246.75,
    "bytes": 1974585
   },
   {
-   "n": 106,
+   "n": 110,
    "title": "Psalm 106",
    "file": "psa-106.mp3",
    "duration": 292.6,
    "bytes": 2341553
   },
   {
-   "n": 107,
+   "n": 111,
    "title": "Psalm 107",
    "file": "psa-107.mp3",
    "duration": 256.75,
    "bytes": 2054624
   },
   {
-   "n": 108,
+   "n": 112,
    "title": "Psalm 108",
    "file": "psa-108.mp3",
    "duration": 99.26,
    "bytes": 794686
   },
   {
-   "n": 109,
+   "n": 113,
    "title": "Psalm 109",
    "file": "psa-109.mp3",
    "duration": 206.39,
    "bytes": 1651711
   },
   {
-   "n": 110,
+   "n": 114,
    "title": "Psalm 110",
    "file": "psa-110.mp3",
    "duration": 60.06,
    "bytes": 481217
   },
   {
-   "n": 111,
+   "n": 115,
    "title": "Psalm 111",
    "file": "psa-111.mp3",
    "duration": 72.66,
    "bytes": 581945
   },
   {
-   "n": 112,
+   "n": 116,
    "title": "Psalm 112",
    "file": "psa-112.mp3",
    "duration": 69.46,
    "bytes": 556449
   },
   {
-   "n": 113,
+   "n": 117,
    "title": "Psalm 113",
    "file": "psa-113.mp3",
    "duration": 50.58,
    "bytes": 405357
   },
   {
-   "n": 114,
+   "n": 118,
    "title": "Psalm 114",
    "file": "psa-114.mp3",
    "duration": 43.78,
    "bytes": 350813
   },
   {
-   "n": 115,
+   "n": 119,
    "title": "Psalm 115",
    "file": "psa-115.mp3",
    "duration": 116.9,
    "bytes": 935956
   },
   {
-   "n": 116,
+   "n": 120,
    "title": "Psalm 116",
    "file": "psa-116.mp3",
    "duration": 118.18,
    "bytes": 946196
   },
   {
-   "n": 117,
+   "n": 121,
    "title": "Psalm 117",
    "file": "psa-117.mp3",
    "duration": 18.9,
    "bytes": 151865
   },
   {
-   "n": 118,
+   "n": 122,
    "title": "Psalm 118",
    "file": "psa-118.mp3",
    "duration": 183.63,
    "bytes": 1469690
   },
   {
-   "n": 119,
+   "n": 123,
    "title": "Psalm 119",
    "file": "psa-119.mp3",
    "duration": 967.6,
    "bytes": 7741377
   },
   {
-   "n": 120,
+   "n": 124,
    "title": "Psalm 120",
    "file": "psa-120.mp3",
    "duration": 43.74,
    "bytes": 350604
   },
   {
-   "n": 121,
+   "n": 125,
    "title": "Psalm 121",
    "file": "psa-121.mp3",
    "duration": 49.18,
    "bytes": 394072
   },
   {
-   "n": 122,
+   "n": 126,
    "title": "Psalm 122",
    "file": "psa-122.mp3",
    "duration": 52.86,
    "bytes": 423538
   },
   {
-   "n": 123,
+   "n": 127,
    "title": "Psalm 123",
    "file": "psa-123.mp3",
    "duration": 37.34,
    "bytes": 299404
   },
   {
-   "n": 124,
+   "n": 128,
    "title": "Psalm 124",
    "file": "psa-124.mp3",
    "duration": 48.22,
    "bytes": 386340
   },
   {
-   "n": 125,
+   "n": 129,
    "title": "Psalm 125",
    "file": "psa-125.mp3",
    "duration": 44.14,
    "bytes": 353739
   },
   {
-   "n": 126,
+   "n": 130,
    "title": "Psalm 126",
    "file": "psa-126.mp3",
    "duration": 47.74,
    "bytes": 382578
   },
   {
-   "n": 127,
+   "n": 131,
    "title": "Psalm 127",
    "file": "psa-127.mp3",
    "duration": 46.62,
    "bytes": 373592
   },
   {
-   "n": 128,
+   "n": 132,
    "title": "Psalm 128",
    "file": "psa-128.mp3",
    "duration": 43.18,
    "bytes": 346007
   },
   {
-   "n": 129,
+   "n": 133,
    "title": "Psalm 129",
    "file": "psa-129.mp3",
    "duration": 48.86,
    "bytes": 391564
   },
   {
-   "n": 130,
+   "n": 134,
    "title": "Psalm 130",
    "file": "psa-130.mp3",
    "duration": 55.1,
    "bytes": 441510
   },
   {
-   "n": 131,
+   "n": 135,
    "title": "Psalm 131",
    "file": "psa-131.mp3",
    "duration": 34.38,
    "bytes": 275790
   },
   {
-   "n": 132,
+   "n": 136,
    "title": "Psalm 132",
    "file": "psa-132.mp3",
    "duration": 111.18,
    "bytes": 890190
   },
   {
-   "n": 133,
+   "n": 137,
    "title": "Psalm 133",
    "file": "psa-133.mp3",
    "duration": 31.66,
    "bytes": 253847
   },
   {
-   "n": 134,
+   "n": 138,
    "title": "Psalm 134",
    "file": "psa-134.mp3",
    "duration": 23.26,
    "bytes": 186764
   },
   {
-   "n": 135,
+   "n": 139,
    "title": "Psalm 135",
    "file": "psa-135.mp3",
    "duration": 132.34,
    "bytes": 1059463
   },
   {
-   "n": 136,
+   "n": 140,
    "title": "Psalm 136",
    "file": "psa-136.mp3",
    "duration": 162.27,
    "bytes": 1298745
   },
   {
-   "n": 137,
+   "n": 141,
    "title": "Psalm 137",
    "file": "psa-137.mp3",
    "duration": 64.34,
    "bytes": 515489
   },
   {
-   "n": 138,
+   "n": 142,
    "title": "Psalm 138",
    "file": "psa-138.mp3",
    "duration": 71.66,
    "bytes": 574003
   },
   {
-   "n": 139,
+   "n": 143,
    "title": "Psalm 139",
    "file": "psa-139.mp3",
    "duration": 160.95,
    "bytes": 1288296
   },
   {
-   "n": 140,
+   "n": 144,
    "title": "Psalm 140",
    "file": "psa-140.mp3",
    "duration": 98.06,
    "bytes": 785073
   },
   {
-   "n": 141,
+   "n": 145,
    "title": "Psalm 141",
    "file": "psa-141.mp3",
    "duration": 89.58,
    "bytes": 717363
   },
   {
-   "n": 142,
+   "n": 146,
    "title": "Psalm 142",
    "file": "psa-142.mp3",
    "duration": 58.14,
    "bytes": 465752
   },
   {
-   "n": 143,
+   "n": 147,
    "title": "Psalm 143",
    "file": "psa-143.mp3",
    "duration": 102.22,
    "bytes": 818510
   },
   {
-   "n": 144,
+   "n": 148,
    "title": "Psalm 144",
    "file": "psa-144.mp3",
    "duration": 123.66,
    "bytes": 989873
   },
   {
-   "n": 145,
+   "n": 149,
    "title": "Psalm 145",
    "file": "psa-145.mp3",
    "duration": 145.34,
    "bytes": 1163326
   },
   {
-   "n": 146,
+   "n": 150,
    "title": "Psalm 146",
    "file": "psa-146.mp3",
    "duration": 72.66,
    "bytes": 581945
   },
   {
-   "n": 147,
+   "n": 151,
    "title": "Psalm 147",
    "file": "psa-147.mp3",
    "duration": 122.66,
    "bytes": 981932
   },
   {
-   "n": 148,
+   "n": 152,
    "title": "Psalm 148",
    "file": "psa-148.mp3",
    "duration": 88.58,
    "bytes": 709213
   },
   {
-   "n": 149,
+   "n": 153,
    "title": "Psalm 149",
    "file": "psa-149.mp3",
    "duration": 59.54,
    "bytes": 477037
   },
   {
-   "n": 150,
+   "n": 154,
    "title": "Psalm 150",
    "file": "psa-150.mp3",
    "duration": 37.14,
    "bytes": 297732
   },
   {
-   "n": 151,
+   "n": 155,
    "title": "Lamentations 1",
    "file": "lam-001.mp3",
    "duration": 320.12,
    "bytes": 2561611
   },
   {
-   "n": 152,
+   "n": 156,
    "title": "Lamentations 2",
    "file": "lam-002.mp3",
    "duration": 329.16,
    "bytes": 2633918
   },
   {
-   "n": 153,
+   "n": 157,
    "title": "Lamentations 3",
    "file": "lam-003.mp3",
    "duration": 342.36,
    "bytes": 2739453
   },
   {
-   "n": 154,
+   "n": 158,
    "title": "Lamentations 4",
    "file": "lam-004.mp3",
    "duration": 222.43,
    "bytes": 1780028
   },
   {
-   "n": 155,
+   "n": 159,
    "title": "Lamentations 5",
    "file": "lam-005.mp3",
    "duration": 126.98,
    "bytes": 1016416
   },
   {
-   "n": 156,
+   "n": 160,
    "title": "Hosea 1",
    "file": "hos-001.mp3",
    "duration": 114.32,
    "bytes": 915263
   },
   {
-   "n": 157,
+   "n": 161,
    "title": "Hosea 2",
    "file": "hos-002.mp3",
    "duration": 240.44,
    "bytes": 1924217
   },
   {
-   "n": 158,
+   "n": 162,
    "title": "Hosea 3",
    "file": "hos-003.mp3",
    "duration": 54.77,
    "bytes": 438790
   },
   {
-   "n": 159,
+   "n": 163,
    "title": "Hosea 4",
    "file": "hos-004.mp3",
    "duration": 184.4,
    "bytes": 1475955
   },
   {
-   "n": 160,
+   "n": 164,
    "title": "Hosea 5",
    "file": "hos-005.mp3",
    "duration": 145.64,
    "bytes": 1165830
   },
   {
-   "n": 161,
+   "n": 165,
    "title": "Hosea 6",
    "file": "hos-006.mp3",
    "duration": 100.0,
    "bytes": 800742
   },
   {
-   "n": 162,
+   "n": 166,
    "title": "Hosea 7",
    "file": "hos-007.mp3",
    "duration": 150.96,
    "bytes": 1208253
   },
   {
-   "n": 163,
+   "n": 167,
    "title": "Hosea 8",
    "file": "hos-008.mp3",
    "duration": 126.78,
    "bytes": 1014946
   },
   {
-   "n": 164,
+   "n": 168,
    "title": "Hosea 9",
    "file": "hos-009.mp3",
    "duration": 186.28,
    "bytes": 1491002
   },
   {
-   "n": 165,
+   "n": 169,
    "title": "Hosea 10",
    "file": "hos-010.mp3",
    "duration": 176.16,
    "bytes": 1409920
   },
   {
-   "n": 166,
+   "n": 170,
    "title": "Hosea 11",
    "file": "hos-011.mp3",
    "duration": 126.69,
    "bytes": 1014113
   },
   {
-   "n": 167,
+   "n": 171,
    "title": "Hosea 12",
    "file": "hos-012.mp3",
    "duration": 122.71,
    "bytes": 982348
   },
   {
-   "n": 168,
+   "n": 172,
    "title": "Hosea 13",
    "file": "hos-013.mp3",
    "duration": 167.15,
    "bytes": 1337822
   },
   {
-   "n": 169,
+   "n": 173,
    "title": "Hosea 14",
    "file": "hos-014.mp3",
    "duration": 97.02,
    "bytes": 776921
   },
   {
-   "n": 170,
+   "n": 174,
    "title": "Joel 1",
    "file": "jol-001.mp3",
    "duration": 212.51,
    "bytes": 1700816
   },
   {
-   "n": 171,
+   "n": 175,
    "title": "Joel 2",
    "file": "jol-002.mp3",
    "duration": 359.8,
    "bytes": 2879043
   },
   {
-   "n": 172,
+   "n": 176,
    "title": "Joel 3",
    "file": "jol-003.mp3",
    "duration": 211.63,
    "bytes": 1693711
   },
   {
-   "n": 173,
+   "n": 177,
    "title": "Amos 1",
    "file": "amo-001.mp3",
    "duration": 170.5,
    "bytes": 1364568
   },
   {
-   "n": 174,
+   "n": 178,
    "title": "Amos 2",
    "file": "amo-002.mp3",
    "duration": 164.96,
    "bytes": 1320265
   },
   {
-   "n": 175,
+   "n": 179,
    "title": "Amos 3",
    "file": "amo-003.mp3",
    "duration": 135.42,
    "bytes": 1084118
   },
   {
-   "n": 176,
+   "n": 180,
    "title": "Amos 4",
    "file": "amo-004.mp3",
    "duration": 158.11,
    "bytes": 1265512
   },
   {
-   "n": 177,
+   "n": 181,
    "title": "Amos 5",
    "file": "amo-005.mp3",
    "duration": 248.93,
    "bytes": 1992134
   },
   {
-   "n": 178,
+   "n": 182,
    "title": "Amos 6",
    "file": "amo-006.mp3",
    "duration": 135.5,
    "bytes": 1084745
   },
   {
-   "n": 179,
+   "n": 183,
    "title": "Amos 7",
    "file": "amo-007.mp3",
    "duration": 174.79,
    "bytes": 1399050
   },
   {
-   "n": 180,
+   "n": 184,
    "title": "Amos 8",
    "file": "amo-008.mp3",
    "duration": 145.98,
    "bytes": 1168545
   },
   {
-   "n": 181,
+   "n": 185,
    "title": "Amos 9",
    "file": "amo-009.mp3",
    "duration": 186.35,
    "bytes": 1491419
   },
   {
-   "n": 182,
+   "n": 186,
    "title": "Obadiah",
    "file": "oba-001.mp3",
    "duration": 228.83,
    "bytes": 1831221
   },
   {
-   "n": 183,
+   "n": 187,
    "title": "Jonah 1",
    "file": "jon-001.mp3",
    "duration": 166.27,
    "bytes": 1330924
   },
   {
-   "n": 184,
+   "n": 188,
    "title": "Jonah 2",
    "file": "jon-002.mp3",
    "duration": 88.2,
    "bytes": 706284
   },
   {
-   "n": 185,
+   "n": 189,
    "title": "Jonah 3",
    "file": "jon-003.mp3",
    "duration": 87.16,
    "bytes": 697924
   },
   {
-   "n": 186,
+   "n": 190,
    "title": "Jonah 4",
    "file": "jon-004.mp3",
    "duration": 112.27,
    "bytes": 898754
   },
   {
-   "n": 187,
+   "n": 191,
    "title": "Micah 1",
    "file": "mic-001.mp3",
    "duration": 175.47,
    "bytes": 1404484
   },
   {
-   "n": 188,
+   "n": 192,
    "title": "Micah 2",
    "file": "mic-002.mp3",
    "duration": 148.11,
    "bytes": 1185474
   },
   {
-   "n": 189,
+   "n": 193,
    "title": "Micah 3",
    "file": "mic-003.mp3",
    "duration": 139.14,
    "bytes": 1113794
   },
   {
-   "n": 190,
+   "n": 194,
    "title": "Micah 4",
    "file": "mic-004.mp3",
    "duration": 161.95,
    "bytes": 1296233
   },
   {
-   "n": 191,
+   "n": 195,
    "title": "Micah 5",
    "file": "mic-005.mp3",
    "duration": 148.19,
    "bytes": 1186101
   },
   {
-   "n": 192,
+   "n": 196,
    "title": "Micah 6",
    "file": "mic-006.mp3",
    "duration": 171.55,
    "bytes": 1373137
   },
   {
-   "n": 193,
+   "n": 197,
    "title": "Micah 7",
    "file": "mic-007.mp3",
    "duration": 215.63,
    "bytes": 1725686
   },
   {
-   "n": 194,
+   "n": 198,
    "title": "Nahum 1",
    "file": "nah-001.mp3",
    "duration": 164.35,
    "bytes": 1315459
   },
   {
-   "n": 195,
+   "n": 199,
    "title": "Nahum 2",
    "file": "nah-002.mp3",
    "duration": 143.47,
    "bytes": 1148484
   },
   {
-   "n": 196,
+   "n": 200,
    "title": "Nahum 3",
    "file": "nah-003.mp3",
    "duration": 190.11,
    "bytes": 1521513
   },
   {
-   "n": 197,
+   "n": 201,
    "title": "Habakkuk 1",
    "file": "hab-001.mp3",
    "duration": 171.47,
    "bytes": 1372514
   },
   {
-   "n": 198,
+   "n": 202,
    "title": "Habakkuk 2",
    "file": "hab-002.mp3",
    "duration": 211.31,
    "bytes": 1691207
   },
   {
-   "n": 199,
+   "n": 203,
    "title": "Habakkuk 3",
    "file": "hab-003.mp3",
    "duration": 180.27,
    "bytes": 1442731
   },
   {
-   "n": 200,
+   "n": 204,
    "title": "Zephaniah 1",
    "file": "zep-001.mp3",
    "duration": 196.27,
    "bytes": 1570836
   },
   {
-   "n": 201,
+   "n": 205,
    "title": "Zephaniah 2",
    "file": "zep-002.mp3",
    "duration": 182.19,
    "bytes": 1458196
   },
   {
-   "n": 202,
+   "n": 206,
    "title": "Zephaniah 3",
    "file": "zep-003.mp3",
    "duration": 235.23,
    "bytes": 1882425
   },
   {
-   "n": 203,
+   "n": 207,
    "title": "Haggai 1",
    "file": "hag-001.mp3",
    "duration": 163.25,
    "bytes": 1306683
   },
   {
-   "n": 204,
+   "n": 208,
    "title": "Haggai 2",
    "file": "hag-002.mp3",
    "duration": 240.47,
    "bytes": 1924427
   },
   {
-   "n": 205,
+   "n": 209,
    "title": "Malachi 1",
    "file": "mal-001.mp3",
    "duration": 198.11,
    "bytes": 1585463
   },
   {
-   "n": 206,
+   "n": 210,
    "title": "Malachi 2",
    "file": "mal-002.mp3",
    "duration": 210.67,
    "bytes": 1685982
   },
   {
-   "n": 207,
+   "n": 211,
    "title": "Malachi 3",
    "file": "mal-003.mp3",
    "duration": 205.47,
    "bytes": 1644395
   },
   {
-   "n": 208,
+   "n": 212,
    "title": "Malachi 4",
    "file": "mal-004.mp3",
    "duration": 62.66,
    "bytes": 501904
   },
   {
-   "n": 209,
+   "n": 213,
    "title": "Hebrews 1",
    "file": "heb-001.mp3",
    "duration": 149.22,
    "bytes": 1194462
   },
   {
-   "n": 210,
+   "n": 214,
    "title": "Hebrews 2",
    "file": "heb-002.mp3",
    "duration": 168.83,
    "bytes": 1351406
   },
   {
-   "n": 211,
+   "n": 215,
    "title": "Hebrews 3",
    "file": "heb-003.mp3",
    "duration": 149.95,
    "bytes": 1200313
   },
   {
-   "n": 212,
+   "n": 216,
    "title": "Hebrews 4",
    "file": "heb-004.mp3",
    "duration": 168.43,
    "bytes": 1348062
   },
   {
-   "n": 213,
+   "n": 217,
    "title": "Hebrews 5",
    "file": "heb-005.mp3",
    "duration": 120.9,
    "bytes": 967928
   },
   {
-   "n": 214,
+   "n": 218,
    "title": "Hebrews 6",
    "file": "heb-006.mp3",
    "duration": 163.47,
    "bytes": 1308356
   },
   {
-   "n": 215,
+   "n": 219,
    "title": "Hebrews 7",
    "file": "heb-007.mp3",
    "duration": 240.35,
    "bytes": 1923383
   },
   {
-   "n": 216,
+   "n": 220,
    "title": "Hebrews 8",
    "file": "heb-008.mp3",
    "duration": 131.47,
    "bytes": 1052356
   },
   {
-   "n": 217,
+   "n": 221,
    "title": "Hebrews 9",
    "file": "heb-009.mp3",
    "duration": 277.24,
    "bytes": 2218671
   },
   {
-   "n": 218,
+   "n": 222,
    "title": "Hebrews 10",
    "file": "heb-010.mp3",
    "duration": 312.76,
    "bytes": 2502676
   },
   {
-   "n": 219,
+   "n": 223,
    "title": "Hebrews 11",
    "file": "heb-011.mp3",
    "duration": 352.84,
    "bytes": 2823460
   },
   {
-   "n": 220,
+   "n": 224,
    "title": "Hebrews 12",
    "file": "heb-012.mp3",
    "duration": 270.6,
    "bytes": 2165383
   },
   {
-   "n": 221,
+   "n": 225,
    "title": "Hebrews 13",
    "file": "heb-013.mp3",
    "duration": 204.67,
    "bytes": 1638128
   },
   {
-   "n": 222,
+   "n": 226,
    "title": "James 1",
    "file": "jas-001.mp3",
    "duration": 220.19,
    "bytes": 1762257
   },
   {
-   "n": 223,
+   "n": 227,
    "title": "James 2",
    "file": "jas-002.mp3",
    "duration": 214.67,
    "bytes": 1717954
   },
   {
-   "n": 224,
+   "n": 228,
    "title": "James 3",
    "file": "jas-003.mp3",
    "duration": 162.59,
    "bytes": 1301457
   },
   {
-   "n": 225,
+   "n": 229,
    "title": "James 4",
    "file": "jas-004.mp3",
    "duration": 151.39,
    "bytes": 1211805
   },
   {
-   "n": 226,
+   "n": 230,
    "title": "James 5",
    "file": "jas-005.mp3",
    "duration": 179.15,
    "bytes": 1433951
   },
   {
-   "n": 227,
+   "n": 231,
    "title": "Jude",
    "file": "jud-001.mp3",
    "duration": 263.23,

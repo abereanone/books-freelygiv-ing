@@ -26,9 +26,10 @@ Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 - [x] Jonah (jon): YouTube and Let's Church 2026-12-04
 - [ ] Lamentations (lam), Hosea (hos), Joel (jol), Amos (amo), Obadiah (oba), Micah (mic), Nahum (nah), Habakkuk (hab), Zephaniah (zep), Haggai (hag), Malachi (mal)
 - [ ] Hebrews (heb), James (jas), Jude (jud)
+- [ ] Ruth (rut)
 
 ## Talk through before recording
-- [ ] Ruth: women's chorus saved (take 2, cast-crowd-women); OK `audiobooks/ruth-notes.md`, say go
+- [x] Ruth: recorded with the full cast and live on BFG 2026-12-04
 
 ## Decide later
 - [ ] The order after Ruth (you don't think Mark is next)
@@ -48,7 +49,7 @@ Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 | 5 | Deuteronomy | Waits on voices: Moses | 132 |
 | 6 | Joshua | Voices all made: Joshua (middle-aged man); God; Young woman; Middle-aged man | 89 |
 | 7 | Judges | Waits on voices: Angel, Young man | 89 |
-| 8 | Ruth | Next: all voices made; OK ruth-notes.md and say go | 13 |
+| 8 | Ruth | **Live**: listen on BFG; video kit ready | 13 |
 | 9 | 1 Samuel | Waits on voices: David, Young man | 118 |
 | 10 | 2 Samuel | Waits on voices: David, Young man | 98 |
 | 11 | 1 Kings | Waits on voices: David | 118 |

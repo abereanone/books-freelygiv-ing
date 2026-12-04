@@ -5,7 +5,7 @@ books: [psa]
 # Character voices (ab/cast.py, bible-voices.html). Only `books` listed here get them; the rest,
 # and any role with no voice yet, are read by the narrator. Fix one quotation: override: {jon-1-q3: narrator}
 cast:
-  books: [jon, hos, amo, hag]
+  books: [jon, hos, amo, hag, rut]
   voices:
     god: cast-god
     man-middle: cast-man-middle
@@ -94,6 +94,12 @@ cast:
     hag-2-q1: narrator
     hag-2-q2: narrator
     hag-2-q8: narrator
+    # Ruth: women speaking together get the women's chorus; the foreman is a middle-aged man (ruth-notes.md)
+    rut-1-q2: crowd-women
+    rut-1-q7: crowd-women
+    rut-2-q6: man-middle
+    rut-4-q11: crowd-women
+    rut-4-q12: crowd-women
   # Delivery notes (eleven_v3 audio tags) for one quotation; character voices only, never the narrator.
   # Jonah 1-3 were kept without notes ("FANTASTIC already", Michael 2026-12-03); chapter 4 got these.
   notes:
@@ -104,6 +110,23 @@ cast:
     jon-4-q5: "[furious]"
     jon-4-q6: "[yelling]"
     jon-4-q7: "[tender, compassionate]"
+    # Ruth (ruth-notes.md, OK'd by Michael 2026-12-04)
+    rut-1-q1: ["[tearful, tender]", "[tearful, tender]", "[tearful, tender]"]
+    rut-1-q3: ["[pleading]", "[pleading]", "[pleading]", "[pleading]", "[pleading]", "[pleading]", "[grieving]", "[grieving]"]
+    rut-1-q6: ["[tearful, resolute]", "[tearful, resolute]", "[tearful, resolute]", "[tearful, resolute]"]
+    rut-1-q8: "[bitter]"
+    rut-1-q9: ["[bitter]", "[bitter, grieving]", "[grieving]", "[grieving]"]
+    rut-2-q8: "[humbly, astonished]"
+    rut-2-q9: ["[warmly]", "[warmly]", "[warmly]", "[warmly]"]
+    rut-2-q14: "[eager]"
+    rut-2-q16: "[joyful, amazed]"
+    rut-2-q17: "[joyful, amazed]"
+    rut-3-q3: "[startled, whispering]"
+    rut-3-q4: "[whispering, humbly]"
+    rut-3-q5: "[whispering, humbly]"
+    rut-3-q6: ["[whispering, tender]", "[whispering, tender]", "[whispering, tender]", "[whispering, tender]", "[whispering, tender]", "[whispering, tender]", "[whispering, tender]"]
+    rut-4-q4: "[eager]"
+    rut-4-q6: "[hesitant]"
   exclaim: [jon-4-q1, jon-4-q3, jon-4-q5]   # Jonah in a rage (Michael chose these takes 2026-12-04)
 
 # YouTube pictures for each Bible book (youtube.py --books): Doré engravings (1866, public domain,
