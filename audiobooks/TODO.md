@@ -46,18 +46,18 @@ Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 | 3 | Leviticus | Waits on voices: Moses | 114 |
 | 4 | Numbers | Waits on voices: Moses, Angel | 153 |
 | 5 | Deuteronomy | Waits on voices: Moses | 132 |
-| 6 | Joshua | Can record now (voices we have) | 89 |
+| 6 | Joshua | Voices all made: Joshua (middle-aged man); God; Young woman; Middle-aged man | 89 |
 | 7 | Judges | Waits on voices: Angel, Young man | 89 |
 | 8 | Ruth | Next: voices made; pick the women's chorus and OK ruth-notes.md | 13 |
 | 9 | 1 Samuel | Waits on voices: David, Young man | 118 |
 | 10 | 2 Samuel | Waits on voices: David, Young man | 98 |
 | 11 | 1 Kings | Waits on voices: David | 118 |
-| 12 | 2 Kings | Can record now (voices we have) | 114 |
+| 12 | 2 Kings | Voices all made: Elisha (middle-aged man); Elijah (older man); God; Ruler; Middle-aged man; Older woman; Crowd | 114 |
 | 13 | 1 Chronicles | Waits on voices: David | 103 |
-| 14 | 2 Chronicles | Can record now (voices we have) | 130 |
+| 14 | 2 Chronicles | Voices all made: Solomon (middle-aged man); God; Ruler | 130 |
 | 15 | Ezra | Can record now; first person in 7–10: narrator or Ezra's voice (your call) | 36 |
 | 16 | Nehemiah | Can record now; first-person memoir: narrator or Nehemiah's voice (your call) | 53 |
-| 17 | Esther | Can record now (voices we have) | 28 |
+| 17 | Esther | Voices all made: Young woman; Older man; Ruler; Middle-aged man | 28 |
 | 18 | Job | Waits on voices: Young man, Satan | 86 |
 | 19 | Psalms | Live; you're checking each psalm | 206 |
 | 20 | Proverbs | Can record now: narrator, or Solomon (your call) | 75 |

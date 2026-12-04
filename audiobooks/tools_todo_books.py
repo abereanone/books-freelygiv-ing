@@ -4,7 +4,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 html = (ROOT / "bible-voices.html").read_text(encoding="utf-8")
 rows = re.findall(r"\['([a-z0-9]{3})','([^']+)',(\d+),(\d+),'([^']*)'", html)
+SHORT = {"Man, young": "Young man", "Man, middle-aged": "Middle-aged man", "Man, old": "Older man", "Woman, young": "Young woman", "Woman, older": "Older woman", "God / the LORD": "God"}
 cast = dict(re.findall(r"(\w+):\s*\['([^']+)'", html.split("const CAST")[1].split("};")[0]))
+cast = {k: SHORT.get(v, v) for k, v in cast.items()}
 pool = dict(re.findall(r"(\w+):\s*\['[^']*', 'book', '[^']*', '(\w+)'\]", html))
 made = set(re.search(r"const MADE = \[([^\]]*)\]", html).group(1).replace("'", "").replace(" ", "").split(","))
 live = {c["file"].split("-")[0] for c in json.loads((ROOT.parent / "data/src/books/berean-standard-bible/audio.json").read_text(encoding="utf-8"))["chapters"]}
@@ -31,10 +33,15 @@ for i, (code, name, chars, _, who) in enumerate(rows, 1):
         need = []
         for w in who.split():
             v = pool.get(w, w)
-            label = {"Man, young": "Young man"}.get(cast.get(v), cast.get(v))
+            label = cast.get(v)
             if v not in made and label and label not in need:
                 need.append(label)
-        st = "Waits on voices: " + ", ".join(need) if need else "Can record now (voices we have)"
+        have = []
+        for w in who.split():
+            label = f"{cast[w]} ({cast[pool[w]].lower()})" if w in pool else cast.get(w)
+            if label and label not in have:
+                have.append(label)
+        st = ("Waits on voices: " + ", ".join(need)) if need else ("Voices all made: " + "; ".join(have))
     out.append(f"| {i} | {name} | {st} | {int(chars) / 1000:.0f} |")
 table = "\n".join(out)
 p = ROOT / "TODO.md"
