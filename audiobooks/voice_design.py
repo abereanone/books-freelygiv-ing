@@ -116,6 +116,12 @@ CAST = {
                   "to your dead and to me. Do not call me Naomi. Call me Mara, because the Almighty has dealt quite "
                   "bitterly with me. I went away full, but Yahweh has brought me back empty. Wait, my daughter, until "
                   "you find out how things go, for he will not rest unless he has resolved the matter today."),
+    "crowd-women": ("A group of several village women speaking together in unison, many women's voices at once, "
+                    "warm and joyful, some young and some older, as a chorus." + STUDIO,
+                    "Can this be Naomi? Blessed be Yahweh, who has not left you this day without a kinsman-redeemer. "
+                    "May his name become famous in Israel. He will renew your life and sustain you in your old age. "
+                    "For your daughter-in-law, who loves you and is better to you than seven sons, has given him birth. "
+                    "A son has been born to Naomi!"),
 }
 
 DESCRIPTIONS = {

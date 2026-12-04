@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 17523.03,
+ "duration": 19164.78,
  "chapters": [
   {
    "n": 1,
@@ -1084,6 +1084,48 @@
    "file": "jon-004.mp3",
    "duration": 111.17,
    "bytes": 889977
+  },
+  {
+   "n": 155,
+   "title": "James 1",
+   "file": "jas-001.mp3",
+   "duration": 220.19,
+   "bytes": 1762257
+  },
+  {
+   "n": 156,
+   "title": "James 2",
+   "file": "jas-002.mp3",
+   "duration": 214.67,
+   "bytes": 1717954
+  },
+  {
+   "n": 157,
+   "title": "James 3",
+   "file": "jas-003.mp3",
+   "duration": 162.59,
+   "bytes": 1301457
+  },
+  {
+   "n": 158,
+   "title": "James 4",
+   "file": "jas-004.mp3",
+   "duration": 151.39,
+   "bytes": 1211805
+  },
+  {
+   "n": 159,
+   "title": "James 5",
+   "file": "jas-005.mp3",
+   "duration": 179.15,
+   "bytes": 1433951
+  },
+  {
+   "n": 160,
+   "title": "Jude",
+   "file": "jud-001.mp3",
+   "duration": 263.23,
+   "bytes": 2106444
   }
  ],
  "m4b": {
