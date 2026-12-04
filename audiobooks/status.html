@@ -27,9 +27,9 @@ main { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px }
 header { display: grid; gap: 4px }
 h1 { font: 700 1.7rem/1.2 var(--display); margin: 0; text-wrap: balance }
 .updated { color: var(--muted); font-size: .92rem; margin: 0 }
-.wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px }
+.wrap { overflow: auto; max-height: calc(100vh - 150px); background: var(--surface); border: 1px solid var(--line); border-radius: 6px }
 table { width: 100%; border-collapse: collapse }
-th { background: var(--head); color: var(--head-fg); text-align: left; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; padding: 10px 12px; white-space: nowrap }
+th { position: sticky; top: 0; z-index: 1; background: var(--head); color: var(--head-fg); text-align: left; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; padding: 10px 12px; white-space: nowrap }
 td { padding: 12px; border-top: 1px solid var(--line); vertical-align: top }
 td.book { font-family: var(--display); font-weight: 700; font-size: .98rem; min-width: 12rem }
 td.book small { display: block; font: 400 .85rem var(--body); color: var(--muted); margin-top: 2px }
@@ -45,7 +45,7 @@ td.todo { min-width: 16rem }
 h2 { font: 700 1.05rem var(--display); margin: 8px 0 0 }
 ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px }
 @media (max-width: 720px) {
-  .wrap { background: none; border: 0; overflow: visible }
+  .wrap { background: none; border: 0; overflow: visible; max-height: none }
   table, tbody, tr, td { display: block } thead { display: none }
   tr { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px }
   td { border: 0; padding: 4px 0; display: flex; gap: 10px; align-items: baseline }
