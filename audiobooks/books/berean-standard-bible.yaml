@@ -96,13 +96,14 @@ cast:
   # Delivery notes (eleven_v3 audio tags) for one quotation; character voices only, never the narrator.
   # Jonah 1-3 were kept without notes ("FANTASTIC already", Michael 2026-12-03); chapter 4 got these.
   notes:
-    jon-4-q1: ["[exasperated]", "[angry]", "[bitter, sarcastic]", "[despairing]"]   # one per sentence
+    jon-4-q1: ["[full of rage, shouting]", "[yelling furiously]", "[bitter rage, shouting]", "[screaming]"]   # one per sentence
     jon-4-q2: "[gently]"
-    jon-4-q3: "[faint, despairing]"
+    jon-4-q3: "[roaring with fury]"
     jon-4-q4: "[gently]"
-    jon-4-q5: "[angry]"
-    jon-4-q6: "[angry]"
+    jon-4-q5: "[furious]"
+    jon-4-q6: "[yelling]"
     jon-4-q7: "[tender, compassionate]"
+  exclaim: [jon-4-q1, jon-4-q3, jon-4-q5]   # Jonah in a rage (Michael chose these takes 2026-12-04)
 
 # YouTube pictures for each Bible book (youtube.py --books): Doré engravings (1866, public domain,
 # Wikimedia Commons), in art/bible/. focus = point to keep in view (fractions), zoom > 1 crops closer.
@@ -116,5 +117,5 @@ youtube:
       chapters:
         1: {pic: jon-dore-137-jonah-spewed-forth.jpg, focus: [0.55, 0.6]}
         2: {pic: jon-dore-137-jonah-spewed-forth.jpg, focus: [0.62, 0.62], zoom: 1.3}
-        3: {pic: jon-dore-138-jonah-preaches.jpg, focus: [0.6, 0.5], zoom: 1.15}
+        3: {pic: jon-dore-138-jonah-preaches.jpg, focus: [0.6, 0.5], zoom: 1.15, title: Jonah Calls on Nineveh to Repent}
         4: {pic: jon-dore-138-jonah-preaches.jpg, focus: [0.62, 0.42], zoom: 1.6}

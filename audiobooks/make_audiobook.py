@@ -55,6 +55,8 @@ def cast_segments(ci: int, bi: int, ch: dict, text: str, cfg: dict, lang: str) -
         # v3 delivery note, e.g. "[bitter, angry]", or a list: one note per sentence, in order (a single note
         # fades over a long speech). Added after speech.spoken, which would read the brackets aloud.
         note = (cfg.get("notes") or {}).get(r.get("qid", ""))
+        if r.get("qid") in (cfg.get("exclaim") or []):   # shouted: every sentence ends "!" (audio only)
+            t = re.sub(r"[.?]+(?=\s|$)|,$", "!", t)
         if note and r.get("voice"):
             if isinstance(note, list):
                 sents = re.split(r"(?<=[.!?])\s+", t)

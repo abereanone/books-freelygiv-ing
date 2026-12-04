@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 31658.53,
+ "duration": 31661.9,
  "chapters": [
   {
    "n": 1,
@@ -1285,8 +1285,8 @@
    "n": 183,
    "title": "Jonah 1",
    "file": "jon-001.mp3",
-   "duration": 164.0,
-   "bytes": 1312742
+   "duration": 166.27,
+   "bytes": 1330924
   },
   {
    "n": 184,
@@ -1306,8 +1306,8 @@
    "n": 186,
    "title": "Jonah 4",
    "file": "jon-004.mp3",
-   "duration": 111.17,
-   "bytes": 889977
+   "duration": 112.27,
+   "bytes": 898754
   },
   {
    "n": 187,

@@ -19,7 +19,8 @@ from ab import art, check  # noqa: E402
 import bible_art  # noqa: E402
 
 SLUG = "berean-standard-bible"
-NAMES = {"jon": "Jonah"}
+from youtube import BIBLE_BOOKS  # noqa: E402
+NAMES = {code: b["name"] for code, b in BIBLE_BOOKS.items()}
 
 W, H = 1920, 1080
 PANEL = 0.35                     # the text panel's share of the width; set per picture by fit_panel()
@@ -30,6 +31,7 @@ COVER = ROOT.parent / "data/src/books/berean-standard-bible/content/cover.jpg"
 SIZE, LEAD = 40, 60
 GREY = (150, 142, 128)   # still to come
 READ = (86, 82, 76)      # already read
+DIM_GOLD = (110, 92, 58) # verse numbers already read
 
 
 BSB = Path("C:/code/confession/shared/data/bsb.json")   # the modified BSB master
@@ -43,8 +45,10 @@ def chapter_words(book: str, ch: int) -> tuple:
     import json
     data = json.loads(BSB.read_text(encoding="utf-8"))[book]
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
-    words, starts = [], {0: ("p", 0)}
+    global VERSES
+    words, starts, VERSES = [], {0: ("p", 0)}, {}
     for v in data[ch - 1]:
+        VERSES[len(words)] = v["verse"]
         spans = list(re.finditer(r"\S+", v["text"]))
         for off, kind, stanza in layout.get(f"{book} {ch}:{v['verse']}", []):
             k = next((n for n, m in enumerate(spans) if m.start() >= off), None)
@@ -54,8 +58,41 @@ def chapter_words(book: str, ch: int) -> tuple:
     return words, starts
 
 
+VERSES = {}   # word index -> verse number, for the chapter being drawn
+
+
+def verse_mark(i: int, font) -> str:
+    return f"{VERSES[i]}" if i in VERSES else ""
+
+
+def num_font(font):
+    return ImageFont.truetype(art.SANS, max(16, int(font.size * 0.5)))
+
+
+def word_w(d, i: int, words: list, font) -> float:
+    """A word's width, with its verse number in front when it begins a verse."""
+    w = d.textlength(words[i], font=font)
+    if i in VERSES:
+        w += d.textlength(verse_mark(i, font), font=num_font(font)) + 5
+    return w
+
+
 def word_times(mp3: Path, known: list) -> list:
-    """Start time of each known word: Whisper's words matched to the text, gaps filled in between."""
+    """Start time of each known word: Whisper's words matched to the text, gaps filled in between.
+    Kept beside the chapter (_times/) so a layout change doesn't need Whisper again."""
+    import hashlib
+    import json
+    key = hashlib.sha1((f"{mp3.stat().st_size}:{mp3.stat().st_mtime_ns}\n" + " ".join(known)).encode("utf-8")).hexdigest()[:16]
+    cache = mp3.parent / "_times" / f"{mp3.stem}-{key}.json"
+    if cache.exists():
+        return json.loads(cache.read_text(encoding="utf-8"))
+    times = _word_times(mp3, known)
+    cache.parent.mkdir(exist_ok=True)
+    cache.write_text(json.dumps(times), encoding="utf-8")
+    return times
+
+
+def _word_times(mp3: Path, known: list) -> list:
     segs, _ = check.model("en").transcribe(str(mp3), word_timestamps=True, beam_size=5)
     heard = [(w.word, w.start) for s in segs for w in s.words]
     hk = [check.words(w)[0] if check.words(w) else "" for w, _ in heard]
@@ -116,16 +153,23 @@ def badge(d_px: int) -> Image.Image:
     return out.resize((d_px, d_px), Image.LANCZOS)
 
 
-def header(img: Image.Image, name: str, ch: int) -> None:
+def header(img: Image.Image, name: str, ch) -> None:
     d = ImageDraw.Draw(img)
     size = 108
     b = badge(size)
     img.paste(b, (X, 64), b)
     tx = X + size + 26
     art._tracked(d, (tx + 2, 74), "BEREAN STANDARD BIBLE", ImageFont.truetype(art.SANS, 19), art.GOLD, 4)
-    tf = ImageFont.truetype(art.SERIF_B, 52)
-    w = art._tracked(d, (tx, 100), name.upper(), tf, art.CREAM, 2)
-    d.text((tx + w + 18, 114), f"Chapter {ch}", font=ImageFont.truetype(art.SERIF_I, 32), fill=art.CREAM)
+    cf = ImageFont.truetype(art.SERIF_I, 32)
+    label = f"Chapter {ch}" if ch else ""
+    room = X + MAX_W - tx - (d.textlength(label, font=cf) + 18 if label else 0)
+    size_t = 52                                        # long names (Lamentations) shrink to fit the panel
+    while size_t > 30 and d.textlength(name.upper(), font=ImageFont.truetype(art.SERIF_B, size_t)) + len(name) * 2 > room:
+        size_t -= 2
+    tf = ImageFont.truetype(art.SERIF_B, size_t)
+    w = art._tracked(d, (tx, 100 + (52 - size_t) // 2), name.upper(), tf, art.CREAM, 2)
+    if label:
+        d.text((tx + w + 18, 114), label, font=cf, fill=art.CREAM)
     d.line((X + 4, 210, X + 4 + 100, 210), fill=art.GOLD, width=3)
 
 
@@ -182,8 +226,8 @@ def wrap(d, idx: list, words: list, starts: dict, font) -> list:
         elif i in starts:
             first, wrapped = INDENT.get(starts[i][0], (0, 0))
             ind, hang = first * STEP, wrapped * STEP
-        test = " ".join(words[j] for j in cur + [i])
-        if cur and d.textlength(test, font=font) > MAX_W - ind:
+        space = d.textlength(" ", font=font)
+        if cur and sum(word_w(d, j, words, font) for j in cur + [i]) + space * len(cur) > MAX_W - ind:
             lines.append((ind, gap, cur))
             cur, ind, gap = [], hang, 0
         cur.append(i)
@@ -198,7 +242,7 @@ def height(lines: list) -> int:
     return sum(LEAD + g for _, g, _ in lines)
 
 
-def chapter(book: str, ch: int, yt: Path) -> tuple:
+def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
     """One chapter: ([(png, seconds)], audio length, [(start, end, caption)]), times from the chapter's start."""
     name = NAMES[book]
     mp3 = yt.parent / f"{book}-{ch:03d}.mp3"
@@ -211,12 +255,14 @@ def chapter(book: str, ch: int, yt: Path) -> tuple:
             sents.append((start, i + 1))
             start = i + 1
 
-    spec = bible_art.book_art()[book]["chapters"][str(ch)] if str(ch) in (bible_art.book_art()[book].get("chapters") or {})         else bible_art.book_art()[book]["chapters"][ch]
+    bart = bible_art.book_art()[book]
+    chs = bart.get("chapters") or {}
+    spec = chs.get(str(ch)) or chs.get(ch) or bart["thumb"]   # a chapter's own picture, else the book's
     right = ch % 2 == 0                               # the text swaps sides each chapter
     fit_panel(spec, right)
     font = ImageFont.truetype(art.SERIF, SIZE)
     bg = base(spec, right)
-    header(bg, name, ch)
+    header(bg, name, None if single else ch)
     d0 = ImageDraw.Draw(bg)
     # pages hold whole sentences; each page is wrapped on its own
     pages, cur = [], []
@@ -238,9 +284,9 @@ def chapter(book: str, ch: int, yt: Path) -> tuple:
     frames = yt / "_readalong" / str(ch)
     frames.mkdir(parents=True, exist_ok=True)
     title = art.engraving(ROOT / "art" / "bible" / spec["pic"], frames / "0000.png", name, "Berean Standard Bible",
-                          f"Chapter {ch}", focus=tuple(spec.get("focus", (0.5, 0.5))), zoom=spec.get("zoom", 1.0),
-                          credit=bible_art.book_art()[book].get("credit", ""))
-    shots, cues = [(title, times[0])], []
+                          "Audio Bible" if single else f"Chapter {ch}", focus=tuple(spec.get("focus", (0.5, 0.5))), zoom=spec.get("zoom", 1.0),
+                          credit=bart.get("credit", ""))
+    shots, cues = [(title, times[0], f"title-{ch}")], []
     for si, (a, b) in enumerate(sents):
         img = bg.copy()
         d = ImageDraw.Draw(img)
@@ -250,13 +296,17 @@ def chapter(book: str, ch: int, yt: Path) -> tuple:
             x = X + ind
             for i in ln:
                 colour = art.CREAM if a <= i < b else READ if i < a else GREY
+                if i in VERSES:   # small gold verse number, raised, as in the print edition
+                    nf = num_font(font)
+                    d.text((x, y + 2), verse_mark(i, font), font=nf, fill=art.GOLD if i >= a else DIM_GOLD)
+                    x += d.textlength(verse_mark(i, font), font=nf) + 5
                 d.text((x, y), words[i], font=font, fill=colour)
                 x += d.textlength(words[i] + " ", font=font)
             y += LEAD
         png = frames / f"{si + 1:04d}.png"
         img.save(png, "PNG", optimize=True)
         end = times[sents[si + 1][0]] if si + 1 < len(sents) else audio_len
-        shots.append((png, end - times[a]))
+        shots.append((png, end - times[a], f"page-{ch}-{page_of[si]}"))
         # captions: the sentence in pieces of at most two 42-character lines, each timed by its first word
         k = a
         while k < b:
@@ -278,6 +328,38 @@ def duration(path: Path) -> float:
                                  str(path)], capture_output=True, text=True, check=True).stdout)
 
 
+FADE, FADE_STEPS = 0.6, 8   # seconds, frames: one scene melts into the next
+
+
+def with_fades(shots: list, folder: Path) -> list:
+    """Where the scene changes (title card, a new page, the next chapter, the closing card), the next one
+    fades in over the last FADE seconds of the one before. The changes still land on the same moment."""
+    folder.mkdir(parents=True, exist_ok=True)
+    out = []
+    for n, (png, dur, scene) in enumerate(shots):
+        nxt = shots[n + 1] if n + 1 < len(shots) else None
+        if not nxt or nxt[2] == scene:
+            out.append((png, dur, scene))
+            continue
+        f = min(FADE, dur / 2)
+        out.append((png, dur - f, scene))
+        a, b = Image.open(png).convert("RGB"), Image.open(nxt[0]).convert("RGB")
+        page_turn = scene.startswith("page-") and nxt[2].rsplit("-", 1)[0] == scene.rsplit("-", 1)[0]
+        dark = Image.new("RGB", a.size, art.NIGHT)
+        for k in range(1, FADE_STEPS + 1):
+            mid = folder / f"{n:04d}-{k}.png"
+            x = k / (FADE_STEPS + 1)
+            if page_turn:            # same picture, new page: the text melts into the next
+                img = Image.blend(a, b, x)
+            elif x < 0.5:            # a new scene: fade out to dark ...
+                img = Image.blend(a, dark, x * 2)
+            else:                    # ... and in again
+                img = Image.blend(dark, b, x * 2 - 1)
+            img.save(mid, "PNG")
+            out.append((mid, f / FADE_STEPS, scene))
+    return out
+
+
 LEAD_IN = 1.0      # quiet seconds on the first title card before the reading starts
 
 
@@ -289,9 +371,9 @@ def main() -> None:
     chapters = sorted(int(p.stem.split("-")[1]) for p in yt.parent.glob(f"{book}-[0-9][0-9][0-9].mp3"))
     shots, cues, offsets, t = [], [], [], LEAD_IN
     for ch in chapters:
-        s, length, c = chapter(book, ch, yt)
+        s, length, c = chapter(book, ch, yt, single=len(chapters) == 1)
         if not shots:
-            s[0] = (s[0][0], s[0][1] + LEAD_IN)
+            s[0] = (s[0][0], s[0][1] + LEAD_IN, s[0][2])
         shots += s
         cues += [(a + t, b + t, txt) for a, b, txt in c]
         offsets.append(0.0 if ch == chapters[0] else t)
@@ -299,11 +381,12 @@ def main() -> None:
     closing = end_card(yt / "_readalong" / "end.png")
     line = duration(END_LINE)
     end_secs = END_BEFORE + line + END_AFTER
-    shots.append((closing, end_secs))
+    shots.append((closing, end_secs, "end"))
+    shots = with_fades(shots, yt / "_readalong" / "fade")
     total = t + end_secs
 
     lst = yt / "_readalong" / "_list.txt"
-    lst.write_text("".join(f"file '{p.as_posix()}'\nduration {d:.3f}\n" for p, d in shots)
+    lst.write_text("".join(f"file '{p.as_posix()}'\nduration {d:.3f}\n" for p, d, _ in shots)
                    + f"file '{closing.as_posix()}'\n", encoding="utf-8")
     # audio: a second of quiet, the chapters, then the closing line
     ins = ["-f", "lavfi", "-t", f"{LEAD_IN}", "-i", "anullsrc=r=44100:cl=mono"]
@@ -314,18 +397,21 @@ def main() -> None:
     flt = "".join(f"[{i + 1}:a]aresample=44100,aformat=channel_layouts=mono[a{i}];" for i in range(n))   # input 0 is the pictures
     flt += f"[a{n - 1}]adelay={int(END_BEFORE * 1000)}:all=1,apad=pad_dur={END_AFTER}[e];"
     flt += "".join(f"[a{i}]" for i in range(n - 1)) + f"[e]concat=n={n}:v=0:a=1[out]"
-    old = [p for p in yt.glob("*.mp4") if not p.name.startswith("readalong-")]
-    mp4 = old[0] if old else yt / f"{NAMES[book]} Berean Standard Bible (Audio Bible).mp4"
+    mp4 = yt / f"{NAMES[book]} - Berean Standard Audio Bible.mp4"   # named as the YouTube title
+    for p in yt.glob("*.mp4"):
+        if p != mp4 and not p.name.startswith("readalong-"):
+            p.unlink()
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), *ins,
-                    "-filter_complex", flt, "-map", "0:v", "-map", "[out]", "-t", f"{total:.3f}", "-r", "10",
-                    "-c:v", "libx264", "-tune", "stillimage", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p",
+                    "-filter_complex", flt, "-map", "0:v", "-map", "[out]", "-t", f"{total:.3f}", "-r", "24",
+                    "-c:v", "libx264", "-tune", "stillimage", "-g", "1200", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(mp4)], check=True)
     (yt / "captions.srt").write_text("".join(f"{i}\n{stamp(a, True)} --> {stamp(b, True)}\n{txt}\n\n"
                                              for i, (a, b, txt) in enumerate(cues, 1)), encoding="utf-8")
     desc = yt / "description.txt"
     lines = desc.read_text(encoding="utf-8").split("\n")
     k = lines.index("Chapters") + 1
-    lines[k:k + len(chapters)] = [f"{stamp(o)} {NAMES[book]} {ch}" for o, ch in zip(offsets, chapters)]
+    lines[k:k + len(chapters)] = [f"{stamp(o)} {NAMES[book]}" + ("" if len(chapters) == 1 else f" {ch}")
+                                  for o, ch in zip(offsets, chapters)]
     desc.write_text("\n".join(lines), encoding="utf-8")
     print(f"{mp4.name}  {total / 60:.1f} min, {mp4.stat().st_size / 1e6:.0f} MB; captions {len(cues)} cues")
 

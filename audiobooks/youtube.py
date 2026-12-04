@@ -40,6 +40,16 @@ def stamp(t: float, srt: bool = False) -> str:
     return f"{int(h)}:{int(m):02d}:{int(s):02d}" if h else f"{int(m)}:{int(s):02d}"
 
 
+def picture_titles(bart: dict) -> list:
+    """Every picture a Bible video shows, in order: the book's own title, then any chapter's `title:`."""
+    if not bart:
+        return []
+    titles = {bart["thumb"]["pic"]: bart.get("title", "")}
+    for spec in (bart.get("chapters") or {}).values():
+        titles.setdefault(spec["pic"], spec.get("title", ""))
+    return [t for t in titles.values() if t]
+
+
 def safe_name(s: str) -> str:
     return re.sub(r'[<>:"/\\|?*]', "", s).strip()
 
@@ -158,7 +168,7 @@ def main() -> None:
                              focus=tuple(spec.get("focus", (0.5, 0.5))), zoom=spec.get("zoom", 1.0),
                              credit=credit, size=size)
     for pi, chs in enumerate(parts, 1):
-        title = (f"{name}: {m['title']} (Audio Bible)" if books else
+        title = (f"{name} - Berean Standard Audio Bible" if books else
                  m["title"] + (f" (Part {pi} of {len(parts)})" if len(parts) > 1 else "") + (" (Audiobook)" if lang == "en" else " (Audiolibro)"))
         cards, concat = [], []
         for c in chs:
@@ -196,15 +206,21 @@ def main() -> None:
                  f"Free to read, download and listen: {SITE}/audio/{slug}/",
                  f"{DISCLOSURE.get(lang, DISCLOSURE['en'])} {m['title']} is {meta.get('license', 'public domain')}."]) + [
                  *([f"{PREPARED.get(lang, PREPARED['en'])} {prep}."] if (prep := sources.author_name(meta, "audioPrepared")) else []),
-                 *([f"Picture: {bart.get('title', '')}, {credit} (public domain)."] if bart else []),
+                 *([f"{'Pictures' if len(pics) > 1 else 'Picture'}: {'; '.join(pics)}. {credit} (public domain)."]
+                   if (pics := picture_titles(bart)) else []),
                  "",
                  "Chapters" if lang == "en" else "Capítulos"]
         t = 0.0
         for c in chs:
             lines.append(f"{stamp(t)} {c['title']}")
             t += c["duration"]
+        if books:   # a blank line between every line above the chapters, so it pastes into YouTube spaced out
+            k = lines.index("Chapters")
+            lines = [x for ln in lines[:k] if ln for x in (ln, "")] + lines[k:]
         (yt / f"description{suffix}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+        if books:   # Bible books: readalong.py (run below) makes the video and captions from the BSB text
+            continue
         cues = captions(chs, timeline, segs)
         (yt / f"captions{suffix}.srt").write_text(
             "".join(f"{i}\n{stamp(a, True)} --> {stamp(b, True)}\n{txt}\n\n" for i, (a, b, txt) in enumerate(cues, 1)),
@@ -216,6 +232,9 @@ def main() -> None:
     else:
         art.frame(cover, yt / "thumbnail.png", card_title, card_by,
                   "Audiobook" if lang == "en" else "Audiolibro")
+    if books:   # the read-along video replaces the plain one, with captions timed by Whisper
+        for b in books.split(","):
+            subprocess.run([sys.executable, str(ROOT / "readalong.py"), b], check=True)
     print(f"kit: {yt}")
 
 
