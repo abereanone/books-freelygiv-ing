@@ -159,15 +159,34 @@
   }
 
   // A link under the verse to read it in context in the Bible reader at confess.catechize.ing.
+  // A whole chapter ("Psalm 87", "Romans 8-9") has no verse to show, so its box holds only the link
+  // and a click on the reference opens the chapter in the reader.
+  const readerBase = "https://confess.catechize.ing/bible/";
+
+  function chapterHref(reference) {
+    const m = String(reference || "")
+      .trim()
+      .replace(/–|—/g, "-")
+      .match(/^((?:(?:[1-3]|iii|ii|i)\s+)?[a-z.]+(?:\s+[a-z.]+)*)\s+(\d+)(?:-\d+)?$/i);
+    if (!m) return "";
+    const bookCode = bookMap[normalizeBookKey(m[1])];
+    if (!bookCode || singleChapterBooks.has(bookCode)) return "";
+    return readerBase + bookCode + "/" + m[2];
+  }
+
   function appendReaderLink(tooltip, reference) {
+    const chapter = chapterHref(reference);
     const m = normalizeReference(reference).match(/^([1-3]?[a-z]+)\s+(\d+)(?::(\d+))?/);
-    if (!m) return;
+    if (!chapter && !m) return;
     const link = document.createElement("a");
-    link.href = "https://confess.catechize.ing/bible/" + m[1] + "/" + m[2] + (m[3] ? "#verse-" + m[3] : "");
+    link.href = chapter || readerBase + m[1] + "/" + m[2] + (m[3] ? "#verse-" + m[3] : "");
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "Read in the Bible reader ↗";
-    link.style.cssText = "display:block;margin-top:.4em;font-size:.85em;color:inherit;text-decoration:underline";
+    link.textContent = chapter
+      ? "Open " + String(reference).trim() + " in the Bible reader ↗"
+      : "Read in the Bible reader ↗";
+    link.style.cssText = "display:block;font-size:.85em;color:inherit;text-decoration:underline";
+    if (tooltip.firstChild) link.style.marginTop = ".4em";
     tooltip.appendChild(link);
   }
 
@@ -223,9 +242,8 @@
     let cursor = 0;
     let match;
     while ((match = referenceRegex.exec(text))) {
-      // books.freely.giving: leave a bare chapter ("Psalm 119", "Romans 8") as plain text;
-      // the tooltip shows verses, so it would only say "Verse not found."
-      if (!normalizeReference(match[0])) continue;
+      // books.freely.giving: leave text that is neither a verse nor a whole chapter as plain text.
+      if (!normalizeReference(match[0]) && !chapterHref(match[0])) continue;
       if (match.index > cursor) fragment.append(document.createTextNode(text.slice(cursor, match.index)));
       const span = document.createElement("span");
       span.className = "bible-ref";
@@ -284,6 +302,12 @@
     element.addEventListener("blur", () => { if (pinnedRef !== element) hideRef(element); });
     element.addEventListener("click", (event) => {
       event.preventDefault();
+      const chapter = chapterHref(element.dataset.ref);
+      if (chapter) {
+        hideRef(element);
+        window.open(chapter, "_blank", "noopener");
+        return;
+      }
       if (pinnedRef === element) {
         hideRef(element);
       } else {
@@ -339,7 +363,7 @@
     getVerses().then((data) => {
       const tooltip = document.createElement("div");
       tooltip.className = "bible-tooltip";
-      setVerseText(tooltip, resolveVerseText(element.dataset.ref, data));
+      if (!chapterHref(element.dataset.ref)) setVerseText(tooltip, resolveVerseText(element.dataset.ref, data));
       appendReaderLink(tooltip, element.dataset.ref);
       tooltip.addEventListener("mouseenter", () => clearTimeout(hideTimer));
       tooltip.addEventListener("mouseleave", () => { if (pinnedRef !== element) scheduleHide(element); });
