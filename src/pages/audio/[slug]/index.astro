@@ -86,6 +86,10 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
             <button type="button" class="btn btn-outline-secondary" data-rate={r}>{r}×</button>
           ))}
         </div>
+        <div class="form-check form-switch ms-2 mb-0 small">
+          <input class="form-check-input" type="checkbox" role="switch" id="ab-auto" checked />
+          <label class="form-check-label text-body-secondary" for="ab-auto">Play next chapter</label>
+        </div>
       </div>
     </div>
 
@@ -108,7 +112,7 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
           <div class="ab-book" data-book={b.code} hidden={bibleBooks.length > 1}>
             {bibleArt[b.code] && (
               <figure class="ab-art mb-2">
-                <img src={`/static/bible-art/${b.code}.webp`} width="720" height="300" loading="lazy" decoding="async"
+                <img src={`/static/bible-art/${b.code}.webp`} width={bibleArt[b.code].w ?? 720} height={bibleArt[b.code].h ?? 300} loading="lazy" decoding="async"
                   alt={bibleArt[b.code].title} class="rounded" />
                 <figcaption class="small text-body-secondary">{bibleArt[b.code].title}{bibleArt[b.code].credit && ` · ${bibleArt[b.code].credit}`}</figcaption>
               </figure>
@@ -122,6 +126,10 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
             </div>
           </div>
         ))}
+        <section class="ab-text mt-4" id="ab-text" data-base={`/audio/${slug}/text/`} hidden aria-live="polite">
+          <h2 class="h5 mb-3" id="ab-text-title"></h2>
+          <div id="ab-text-body"></div>
+        </section>
       </div>
     ) : (
       <ol class="ab-chapters list-group list-group-numbered mb-4" lang={bookLang}>
@@ -143,8 +151,10 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
   <style>
     .ab-chapters li { cursor: pointer; }
     .ab-chapters li.active { background: var(--bs-secondary-bg); font-weight: 600; }
-    .ab-art { margin: 0; max-width: 720px; }
-    .ab-art img { display: block; width: 100%; height: auto; }
+    .ab-art { margin: 0; }
+    .ab-art img { display: block; width: auto; max-width: 100%; height: auto; max-height: 320px; }
+    .ab-text { max-width: 42rem; line-height: 1.7; }
+    .ab-text sup { font-size: .65em; color: var(--bs-secondary-color); margin-right: .15em; }
     .ab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: .375rem; }
     .ab-grid .active, .ab-books .active { background: var(--bs-secondary-bg); font-weight: 600; }
   </style>
@@ -181,7 +191,30 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
         audio.playbackRate = store.get().rate || 1;
         if (play) audio.play();
         store.set({ chapter: i, time: at });
+        showText(i);
       }
+      // The chapter's text under the player (Bible only: /audio/<slug>/text/<code>-<nnn>.json)
+      const textBox = document.getElementById('ab-text');
+      let textFor = -1;
+      function showText(i) {
+        if (!textBox || textFor === i) return;
+        textFor = i;
+        const file = items[i].dataset.src.split('/').pop().replace(/\.mp3$/, '');
+        fetch(textBox.dataset.base + file + '.json').then((r) => r.ok ? r.json() : Promise.reject()).then((vs) => {
+          if (textFor !== i) return;
+          document.getElementById('ab-text-title').textContent = items[i].dataset.title;
+          const p = document.createElement('p');
+          vs.forEach(([n, t]) => {
+            const sup = document.createElement('sup'); sup.textContent = n;
+            p.append(sup, t + ' ');
+          });
+          document.getElementById('ab-text-body').replaceChildren(p);
+          textBox.hidden = false;
+        }).catch(() => { if (textFor === i) textBox.hidden = true; });
+      }
+      const auto = document.getElementById('ab-auto');
+      auto.checked = store.get().auto !== false;
+      auto.addEventListener('change', () => store.set({ auto: auto.checked }));
       audio.addEventListener('loadedmetadata', () => {
         if (pendingSeek) { audio.currentTime = pendingSeek; pendingSeek = 0; }
         audio.playbackRate = store.get().rate || 1;
@@ -190,7 +223,7 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
       audio.addEventListener('timeupdate', () => {
         if (Math.abs(audio.currentTime - last) > 5) { last = audio.currentTime; store.set({ chapter: cur, time: audio.currentTime }); }
       });
-      audio.addEventListener('ended', () => { if (cur + 1 < items.length) load(cur + 1, 0, true); });
+      audio.addEventListener('ended', () => { if (auto.checked && cur + 1 < items.length) load(cur + 1, 0, true); });
       items.forEach((el, i) => {
         el.addEventListener('click', () => load(i, 0, true));
         el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(i, 0, true); } });

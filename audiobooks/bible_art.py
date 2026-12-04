@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from ab import art, sources  # noqa: E402
+from PIL import Image  # noqa: E402
 
 OUT = ROOT.parent / "public" / "static" / "bible-art"
 PICKS = ROOT / "art" / "bible" / "picks.json"
@@ -42,7 +43,8 @@ if __name__ == "__main__":
         if not pic.exists():
             print(f"{code}: {pic.name} missing (bible_art_import.py)")
             continue
-        p = art.engraving_banner(pic, OUT / f"{code}.webp", tuple(spec.get("focus", (0.5, 0.5))), spec.get("zoom", 1.0))
-        index[code] = {"title": cfg.get("title", ""), "credit": cfg.get("credit", "")}
+        p = art.engraving_banner(pic, OUT / f"{code}.webp")
+        w, h = Image.open(p).size
+        index[code] = {"title": cfg.get("title", ""), "credit": cfg.get("credit", ""), "w": w, "h": h}
         print(p.name, f"{p.stat().st_size / 1000:.0f} KB")
     (OUT / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

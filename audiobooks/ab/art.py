@@ -172,17 +172,12 @@ def engraving(picture: Path, out: Path, title: str, label: str, line: str, focus
     return out
 
 
-def engraving_banner(picture: Path, out: Path, focus: tuple = (0.5, 0.5), zoom: float = 1.0,
-                     size: tuple = (720, 300)) -> Path:
-    """The same tinted engraving, no text: a light WebP banner for the site's Bible audio page."""
-    W, H = size
+def engraving_banner(picture: Path, out: Path, height: int = 640) -> Path:
+    """The same tinted engraving, no text, whole (never cropped: a wide strip cut heads off, Michael
+    2026-12-04): a light WebP for the site's Bible audio page, `height` px tall (2x its CSS height)."""
     src = Image.open(picture).convert("L")
-    aspect = W / H
-    cw = min(src.width / zoom, src.height * aspect / zoom)
-    ch_ = cw / aspect
-    cx = min(max(focus[0] * src.width - cw / 2, 0), src.width - cw)
-    cy = min(max(focus[1] * src.height - ch_ / 2, 0), src.height - ch_)
-    pic = src.crop((int(cx), int(cy), int(cx + cw), int(cy + ch_))).resize(size, Image.LANCZOS)
+    size = (round(src.width * height / src.height), height)
+    pic = src.resize(size, Image.LANCZOS)
     pic = ImageOps.colorize(ImageOps.autocontrast(pic, cutoff=1), black=NIGHT, white=CREAM, mid=(118, 102, 80))
     out.parent.mkdir(parents=True, exist_ok=True)
     pic.save(out, "WEBP", quality=55, method=6)

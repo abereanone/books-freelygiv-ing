@@ -1,262 +1,392 @@
 {
  "1ch": {
   "title": "Cedars cut for the Temple",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 511,
+  "h": 640
  },
  "1co": {
   "title": "Israel drinks from the rock",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 508,
+  "h": 640
  },
  "1jn": {
   "title": "John on Patmos",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 522,
+  "h": 640
  },
  "1ki": {
   "title": "The judgment of Solomon",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 520,
+  "h": 640
  },
  "1pe": {
   "title": "An angel frees Peter from prison",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 517,
+  "h": 640
  },
  "1sa": {
   "title": "David with the head of Goliath",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 509,
+  "h": 640
  },
  "1th": {
   "title": "Paul preaches in the synagogue at Thessalonica",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 551,
+  "h": 640
  },
  "1ti": {
   "title": "Paul's farewell to the Ephesian elders at Miletus",
-  "credit": "Julius Schnorr von Carolsfeld, 1860"
+  "credit": "Julius Schnorr von Carolsfeld, 1860",
+  "w": 790,
+  "h": 640
  },
  "2ch": {
   "title": "The Ammonite and Moabite armies destroyed",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 512,
+  "h": 640
  },
  "2co": {
   "title": "Paul shipwrecked on Malta",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 516,
+  "h": 640
  },
  "2jn": {
   "title": "An angel shows John the New Jerusalem",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 516,
+  "h": 640
  },
  "2ki": {
   "title": "Elijah taken up in a chariot of fire",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 503,
+  "h": 640
  },
  "2pe": {
   "title": "Lot flees as Sodom burns",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 513,
+  "h": 640
  },
  "2sa": {
   "title": "The death of Absalom",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 512,
+  "h": 640
  },
  "2th": {
   "title": "Paul preaches in the synagogue at Thessalonica",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 551,
+  "h": 640
  },
  "2ti": {
   "title": "Paul in prison gives a letter to Tychicus",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 927,
+  "h": 640
  },
  "3jn": {
   "title": "John on Patmos",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 522,
+  "h": 640
  },
  "act": {
   "title": "The stoning of Stephen",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 513,
+  "h": 640
  },
  "amo": {
   "title": "The prophet Amos",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 506,
+  "h": 640
  },
  "col": {
   "title": "Paul in prison gives a letter to Tychicus",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 927,
+  "h": 640
  },
  "dan": {
   "title": "Daniel in the lions' den",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 505,
+  "h": 640
  },
  "deu": {
   "title": "Moses breaks the tablets",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 509,
+  "h": 640
  },
  "ecc": {
   "title": "King Solomon in old age",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 518,
+  "h": 640
  },
  "eph": {
   "title": "Books burned at Ephesus",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 514,
+  "h": 640
  },
  "est": {
   "title": "Esther before the king",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 511,
+  "h": 640
  },
  "exo": {
   "title": "The Egyptians drown in the Red Sea",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 799,
+  "h": 640
  },
  "ezk": {
   "title": "Ezekiel's vision of the valley of dry bones",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 518,
+  "h": 640
  },
  "ezr": {
   "title": "Ezra kneels in prayer",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 504,
+  "h": 640
  },
  "gal": {
   "title": "Saul struck down on the Damascus road",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 517,
+  "h": 640
  },
  "gen": {
   "title": "A dove is sent forth from the ark",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 513,
+  "h": 640
  },
  "hab": {
   "title": "Babylon in ruins",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 819,
+  "h": 640
  },
  "hag": {
   "title": "The rebuilding of the Temple begins",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 508,
+  "h": 640
  },
  "heb": {
   "title": "Abraham sets out for Canaan",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 807,
+  "h": 640
  },
  "hos": {
   "title": "Lions in Samaria",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 515,
+  "h": 640
  },
  "isa": {
   "title": "The prophet Isaiah",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 512,
+  "h": 640
  },
  "jas": {
   "title": "Lazarus at the rich man's gate",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 515,
+  "h": 640
  },
  "jdg": {
   "title": "The death of Samson",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 508,
+  "h": 640
  },
  "jer": {
   "title": "The prophet Jeremiah",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 509,
+  "h": 640
  },
  "jhn": {
   "title": "Peter denies Christ by the fire",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 525,
+  "h": 640
  },
  "job": {
   "title": "Job and his friends",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 517,
+  "h": 640
  },
  "jol": {
   "title": "The plague of darkness",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 792,
+  "h": 640
  },
  "jon": {
   "title": "Jonah Is Spewed Forth by the Whale",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 511,
+  "h": 640
  },
  "jos": {
   "title": "The walls of Jericho fall",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 508,
+  "h": 640
  },
  "jud": {
   "title": "Korah and his band swallowed up",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 512,
+  "h": 640
  },
  "lam": {
   "title": "Mourning over the ruin of Jerusalem",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 515,
+  "h": 640
  },
  "lev": {
   "title": "The Law given at Mount Sinai",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 797,
+  "h": 640
  },
  "luk": {
   "title": "The father embraces the prodigal son",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 841,
+  "h": 640
  },
  "mal": {
   "title": "Ezra reads the Law",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 506,
+  "h": 640
  },
  "mat": {
   "title": "The wise men guided by the star",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 518,
+  "h": 640
  },
  "mic": {
   "title": "Micah calls Israel to repent",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 803,
+  "h": 640
  },
  "mrk": {
   "title": "John the Baptist preaching in the wilderness",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 516,
+  "h": 640
  },
  "nah": {
   "title": "Jonah preaches in Nineveh",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 510,
+  "h": 640
  },
  "neh": {
   "title": "Nehemiah views the ruined walls",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 515,
+  "h": 640
  },
  "num": {
   "title": "The spies return with grapes from Canaan",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 511,
+  "h": 640
  },
  "oba": {
   "title": "Jacob and Esau meet",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 517,
+  "h": 640
  },
  "phm": {
   "title": "Paul in prison gives a letter to Tychicus",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 927,
+  "h": 640
  },
  "php": {
   "title": "Paul arrested in Jerusalem",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 516,
+  "h": 640
  },
  "pro": {
   "title": "Solomon receives the Queen of Sheba",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 510,
+  "h": 640
  },
  "psa": {
   "title": "David with his harp as Saul hurls the spear",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 514,
+  "h": 640
  },
  "rev": {
   "title": "Death on the pale horse",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 513,
+  "h": 640
  },
  "rom": {
   "title": "The apostles preach the gospel",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 519,
+  "h": 640
  },
  "rut": {
   "title": "Ruth gleans in the field of Boaz",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 508,
+  "h": 640
  },
  "tit": {
   "title": "Paul shipwrecked on Malta",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 516,
+  "h": 640
  },
  "zec": {
   "title": "Zechariah's vision of four chariots",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 509,
+  "h": 640
  },
  "zep": {
   "title": "The prophets of Baal destroyed",
-  "credit": "Gustave Doré, 1866"
+  "credit": "Gustave Doré, 1866",
+  "w": 504,
+  "h": 640
  }
 }
