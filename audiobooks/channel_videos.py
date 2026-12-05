@@ -7,7 +7,7 @@ A book's video ("<title> Audiobook" / "<title> (audiobook)") becomes a "YouTube"
 source on its Audiobook button. A Bible book's video ("<Book> - Berean Standard Audio Bible", or "<Book> - BSB Audio") goes
 under `videos:` in the BSB book.yaml, which the Bible's audio page shows beside that book.
 status.html gets "Up", linked, in that site's column. Videos already linked are left alone, so it is
-safe to run any time. YouTube's public feed lists only the newest 15 videos: run it often enough.
+safe to run any time. A link to a video since removed from the channel is replaced by the new one. YouTube's public feed lists only the newest 15 videos: run it often enough.
 """
 from __future__ import annotations
 
@@ -69,8 +69,9 @@ def book_titles() -> dict[str, tuple[str, Path]]:
     return out
 
 
-def add_source(path: Path, name: str, url: str) -> bool:
-    """Add a source to the book's Audiobook button, after YouTube (else after Listen)."""
+def add_source(path: Path, name: str, url: str, live: set) -> bool:
+    """Add a source to the book's Audiobook button, after YouTube (else after Listen). A link for that site
+    to a video no longer on the channel (`live`: the channel's current URLs) is replaced."""
     lines = path.read_text(encoding="utf-8").split("\n")
     if any(url in ln for ln in lines):
         return False
@@ -81,8 +82,14 @@ def add_source(path: Path, name: str, url: str) -> bool:
         if s.startswith("- type:"):
             break
         if s == f"- name: {name}":
-            print(f"  {path.parent.name}: has a different {name} link; left alone")
-            return False
+            old = lines[i + 1].strip().removeprefix("url:").strip()
+            if old in live:
+                print(f"  {path.parent.name}: has a different {name} link, still on the channel; left alone")
+                return False
+            lines[i + 1] = lines[i + 1].replace(old, url)
+            path.write_bytes("\n".join(lines).encode("utf-8"))
+            print(f"  {path.parent.name}: replaced {old} (no longer on the channel)")
+            return True
         if s in ("- name: Listen (MP3)", "- name: YouTube"):
             after, indent = i + 1, lines[i][: len(lines[i]) - len(lines[i].lstrip())]
     if after is None:
@@ -92,7 +99,7 @@ def add_source(path: Path, name: str, url: str) -> bool:
     return True
 
 
-def add_bible_video(code: str, name: str, url: str) -> bool:
+def add_bible_video(code: str, name: str, url: str, live: set) -> bool:
     text = BSB.read_text(encoding="utf-8")
     if url in text:
         return False
@@ -102,8 +109,17 @@ def add_bible_video(code: str, name: str, url: str) -> bool:
     if f"    {code}:" in lines:   # after that book's last link
         i = lines.index(f"    {code}:") + 1
         while i < len(lines) and lines[i].startswith("      "):
+            if lines[i].startswith(f"      {name}: "):
+                old = lines[i].split(": ", 1)[1].strip()
+                if old in live:
+                    print(f"  BSB {code}: has a different {name} link, still on the channel; left alone")
+                    return False
+                print(f"  BSB {code}: replaced {old} (no longer on the channel)")
+                lines[i] = f"      {name}: {url}"
+                break
             i += 1
-        lines.insert(i, f"      {name}: {url}")
+        else:
+            lines.insert(i, f"      {name}: {url}")
     else:
         lines += [f"    {code}:", f"      {name}: {url}"]
     text = "\n".join(lines) + "\n"
@@ -133,12 +149,14 @@ def main() -> None:
     books = book_titles()
     names = {norm(v["name"]): k for k, v in BIBLE_BOOKS.items()}
     for site, get in SITES:
-        for title, url in get():
+        videos = get()
+        live = {u for _, u in videos}
+        for title, url in videos:
             bible = re.fullmatch(r"(.+?) - (?:Berean Standard Audio Bible|BSB Audio(?: Bible)?)", title, re.I)
             if bible and norm(bible.group(1)) in names:
                 code, row = names[norm(bible.group(1))], bible.group(1)
                 where, path = f"BSB videos: {code}", BSB
-                changed = write and add_bible_video(code, site, url)
+                changed = write and add_bible_video(code, site, url, live)
             else:
                 key = norm(re.sub(r"\s*\(?(audiobook|audiolibro)\)?\s*$", "", title, flags=re.I))
                 if key not in books:
@@ -146,7 +164,7 @@ def main() -> None:
                     continue
                 row, path = books[key]
                 where = f"{path.parent.name} Audiobook button"
-                changed = write and add_source(path, site, url)
+                changed = write and add_source(path, site, url, live)
             already = url in path.read_text(encoding="utf-8")
             marked = write and mark_status(row, site, url)
             state = "added" if changed else "already linked" if already else "would add"
