@@ -53,3 +53,12 @@ Morning checks of the nightly run (audiobook-morning-check task). Newest at the 
 - **Michael:** listen to the start of Jonah 1; if it says "Chapter", re-record that line and replace
   jon-001 on R2. Decide whether hand-run Bible books keep their pace with the allowance this low. Still
   open from yesterday: the Asaph headings (Psalms 50, 73, 74, 78, 79, 82) and a voice for our-sin-his-mercy.
+
+## 2026-12-05
+
+- **What ran:** the 01:00 nightly ran (result 0) and recorded nothing: every queued book is still
+  `audio: not-ready` except our-sin-his-mercy, which still has no voice. By hand yesterday afternoon:
+  Ruth with the full cast (103 segments, 12,943 chars, v3); Whisper flagged 0 of 103 (99.4% word match).
+- **Cost:** 8,482 credits used between 07:44 yesterday and 01:00 today, all hand work (Ruth plus the
+  women's chorus voice take). **176,270 credits left for 28 nights**, about 6,300 a night. Nothing to fix.
+- **Michael:** still open: a voice for our-sin-his-mercy, the start of Jonah 1 ("Chapter"), the Asaph headings.
