@@ -38,6 +38,7 @@ books:
   - {slug: all-of-grace-modern, voice: revival-baritone}   # Michael 2026-12-02
   - our-sin-his-mercy   # voice not chosen; 1140/1190 segments already in British Elder (runner bug, 2026-12-02)
   - {slug: our-sin-his-mercy-childrens-devotions, voice: elder-gravel}   # chosen 2026-12-02
+  - {slug: catechism-of-suffering, voice: elder-gravel}   # Michael 2026-12-05: next, ahead of the rest of the BSB
   - {slug: berean-standard-bible, voice: british-elder-v3}   # Michael 2026-12-02
   - sobre-la-eleccion-de-los-infantes
   - meditaciones-sobre-el-salmo-119

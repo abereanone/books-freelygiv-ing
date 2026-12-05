@@ -1,0 +1,2 @@
+# The HTML's h2s are the book title and its Contents list; the chapters are the h3 sections.
+split: h3

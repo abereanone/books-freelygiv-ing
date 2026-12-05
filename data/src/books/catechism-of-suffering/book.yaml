@@ -17,9 +17,10 @@
 
     It is meant to be taken slowly — a question or two at a time, perhaps a section a week — and used privately, as a family, or in counseling. Freely given (Matthew 10:8) by Sierra Vista Baptist Church.
   license: CC0
-  audio: not-ready
+  audio: ready
   path: /static/books/catechism-of-suffering
   cover: cover.jpg
+  backCover: back-cover.jpg
   mediaTypes:
     - type: htmlBook
       label: Read Online
@@ -31,3 +32,8 @@
       sources:
         - name: Download
           url: https://files.books.freelygiv.ing/catechism-of-suffering/catechism-of-suffering.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/catechism-of-suffering/print-ready.zip

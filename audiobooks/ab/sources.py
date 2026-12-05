@@ -212,7 +212,7 @@ def _chapter_title(sec: Tag) -> str:
     return f"{n}. {t}" if n else t
 
 
-def from_html(path: Path) -> list:
+def from_html(path: Path, split: str | None = None) -> list:
     soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
     body = soup.body or soup
     chapters = []
@@ -246,14 +246,20 @@ def from_html(path: Path) -> list:
     counts = {}
     for h in levels:
         counts[h.name] = counts.get(h.name, 0) + 1
-    split = next((h for h in ["h1", "h2", "h3"] if counts.get(h, 0) >= 2), None)
+    explicit = bool(split)
+    split = split or next((h for h in ["h1", "h2", "h3"] if counts.get(h, 0) >= 2), None)   # books/SLUG.yaml `split:`
     split_texts = {_clean(_inline_text(h)) for h in main.find_all(split)} if split else set()
     cur = {"title": "Introduction", "blocks": []}
     for b in blocks:
         if b["kind"] == "h" and b["text"] in split_texts:
-            if cur["blocks"]:
+            carry = []
+            if cur["blocks"] and all(x["kind"] == "h" for x in cur["blocks"]):
+                carry = cur["blocks"]          # only a heading so far (the book's title): it opens the next chapter
+            elif cur["blocks"]:
+                if explicit and not chapters and cur["blocks"][0]["kind"] == "h":
+                    cur["title"] = cur["blocks"][0]["text"]   # the title page, named by its own heading
                 chapters.append(cur)
-            cur = {"title": b["text"], "blocks": []}
+            cur = {"title": b["text"], "blocks": carry}
         cur["blocks"].append(b)
     if cur["blocks"]:
         chapters.append(cur)
@@ -427,7 +433,7 @@ def load(slug: str, source: str | None = None, bible_books: list | None = None) 
     if slug == "berean-standard-bible" or source == "bsb":
         chapters, used = from_bsb(bible_books or ov.get("books")), "bsb"
     elif (source in (None, "html")) and htmls:
-        chapters, used = from_html(htmls[0]), htmls[0].name
+        chapters, used = from_html(htmls[0], ov.get("split")), htmls[0].name
     elif (source in (None, "epub")) and epubs:
         chapters, used = from_epub(epubs[0]), epubs[0].name
     elif (source in (None, "pdf")) and content.exists() and sorted(content.glob("*.pdf")):

@@ -259,7 +259,7 @@ def build(slug: str, chs: list, mp4: Path, desc: Path = None, srt: Path = None, 
     book = re.sub(r"\s*\((Modern English|Audiobook)\)", "", m["title"])
     author = m.get("author", "")
     single = len(m["chapters"]) == 1 if single is None else single
-    work = mp4.parent / "_readalong" / mp4.stem
+    work = mp4.parent / "_readalong" / re.sub(r"[^A-Za-z0-9]+", "-", mp4.stem).strip("-")   # no quotes: ffmpeg's list quotes paths
     numbered = any(re.match(r"\d+\.\s", c["title"]) for c in m["chapters"])
     shots, cues, offsets, pads, t = [], [], [], [], ra.LEAD_IN
     for c in chs:
