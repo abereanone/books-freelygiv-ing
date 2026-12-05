@@ -168,7 +168,7 @@ def main() -> None:
                              focus=tuple(spec.get("focus", (0.5, 0.5))), zoom=spec.get("zoom", 1.0),
                              credit=credit, size=size)
     for pi, chs in enumerate(parts, 1):
-        title = (f"{name} - Berean Standard Audio Bible" if books else
+        title = (f"{name} - BSB Audio" if books else
                  m["title"] + (f" (Part {pi} of {len(parts)})" if len(parts) > 1 else "") + (" (Audiobook)" if lang == "en" else " (Audiolibro)"))
         cards, concat = [], []
         for c in chs:
