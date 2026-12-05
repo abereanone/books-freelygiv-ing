@@ -138,7 +138,10 @@ def mark_status(title: str, name: str, url: str) -> bool:
                      f'<td data-label="{name}"><a class="pill ok" href="{url}">Up</a></td>', row)
         if new == row:
             return False
-        STATUS.write_bytes(s.replace(row, new).encode("utf-8"))
+        out = s.replace(row, new)
+        if b"\r\n" in STATUS.read_bytes():          # keep the file's CRLF line endings (read_text drops them)
+            out = out.replace("\n", "\r\n")
+        STATUS.write_bytes(out.encode("utf-8"))
         return True
     print(f"  status.html: no row for {title}")
     return False
