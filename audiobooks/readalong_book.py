@@ -252,6 +252,7 @@ def build(slug: str, chs: list, mp4: Path, desc: Path = None, srt: Path = None, 
     """The read-along video of the given chapters into mp4; captions into srt; the chapter times in desc rewritten
     (each chapter starts a little later than the plain audio, for its title card). Returns the length."""
     from youtube import stamp
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # chapter titles may hold arrows and the like
     out = ROOT / "out" / slug
     m = json.loads((out / "audio.json").read_text(encoding="utf-8"))
     meta = sources.book_yaml(slug)
