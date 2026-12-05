@@ -247,8 +247,9 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
     name = NAMES[book]
     mp3 = yt.parent / f"{book}-{ch:03d}.mp3"
     words, starts = chapter_words(book, ch)
-    times = word_times(mp3, words)
-    audio_len = duration(mp3)
+    pad = chapter_pad(mp3, words)
+    times = [t + pad for t in word_times(mp3, words)]   # the chapter's audio starts after `pad` seconds of quiet
+    audio_len = duration(mp3) + pad
     sents, start = [], 0
     for i, w in enumerate(words):
         if re.search(r"[.!?][”’\"]?$", w) or i == len(words) - 1:
@@ -361,6 +362,12 @@ def with_fades(shots: list, folder: Path) -> list:
 
 
 LEAD_IN = 1.0      # quiet seconds on the first title card before the reading starts
+TITLE_HOLD = 2.0   # every chapter card is fully shown this long before it fades into the text
+
+
+def chapter_pad(mp3: Path, words: list) -> float:
+    """Quiet added before a chapter's audio so its title card holds TITLE_HOLD seconds, then fades."""
+    return max(0.0, TITLE_HOLD + FADE - word_times(mp3, words)[0])
 
 
 def main() -> None:
@@ -388,13 +395,18 @@ def main() -> None:
     lst = yt / "_readalong" / "_list.txt"
     lst.write_text("".join(f"file '{p.as_posix()}'\nduration {d:.3f}\n" for p, d, _ in shots)
                    + f"file '{closing.as_posix()}'\n", encoding="utf-8")
-    # audio: a second of quiet, the chapters, then the closing line
+    # audio: a second of quiet, each chapter after its title-card quiet, then the closing line
     ins = ["-f", "lavfi", "-t", f"{LEAD_IN}", "-i", "anullsrc=r=44100:cl=mono"]
+    pads = []
     for ch in chapters:
-        ins += ["-i", str(yt.parent / f"{book}-{ch:03d}.mp3")]
+        mp3 = yt.parent / f"{book}-{ch:03d}.mp3"
+        ins += ["-i", str(mp3)]
+        pads.append(chapter_pad(mp3, chapter_words(book, ch)[0]))
     ins += ["-i", str(END_LINE)]
     n = len(chapters) + 2
-    flt = "".join(f"[{i + 1}:a]aresample=44100,aformat=channel_layouts=mono[a{i}];" for i in range(n))   # input 0 is the pictures
+    flt = "".join(f"[{i + 1}:a]aresample=44100,aformat=channel_layouts=mono"
+                  + (f",adelay={int(pads[i - 1] * 1000)}:all=1" if 1 <= i <= len(chapters) and pads[i - 1] else "")
+                  + f"[a{i}];" for i in range(n))   # input 0 is the pictures; chapters get their title-card quiet
     flt += f"[a{n - 1}]adelay={int(END_BEFORE * 1000)}:all=1,apad=pad_dur={END_AFTER}[e];"
     flt += "".join(f"[a{i}]" for i in range(n - 1)) + f"[e]concat=n={n}:v=0:a=1[out]"
     mp4 = yt / f"{NAMES[book]} - Berean Standard Audio Bible.mp4"   # named as the YouTube title
