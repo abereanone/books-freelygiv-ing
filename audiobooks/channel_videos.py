@@ -4,7 +4,7 @@
     python channel_videos.py --write    # change book.yaml files and status.html
 
 A book's video ("<title> Audiobook" / "<title> (audiobook)") becomes a "YouTube" or "Let's Church"
-source on its Audiobook button. A Bible book's video ("<Book> - Berean Standard Audio Bible") goes
+source on its Audiobook button. A Bible book's video ("<Book> - Berean Standard Audio Bible", or "<Book> - BSB Audio") goes
 under `videos:` in the BSB book.yaml, which the Bible's audio page shows beside that book.
 status.html gets "Up", linked, in that site's column. Videos already linked are left alone, so it is
 safe to run any time. YouTube's public feed lists only the newest 15 videos: run it often enough.
@@ -134,7 +134,7 @@ def main() -> None:
     names = {norm(v["name"]): k for k, v in BIBLE_BOOKS.items()}
     for site, get in SITES:
         for title, url in get():
-            bible = re.fullmatch(r"(.+?) - Berean Standard Audio Bible", title)
+            bible = re.fullmatch(r"(.+?) - (?:Berean Standard Audio Bible|BSB Audio(?: Bible)?)", title, re.I)
             if bible and norm(bible.group(1)) in names:
                 code, row = names[norm(bible.group(1))], bible.group(1)
                 where, path = f"BSB videos: {code}", BSB
