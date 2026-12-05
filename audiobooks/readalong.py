@@ -46,8 +46,9 @@ def chapter_words(book: str, ch: int) -> tuple:
     import json
     data = json.loads(BSB.read_text(encoding="utf-8"))[book]
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
-    global VERSES
+    global VERSES, SPEAKER
     words, starts, VERSES = [], {0: ("p", 0)}, {}
+    offs, pos = [], 0   # each word's place in the chapter text, as the cast reads it
     for v in data[ch - 1]:
         VERSES[len(words)] = v["verse"]
         spans = list(re.finditer(r"\S+", v["text"]))
@@ -56,7 +57,55 @@ def chapter_words(book: str, ch: int) -> tuple:
             if k is not None:
                 starts[len(words) + k] = (kind, stanza)
         words += [m.group(0) for m in spans]
+        offs += [pos + m.start() for m in spans]
+        pos += len(v["text"]) + 1
+    SPEAKER = speakers(book, ch, " ".join(v["text"] for v in data[ch - 1]), words, offs)
     return words, starts
+
+
+# Cast books: the sentence being read is tinted by who is speaking (the same voice, the same colour).
+# The narrator stays cream; a role not listed here gets OTHER.
+SPEAKER_COLOURS = {
+    "god": (238, 140, 128), "jesus": (238, 140, 128),     # red letters, as in a red-letter Bible
+    "man-middle": (140, 190, 245), "man-young": (150, 215, 245), "man-old": (120, 205, 190),
+    "crowd": (165, 208, 130), "ruler": (190, 165, 240),
+    "woman-young": (245, 170, 210), "woman-older": (235, 185, 135), "crowd-women": (215, 175, 225),
+    "boaz": (120, 200, 240), "amos": (140, 190, 245), "hosea": (140, 190, 245),
+}
+OTHER = (200, 190, 175)
+SPEAKER = {}   # word index -> role, for quoted words in a cast book
+
+
+def speakers(book: str, ch: int, text: str, words: list, offs: list) -> dict:
+    """{word index: role} from the cast's tags (cached; no new requests), for books with character voices."""
+    import yaml
+    from ab import cast
+    cfg = (yaml.safe_load((ROOT / "books" / f"{SLUG}.yaml").read_text(encoding="utf-8")) or {}).get("cast") or {}
+    if book not in (cfg.get("books") or []):
+        return {}
+    runs, _ = cast.runs_for(book, ch, f"{NAMES[book]} {ch}", text, cfg, log=lambda *a: None)
+    spans, depth, start = [], 0, None   # where each quotation run sits, found the way cast.split finds it
+    for k, c in enumerate(text):
+        if c == cast.OPEN:
+            depth += 1
+            if depth == 1:
+                start = k + 1
+        elif c == cast.CLOSE and depth:
+            depth -= 1
+            if depth == 0 and text[start:k].strip():
+                spans.append((start, k))
+    if depth and text[start:].strip():
+        spans.append((start, len(text)))
+    quotes = [r for r in runs if r["q"]]
+    out = {}
+    for (a, b), r in zip(spans, quotes):
+        if r.get("role", "narrator") == "narrator":
+            continue
+        for i, o in enumerate(offs):
+            first = o + next((n for n, c in enumerate(words[i]) if c.isalnum()), 0)
+            if a <= first < b:
+                out[i] = r["role"]
+    return out
 
 
 VERSES = {}   # word index -> verse number, for the chapter being drawn
@@ -296,7 +345,7 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
             y += gap
             x = X + ind
             for i in ln:
-                colour = art.CREAM if a <= i < b else READ if i < a else GREY
+                colour = (SPEAKER_COLOURS.get(SPEAKER[i], OTHER) if i in SPEAKER else art.CREAM) if a <= i < b                     else READ if i < a else GREY
                 if i in VERSES:   # bold gold verse number, nearly the text size
                     nf = num_font(font)
                     d.text((x, y + 1), verse_mark(i, font), font=nf, fill=NUM_GOLD if i >= a else DIM_GOLD)
