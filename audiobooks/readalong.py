@@ -31,7 +31,8 @@ COVER = ROOT.parent / "data/src/books/berean-standard-bible/content/cover.jpg"
 SIZE, LEAD = 40, 60
 GREY = (150, 142, 128)   # still to come
 READ = (86, 82, 76)      # already read
-DIM_GOLD = (110, 92, 58) # verse numbers already read
+NUM_GOLD = (232, 190, 105)   # verse numbers still to come
+DIM_GOLD = (150, 124, 74)    # verse numbers already read
 
 
 BSB = Path("C:/code/confession/shared/data/bsb.json")   # the modified BSB master
@@ -66,14 +67,14 @@ def verse_mark(i: int, font) -> str:
 
 
 def num_font(font):
-    return ImageFont.truetype(art.SANS, max(16, int(font.size * 0.5)))
+    return ImageFont.truetype(art.SANS.replace("segoeui.ttf", "segoeuib.ttf"), int(font.size * 0.85))
 
 
 def word_w(d, i: int, words: list, font) -> float:
     """A word's width, with its verse number in front when it begins a verse."""
     w = d.textlength(words[i], font=font)
     if i in VERSES:
-        w += d.textlength(verse_mark(i, font), font=num_font(font)) + 5
+        w += d.textlength(verse_mark(i, font), font=num_font(font)) + 12
     return w
 
 
@@ -124,8 +125,7 @@ def fit_panel(spec: dict, right: bool) -> None:
 
 
 def base(spec: dict, right: bool = False) -> Image.Image:
-    """The whole engraving, uncropped, beside the text panel (on the right in odd chapters, on the left in
-    even ones), scaled to fit its area and centred on night where it doesn't fill it."""
+    """The whole engraving, uncropped, on the right of the text panel, scaled to fit its area and centred on night where it doesn't fill it."""
     src = Image.open(ROOT / "art" / "bible" / spec["pic"]).convert("L")
     pad = int(H * 0.04)                               # side margin only: the picture runs the full height
     aw, ah = W - int(W * PANEL) - pad * 2, H
@@ -258,7 +258,7 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
     bart = bible_art.book_art()[book]
     chs = bart.get("chapters") or {}
     spec = chs.get(str(ch)) or chs.get(ch) or bart["thumb"]   # a chapter's own picture, else the book's
-    right = ch % 2 == 0                               # the text swaps sides each chapter
+    right = False                                     # text always on the left, picture on the right
     fit_panel(spec, right)
     font = ImageFont.truetype(art.SERIF, SIZE)
     bg = base(spec, right)
@@ -296,10 +296,10 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
             x = X + ind
             for i in ln:
                 colour = art.CREAM if a <= i < b else READ if i < a else GREY
-                if i in VERSES:   # small gold verse number, raised, as in the print edition
+                if i in VERSES:   # bold gold verse number, nearly the text size
                     nf = num_font(font)
-                    d.text((x, y + 2), verse_mark(i, font), font=nf, fill=art.GOLD if i >= a else DIM_GOLD)
-                    x += d.textlength(verse_mark(i, font), font=nf) + 5
+                    d.text((x, y + 1), verse_mark(i, font), font=nf, fill=NUM_GOLD if i >= a else DIM_GOLD)
+                    x += d.textlength(verse_mark(i, font), font=nf) + 12
                 d.text((x, y), words[i], font=font, fill=colour)
                 x += d.textlength(words[i] + " ", font=font)
             y += LEAD
