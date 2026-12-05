@@ -102,7 +102,8 @@ def _skip(el: Tag) -> bool:
 
 
 def _clean(s: str) -> str:
-    return re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+", " ", s).strip()
+    return re.sub(r"^(\d+)\.(?=[A-Za-z“\"])", r"\1. ", s)   # "1.What is ..." (no space) trips the narrator
 
 
 ITALIC_TAGS = {"em", "i", "cite"}
