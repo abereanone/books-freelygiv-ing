@@ -1,4 +1,4 @@
-"""Listen back with Whisper and flag segments the narrator skipped, garbled or padded.
+"""Listen back with Whisper and flag segments the narrator skipped, garbled or padded, or that end cut off.
 
 Numbers are dropped from both sides before comparing (Whisper writes "17" or "seventeen"
 at whim), and so is punctuation. A segment is flagged when the word match is below
@@ -122,6 +122,19 @@ def transcribe(wav: Path, lang: str, hint: str = "", beam: int = 1) -> str:
     return " ".join(s.text for s in segs)
 
 
+def cut_off(wav: Path) -> bool:
+    """The clip ends in a burst of sound after its silence: the narrator began the next line and was cut
+    (ElevenLabs Turbo given next_text, 2026-12-05). A clean clip ends in near silence."""
+    import wave
+    import numpy as np
+    with wave.open(str(wav), "rb") as w:
+        sr = w.getframerate()
+        a = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32)
+    if len(a) < sr // 2:
+        return False
+    return float(np.sqrt(np.mean(a[-int(0.1 * sr):] ** 2))) > 1000
+
+
 def check_segments(segments: list, lang: str, log=print) -> list:
     """segments: [{"id", "text", "wav"}]. Returns the flagged ones with the reason."""
     # v3 delivery notes ("[faint, despairing]") are not spoken: leave them out of the length per
@@ -147,6 +160,8 @@ def check_segments(segments: list, lang: str, log=print) -> list:
         reasons = []
         if m < MIN_MATCH:
             reasons.append(f"words match {m:.0%}")
+        if not s.get("cast") and cut_off(Path(s["wav"])):   # cast runs are trimmed in the build
+            reasons.append("ends cut off")
         if len(said) > 40 and med and not (0.6 * med <= rate <= 1.6 * med):
             reasons.append(f"length {rate / med:.1f}x the usual")
         s["match"] = round(m, 3)

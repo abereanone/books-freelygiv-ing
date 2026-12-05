@@ -31,7 +31,7 @@ BSB_JSON = Path("C:/code/confession/shared/data/bsb.json")
 OVERRIDES = Path(__file__).resolve().parents[1] / "books"
 
 # Never read aloud.
-SKIP_TAGS = {"script", "style", "nav", "input", "sup", "img", "svg", "s", "del", "figure", "table"}
+SKIP_TAGS = {"script", "style", "nav", "input", "sup", "img", "svg", "s", "del", "figure", "table", "button"}   # buttons: page controls ("Contents"), never text
 SKIP_CLASSES = {
     "copyright", "toc", "half-title", "title-page", "scripture-index", "index",
     "fn-body", "fn-num", "fn-call", "fn-toggle", "fg-badge", "part-glyph", "chapter-glyph",

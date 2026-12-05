@@ -128,7 +128,9 @@ class ElevenLabs:
     def synth(self, text: str, prev: str = "", nxt: str = "") -> tuple[np.ndarray, dict | None]:
         body = {"text": text, "model_id": self.model, "voice_settings": self.settings}
         if self.model != "eleven_v3":   # v3 takes no previous/next text
-            body.update({"previous_text": prev[-1000:] or None, "next_text": nxt[:1000] or None})
+            # No next_text: with it, Turbo starts saying the next line and the clip ends cut off in that sound
+            # (tested 2026-12-05: 4 of 4 takes cut with next_text, 0 of 8 without). previous_text keeps the flow.
+            body.update({"previous_text": prev[-1000:] or None})
         if self.lang != "en":
             body["language_code"] = self.lang
         for attempt in range(6):

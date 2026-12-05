@@ -62,6 +62,19 @@ def tidy(a: np.ndarray) -> np.ndarray:
     return a
 
 
+FADE_END = 0.08   # seconds
+
+
+def fade_end(a: np.ndarray) -> np.ndarray:
+    """ElevenLabs sometimes stops a short line mid-sound (Catechism of Suffering, 2026-12-05); a cut that ends
+    loud clicks into the pause after it. Only a loud ending is faded; a line that already trails off is left alone."""
+    n = min(len(a), int(FADE_END * RATE))
+    if n and float(np.sqrt(np.mean(a[-n // 2:] ** 2))) > 0.03:
+        a = a.copy()
+        a[-n:] *= np.linspace(1.0, 0.0, n, dtype=np.float32)
+    return a
+
+
 def chapter_wav(segs: list, out: Path) -> list:
     """Concatenate one chapter's segment WAVs with pauses. Returns [(start, end, seg_id)]."""
     parts, t, timeline = [], 0.0, []
@@ -70,6 +83,7 @@ def chapter_wav(segs: list, out: Path) -> list:
         a = read_wav(Path(s["wav"]))
         if cast:                                     # a dramatized chapter: every segment levelled alike
             a = tidy(a)
+        a = fade_end(a)
         timeline.append((round(t, 3), round(t + len(a) / RATE, 3), s["id"]))
         parts.append(a)
         t += len(a) / RATE
