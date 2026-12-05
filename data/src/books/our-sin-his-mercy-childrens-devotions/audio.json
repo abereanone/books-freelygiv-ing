@@ -5,14 +5,14 @@
  "lang": "en",
  "source": "OurSinHisMercyChildrensDevotions.pdf",
  "engine": "elevenlabs|eleven_turbo_v2_5|nmXO1zDz1r1Tojkd4D80|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.5}",
- "duration": 1654.41,
+ "duration": 1644.0,
  "chapters": [
   {
    "n": 1,
    "title": "Dedication",
    "file": "01-dedication.mp3",
-   "duration": 29.95,
-   "bytes": 240270
+   "duration": 30.42,
+   "bytes": 244032
   },
   {
    "n": 2,
@@ -46,8 +46,8 @@
    "n": 6,
    "title": "2. Forgetting to Thank God",
    "file": "06-2-forgetting-to-thank-god.mp3",
-   "duration": 83.89,
-   "bytes": 671829
+   "duration": 83.2,
+   "bytes": 666186
   },
   {
    "n": 7,
@@ -60,8 +60,8 @@
    "n": 8,
    "title": "4. Not Listening to God’s Word",
    "file": "08-4-not-listening-to-gods-word.mp3",
-   "duration": 78.32,
-   "bytes": 627353
+   "duration": 78.69,
+   "bytes": 630279
   },
   {
    "n": 9,
@@ -74,22 +74,22 @@
    "n": 10,
    "title": "6. Not Obeying Our Parents",
    "file": "10-6-not-obeying-our-parents.mp3",
-   "duration": 73.28,
-   "bytes": 586984
+   "duration": 72.49,
+   "bytes": 580715
   },
   {
    "n": 11,
    "title": "7. Being Lazy About Doing What Is Right",
    "file": "11-7-being-lazy-about-doing-what-is-right.mp3",
-   "duration": 90.72,
-   "bytes": 726387
+   "duration": 90.12,
+   "bytes": 721580
   },
   {
    "n": 12,
    "title": "8. Being Impatient While Waiting",
    "file": "12-8-being-impatient-while-waiting.mp3",
-   "duration": 97.77,
-   "bytes": 782804
+   "duration": 99.59,
+   "bytes": 797433
   },
   {
    "n": 13,
@@ -102,36 +102,36 @@
    "n": 14,
    "title": "10. Being Selfish Instead of Sharing",
    "file": "14-10-being-selfish-instead-of-sharing.mp3",
-   "duration": 84.2,
-   "bytes": 674348
+   "duration": 83.04,
+   "bytes": 664944
   },
   {
    "n": 15,
    "title": "11. Being Unkind to Brothers and Sisters",
    "file": "15-11-being-unkind-to-brothers-and-sisters.mp3",
-   "duration": 98.42,
-   "bytes": 788037
+   "duration": 98.33,
+   "bytes": 787410
   },
   {
    "n": 16,
    "title": "12. Not Telling the Truth",
    "file": "16-12-not-telling-the-truth.mp3",
-   "duration": 105.34,
-   "bytes": 843401
+   "duration": 100.84,
+   "bytes": 807457
   },
   {
    "n": 17,
    "title": "13. Wanting What Others Have",
    "file": "17-13-wanting-what-others-have.mp3",
-   "duration": 106.69,
-   "bytes": 854271
+   "duration": 105.76,
+   "bytes": 846748
   },
   {
    "n": 18,
    "title": "14. Being Proud Instead of Humble",
    "file": "18-14-being-proud-instead-of-humble.mp3",
-   "duration": 97.15,
-   "bytes": 777999
+   "duration": 96.6,
+   "bytes": 773401
   },
   {
    "n": 19,
@@ -144,21 +144,21 @@
    "n": 20,
    "title": "16. Not Saying Sorry When We Sin",
    "file": "20-16-not-saying-sorry-when-we-sin.mp3",
-   "duration": 90.81,
-   "bytes": 727216
+   "duration": 89.79,
+   "bytes": 719065
   },
   {
    "n": 21,
    "title": "Remember This",
    "file": "21-remember-this.mp3",
-   "duration": 41.86,
-   "bytes": 335569
+   "duration": 39.12,
+   "bytes": 313626
   }
  ],
  "m4b": {
   "file": "our-sin-his-mercy-childrens-devotions.m4b",
-  "bytes": 12789872,
-  "duration": 1654.5
+  "bytes": 12700392,
+  "duration": 1644.0
  },
  "base": "https://files.books.freelygiv.ing/our-sin-his-mercy-childrens-devotions/audio/",
  "art": "podcast.jpg",

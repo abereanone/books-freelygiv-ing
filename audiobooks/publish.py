@@ -33,7 +33,7 @@ from ab import art, sources  # noqa: E402
 
 R2_BASE = "https://files.books.freelygiv.ing"
 LABELS = {"en": ("Audiobook", "Listen (MP3)", "YouTube"), "es": ("Audiolibro", "Escuchar (MP3)", "YouTube")}
-LINKS = ("YouTube", "Spotify", "Apple Podcasts", "Amazon Music")   # outside sources on the Audiobook button, in this order
+LINKS = ("YouTube", "Let's Church", "Spotify", "Apple Podcasts", "Amazon Music")   # outside sources on the Audiobook button, in this order
 
 
 def square_art(slug: str, out: Path, lang: str) -> Path:

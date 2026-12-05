@@ -3,6 +3,8 @@
   credits:
     - person: matthew-statler
       role: author
+    - person: michael-coughlin
+      audioPrepared: true
   year: 2026
   addedDate: 2026-09-15
   pages: 24
@@ -17,7 +19,7 @@
 
     It is meant to be taken slowly — a question or two at a time, perhaps a section a week — and used privately, as a family, or in counseling. Freely given (Matthew 10:8) by Sierra Vista Baptist Church.
   license: CC0
-  audio: ready
+  audio: published
   path: /static/books/catechism-of-suffering
   cover: cover.jpg
   backCover: back-cover.jpg
@@ -37,3 +39,8 @@
       sources:
         - name: Download
           url: https://files.books.freelygiv.ing/catechism-of-suffering/print-ready.zip
+    - type: audiobook
+      label: Audiobook
+      sources:
+        - name: Listen (MP3)
+          url: /audio/catechism-of-suffering/

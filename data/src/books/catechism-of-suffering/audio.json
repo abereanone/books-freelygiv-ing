@@ -1,0 +1,83 @@
+{
+ "slug": "catechism-of-suffering",
+ "title": "Catechism of Suffering: The God Who Comforts and Conforms",
+ "author": "Matthew Statler",
+ "lang": "en",
+ "source": "catechism-of-suffering.html",
+ "engine": "elevenlabs|eleven_turbo_v2_5|nmXO1zDz1r1Tojkd4D80|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.5}",
+ "duration": 1357.8,
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Catechism of Suffering",
+   "file": "01-catechism-of-suffering.mp3",
+   "duration": 34.28,
+   "bytes": 274995
+  },
+  {
+   "n": 2,
+   "title": "Introduction",
+   "file": "02-introduction.mp3",
+   "duration": 46.8,
+   "bytes": 375086
+  },
+  {
+   "n": 3,
+   "title": "How to Use This Catechism",
+   "file": "03-how-to-use-this-catechism.mp3",
+   "duration": 115.17,
+   "bytes": 921999
+  },
+  {
+   "n": 4,
+   "title": "Section 1: The Reality of Suffering",
+   "file": "04-section-1-the-reality-of-suffering.mp3",
+   "duration": 182.81,
+   "bytes": 1463266
+  },
+  {
+   "n": 5,
+   "title": "Section 2: The God Who Reigns",
+   "file": "05-section-2-the-god-who-reigns.mp3",
+   "duration": 189.68,
+   "bytes": 1518221
+  },
+  {
+   "n": 6,
+   "title": "Section 3: The God Who Draws Near",
+   "file": "06-section-3-the-god-who-draws-near.mp3",
+   "duration": 191.45,
+   "bytes": 1532227
+  },
+  {
+   "n": 7,
+   "title": "Section 4: The Purpose of Suffering",
+   "file": "07-section-4-the-purpose-of-suffering.mp3",
+   "duration": 201.43,
+   "bytes": 1612268
+  },
+  {
+   "n": 8,
+   "title": "Section 5: The Comfort of the Saints",
+   "file": "08-section-5-the-comfort-of-the-saints.mp3",
+   "duration": 203.48,
+   "bytes": 1628570
+  },
+  {
+   "n": 9,
+   "title": "Section 6: The Glory to Come",
+   "file": "09-section-6-the-glory-to-come.mp3",
+   "duration": 192.7,
+   "bytes": 1542253
+  }
+ ],
+ "m4b": {
+  "file": "catechism-of-suffering.m4b",
+  "bytes": 10681994,
+  "duration": 1357.8
+ },
+ "base": "https://files.books.freelygiv.ing/catechism-of-suffering/audio/",
+ "art": "podcast.jpg",
+ "published": true,
+ "publishedAt": "2026-12-05T22:38:45Z"
+}

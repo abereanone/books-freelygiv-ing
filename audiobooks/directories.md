@@ -26,6 +26,7 @@ https://studio.youtube.com — YouTube: upload the kit in `out/<slug>/youtube/`
 | berean-standard-bible | | | | | | |
 | meditations-on-psalm-119 | | | | | | |
 | all-of-grace-modern | | | | | | |
+| catechism-of-suffering | | | | | | |
 
 Apple channel "Freely Given Books": logo `channel/channel-logo-3000x750.png` (transparent), icon `channel/channel-icon-3000x3000.png`, background #1B2A33; sources `channel/*.html`.
 
@@ -50,3 +51,6 @@ https://books.freely.giving/audio/meditations-on-psalm-119/feed.xml
 
 all-of-grace-modern
 https://books.freely.giving/audio/all-of-grace-modern/feed.xml
+
+catechism-of-suffering
+https://books.freely.giving/audio/catechism-of-suffering/feed.xml

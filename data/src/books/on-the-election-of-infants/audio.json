@@ -5,56 +5,56 @@
  "lang": "en",
  "source": "on-the-election-of-infants.html",
  "engine": "elevenlabs|eleven_turbo_v2_5|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.5}",
- "duration": 1085.34,
+ "duration": 1079.25,
  "chapters": [
   {
    "n": 1,
    "title": "Introduction",
    "file": "01-introduction.mp3",
-   "duration": 225.36,
-   "bytes": 1803640
+   "duration": 226.48,
+   "bytes": 1812418
   },
   {
    "n": 2,
    "title": "Position 1: We know that ALL infants go to Hell when they die.",
    "file": "02-position-1-we-know-that-all-infants-go-to-hell-w.mp3",
-   "duration": 149.56,
-   "bytes": 1197232
+   "duration": 148.91,
+   "bytes": 1192007
   },
   {
    "n": 3,
    "title": "Position 2: We know that some infants go to one place when they die, but some may go to the other place.",
    "file": "03-position-2-we-know-that-some-infants-go-to-one-p.mp3",
-   "duration": 96.3,
-   "bytes": 771164
+   "duration": 96.9,
+   "bytes": 775971
   },
   {
    "n": 4,
    "title": "Position 3: We don’t know where infants go when they die, and we can’t even guess. The Bible doesn’t say so we should be silent.",
    "file": "04-position-3-we-dont-know-where-infants-go-when-th.mp3",
-   "duration": 83.26,
-   "bytes": 667038
+   "duration": 79.17,
+   "bytes": 634229
   },
   {
    "n": 5,
    "title": "Position 4: We don’t know whether all infants go to Hell or Heaven, but we accept both are possible.",
    "file": "05-position-4-we-dont-know-whether-all-infants-go-t.mp3",
-   "duration": 162.14,
-   "bytes": 1297892
+   "duration": 160.05,
+   "bytes": 1281173
   },
   {
    "n": 6,
    "title": "Position 5: We know that ALL infants go to Heaven when they die.",
    "file": "06-position-5-we-know-that-all-infants-go-to-heaven.mp3",
-   "duration": 245.83,
-   "bytes": 1967323
+   "duration": 245.64,
+   "bytes": 1965861
   },
   {
    "n": 7,
    "title": "In Conclusion",
    "file": "07-in-conclusion.mp3",
-   "duration": 35.52,
-   "bytes": 284778
+   "duration": 34.73,
+   "bytes": 278508
   },
   {
    "n": 8,
@@ -73,8 +73,8 @@
  ],
  "m4b": {
   "file": "on-the-election-of-infants.m4b",
-  "bytes": 8995104,
-  "duration": 1085.4
+  "bytes": 8938461,
+  "duration": 1079.3
  },
  "base": "https://files.books.freelygiv.ing/on-the-election-of-infants/audio/",
  "art": "podcast.jpg",
