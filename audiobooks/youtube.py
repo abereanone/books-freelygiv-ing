@@ -4,11 +4,12 @@
     python audiobooks/youtube.py berean-standard-bible --books jon   # one Bible book (out/berean-standard-bible-jon/)
 
 Writes out/SLUG/youtube/:
-  <Title>.mp4        the book, each chapter showing its own card (cover, book title, chapter
-                     title; ab/art.py frame()), named as the YouTube title so the form prefills
+  <Title>.mp4        the book as a read-along video (readalong_book.py: the text lit sentence by sentence
+                     beside the cover or the chapter's picture), named as the YouTube title so the form
+                     prefills; --plain gives the old video, each chapter showing its own still card
   thumbnail.png      the opening card
   description.txt    blurb, link, AI-narration note, chapter timestamps (YouTube chapters)
-  captions.srt       sentence captions, timed from the paragraph timeline
+  captions.srt       sentence captions (read-along: timed by Whisper; --plain: from the paragraph timeline)
 Books over 11.5 hours are split into parts (YouTube's limit is 12 h): "<Title> (Part 1 of 2)".
 """
 from __future__ import annotations
@@ -187,12 +188,14 @@ def main() -> None:
         (yt / "_cards.txt").write_text("".join(concat), encoding="utf-8")
         (yt / "_audio.txt").write_text("".join(f"file '{(out / c['file']).as_posix()}'\n" for c in chs), encoding="utf-8")
         mp4 = yt / f"{safe_name(title)}.mp4"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(yt / "_cards.txt"),
-                        "-f", "concat", "-safe", "0", "-i", str(yt / "_audio.txt"),
-                        "-map", "0:v", "-map", "1:a", "-r", "2", "-c:v", "libx264", "-tune", "stillimage",
-                        "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
-                        "-t", f"{sum(c['duration'] for c in chs):.3f}", "-movflags", "+faststart", str(mp4)],
-                       check=True)
+        readalong = not books and "--plain" not in sys.argv   # books: the read-along video (readalong_book.py), made below
+        if not readalong:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(yt / "_cards.txt"),
+                            "-f", "concat", "-safe", "0", "-i", str(yt / "_audio.txt"),
+                            "-map", "0:v", "-map", "1:a", "-r", "2", "-c:v", "libx264", "-tune", "stillimage",
+                            "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+                            "-t", f"{sum(c['duration'] for c in chs):.3f}", "-movflags", "+faststart", str(mp4)],
+                           check=True)
         suffix = f"-part{pi}" if len(parts) > 1 else ""
 
         lines = ([f"The Book of {name} from the {m['title']} (BSB), read by a narrator with a voice for each speaker.", "",
@@ -220,6 +223,11 @@ def main() -> None:
         (yt / f"description{suffix}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
         if books:   # Bible books: readalong.py (run below) makes the video and captions from the BSB text
+            continue
+        if readalong:
+            import readalong_book
+            readalong_book.build(slug, chs, mp4, yt / f"description{suffix}.txt", yt / f"captions{suffix}.srt", pictures,
+                                 single=len(m["chapters"]) == 1)
             continue
         cues = captions(chs, timeline, segs)
         (yt / f"captions{suffix}.srt").write_text(
