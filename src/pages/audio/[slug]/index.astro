@@ -25,6 +25,8 @@ const chapters = audio.chapters.map((c: any) => ({ ...c, src: audio.base + c.fil
 const BIBLE_FILE = /^([a-z0-9]+)-(\d{3})\.mp3$/;
 const bible = chapters.every((c: any) => BIBLE_FILE.test(c.file) && (BIBLE_BOOKS as any)[c.file.match(BIBLE_FILE)[1]]);
 const bibleBooks: { code: string; name: string; chs: { i: number; n: number }[] }[] = [];
+const NT_START = Object.keys(BIBLE_BOOKS).indexOf('mat');   // bible_books.json is in canonical order
+const testament = (code: string) => (Object.keys(BIBLE_BOOKS).indexOf(code) < NT_START ? 'ot' : 'nt');
 if (bible) {
   chapters.forEach((c: any, i: number) => {
     const [, code, n] = c.file.match(BIBLE_FILE);
@@ -102,21 +104,25 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
     {bible ? (
       <div class="ab-bible mb-4" lang={bookLang}>
         {bibleBooks.length > 1 && (
-          <div class="ab-books d-flex flex-wrap gap-1 mb-3" role="group" aria-label="Book">
-            {bibleBooks.map((b) => (
-              <button type="button" class="btn btn-sm btn-outline-secondary" data-book={b.code}>{b.name}</button>
-            ))}
+          <div class="ab-books mb-3">
+            {([['ot', 'Old Testament'], ['nt', 'New Testament']] as const).map(([t, label]) => {
+              const list = bibleBooks.filter((b) => testament(b.code) === t);
+              return list.length > 0 && (
+                <div class="ab-testament" role="group" aria-label={label}>
+                  <span class="ab-t-label">{label}</span>
+                  <div class="ab-t-pills">
+                    {list.map((b) => (
+                      <button type="button" class={`ab-pill ab-${t}`} data-book={b.code}>{b.name}</button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
         {bibleBooks.map((b) => (
           <div class="ab-book" data-book={b.code} hidden={bibleBooks.length > 1}>
-            {bibleArt[b.code] && (
-              <figure class="ab-art mb-2">
-                <img src={`/static/bible-art/${b.code}.webp`} width={bibleArt[b.code].w ?? 720} height={bibleArt[b.code].h ?? 300} loading="lazy" decoding="async"
-                  alt={bibleArt[b.code].title} class="rounded" />
-                <figcaption class="small text-body-secondary">{bibleArt[b.code].title}{bibleArt[b.code].credit && ` · ${bibleArt[b.code].credit}`}</figcaption>
-              </figure>
-            )}
+            <div class="ab-book-main">
             <h2 class="h6 mb-2">{b.name}</h2>
             {book.videos?.[b.code] && (
               <p class="small mb-2"><span class="text-body-secondary">Watch:</span>
@@ -129,6 +135,14 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
                   data-title={chapters[i].title} aria-label={chapters[i].title}>{n}</button>
               ))}
             </div>
+            </div>
+            {bibleArt[b.code] && (
+              <figure class="ab-art">
+                <img src={`/static/bible-art/${b.code}.webp`} width={bibleArt[b.code].w ?? 720} height={bibleArt[b.code].h ?? 300} loading="lazy" decoding="async"
+                  alt={bibleArt[b.code].title} class="rounded" />
+                <figcaption>{bibleArt[b.code].title}{bibleArt[b.code].credit && ` · ${bibleArt[b.code].credit}`}</figcaption>
+              </figure>
+            )}
           </div>
         ))}
         <section class="ab-text mt-4" id="ab-text" data-base={`/audio/${slug}/text/`} hidden aria-live="polite">
@@ -156,12 +170,27 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
   <style>
     .ab-chapters li { cursor: pointer; }
     .ab-chapters li.active { background: var(--bs-secondary-bg); font-weight: 600; }
-    .ab-art { margin: 0; }
-    .ab-art img { display: block; width: auto; max-width: 100%; height: auto; max-height: 320px; }
-    .ab-text { max-width: 42rem; line-height: 1.7; }
-    .ab-text sup { font-size: .65em; color: var(--bs-secondary-color); margin-right: .15em; }
+    .ab-book:not([hidden]) { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .ab-book-main { flex: 1; min-width: 0; }
+    .ab-art { margin: 0; flex: 0 0 auto; max-width: 200px; }
+    .ab-art img { display: block; width: auto; max-width: 100%; height: auto; max-height: 220px; }
+    .ab-art figcaption { font-size: .75rem; color: var(--bs-secondary-color); margin-top: .25rem; line-height: 1.3; }
+    @media (max-width: 575.98px) { .ab-art { max-width: 32vw; } .ab-art img { max-height: 150px; } }
+    .ab-testament { display: grid; grid-template-columns: 8.5rem 1fr; align-items: start; gap: .3rem; margin-bottom: .4rem; }
+    .ab-t-pills { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .ab-t-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--bs-secondary-color); padding-top: .35rem; }
+    @media (max-width: 575.98px) { .ab-testament { grid-template-columns: 1fr; } .ab-t-label { padding-top: 0; } }
+    .ab-pill { border: 1px solid var(--pill-bd); background: var(--pill-bg); color: var(--bs-body-color); border-radius: 999px;
+      padding: .15rem .7rem; font-size: .85rem; line-height: 1.5; }
+    .ab-pill:hover { background: var(--pill-hover); }
+    .ab-pill.active { background: var(--pill-on); border-color: var(--pill-on); color: #fff; font-weight: 600; }
+    .ab-ot { --pill-bg: rgba(201, 164, 92, .14); --pill-hover: rgba(201, 164, 92, .3); --pill-bd: rgba(201, 164, 92, .6); --pill-on: #9a7426; }
+    .ab-nt { --pill-bg: rgba(74, 132, 201, .14); --pill-hover: rgba(74, 132, 201, .3); --pill-bd: rgba(74, 132, 201, .6); --pill-on: #2f6aad; }
+    .ab-text { line-height: 1.7; }
+    @media (min-width: 992px) { .ab-text :global(p) { column-count: 2; column-gap: 2.5rem; } }
+    .ab-text :global(sup) { font-size: .65em; color: var(--bs-secondary-color); margin-right: .15em; }
     .ab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: .375rem; }
-    .ab-grid .active, .ab-books .active { background: var(--bs-secondary-bg); font-weight: 600; }
+    .ab-grid .active { background: var(--bs-primary); border-color: var(--bs-primary); color: #fff; font-weight: 600; }
   </style>
 
   <script is:inline>
@@ -173,17 +202,34 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
       const items = [...root.querySelectorAll('.ab-chapters [data-i]')];
       const books = [...root.querySelectorAll('.ab-book')];
       const bookBtns = [...root.querySelectorAll('.ab-books button')];
+      const bookOf = (i) => { const bk = items[i] && items[i].closest('.ab-book'); return bk ? bk.dataset.book : null; };
+      let shown = null;   // the book whose chapters are on screen
       function showBook(code) {
         if (books.length < 2) return;
+        shown = code;
         books.forEach((b) => { b.hidden = b.dataset.book !== code; });
         bookBtns.forEach((b) => b.classList.toggle('active', b.dataset.book === code));
       }
-      bookBtns.forEach((b) => b.addEventListener('click', () => showBook(b.dataset.book)));
+      // Picking a book cues it where the listener left it (or chapter 1), so the text below is that book's.
+      // While another book is playing, it is only shown, and the playing book's text is put away.
+      function pick(code) {
+        showBook(code);
+        if (bookOf(cur) === code) { if (textBox && textOk) textBox.hidden = false; return; }
+        if (!audio.paused) { if (textBox) textBox.hidden = true; return; }
+        const m = (store.get().books || {})[code];
+        const i = m && bookOf(m.chapter) === code ? m.chapter : items.findIndex((el, j) => bookOf(j) === code);
+        load(i, m && m.chapter === i ? m.time || 0 : 0);
+      }
+      bookBtns.forEach((b) => b.addEventListener('click', () => pick(b.dataset.book)));
       const store = {
         get() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } },
         set(v) { try { localStorage.setItem(key, JSON.stringify({ ...store.get(), ...v })); } catch {} },
       };
       let cur = 0, pendingSeek = 0;
+      function remember(i, t) {   // the place in each Bible book, for pick()
+        const code = bookOf(i);
+        if (code) store.set({ books: { ...(store.get().books || {}), [code]: { chapter: i, time: t } } });
+      }
 
       function load(i, at = 0, play = false) {
         cur = i;
@@ -196,14 +242,16 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
         audio.playbackRate = store.get().rate || 1;
         if (play) audio.play();
         store.set({ chapter: i, time: at });
+        remember(i, at);
         showText(i);
       }
       // The chapter's text under the player (Bible only: /audio/<slug>/text/<code>-<nnn>.json)
       const textBox = document.getElementById('ab-text');
-      let textFor = -1;
+      let textFor = -1, textOk = false;
       function showText(i) {
         if (!textBox || textFor === i) return;
         textFor = i;
+        textOk = false;
         const file = items[i].dataset.src.split('/').pop().replace(/\.mp3$/, '');
         fetch(textBox.dataset.base + file + '.json').then((r) => r.ok ? r.json() : Promise.reject()).then((vs) => {
           if (textFor !== i) return;
@@ -214,7 +262,8 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
             p.append(sup, t + ' ');
           });
           document.getElementById('ab-text-body').replaceChildren(p);
-          textBox.hidden = false;
+          textOk = true;
+          textBox.hidden = shown !== null && bookOf(i) !== shown;
         }).catch(() => { if (textFor === i) textBox.hidden = true; });
       }
       const auto = document.getElementById('ab-auto');
@@ -226,7 +275,7 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
       });
       let last = 0;
       audio.addEventListener('timeupdate', () => {
-        if (Math.abs(audio.currentTime - last) > 5) { last = audio.currentTime; store.set({ chapter: cur, time: audio.currentTime }); }
+        if (Math.abs(audio.currentTime - last) > 5) { last = audio.currentTime; store.set({ chapter: cur, time: audio.currentTime }); remember(cur, audio.currentTime); }
       });
       audio.addEventListener('ended', () => { if (auto.checked && cur + 1 < items.length) load(cur + 1, 0, true); });
       items.forEach((el, i) => {
