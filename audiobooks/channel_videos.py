@@ -3,7 +3,7 @@
     python channel_videos.py            # show what would change
     python channel_videos.py --write    # change book.yaml files and status.html
 
-A book's video ("<title> Audiobook" / "<title> (audiobook)") becomes a "YouTube" or "Let's Church"
+A book's video ("<title> - Audiobook & Readalong", "<title> Audiobook" / "<title> (audiobook)") becomes a "YouTube" or "Let's Church"
 source on its Audiobook button. A Bible book's video ("<Book> - Berean Standard Audio Bible", or "<Book> - BSB Audio") goes
 under `videos:` in the BSB book.yaml, which the Bible's audio page shows beside that book.
 status.html gets "Up", linked, in that site's column. Videos already linked are left alone, so it is
@@ -158,7 +158,7 @@ def main() -> None:
                 where, path = f"BSB videos: {code}", BSB
                 changed = write and add_bible_video(code, site, url, live)
             else:
-                key = norm(re.sub(r"\s*\(?(audiobook|audiolibro)\)?\s*$", "", title, flags=re.I))
+                key = norm(re.sub(r"\s*(?:-\s*)?\(?(audiobook|audiolibro)(?:\s*(?:&|and)\s*read-?along)?\)?\s*$", "", title, flags=re.I))
                 if key not in books:
                     print(f"? {site}: {title}  {url}: no book with that title")
                     continue

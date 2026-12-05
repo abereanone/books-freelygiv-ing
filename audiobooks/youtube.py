@@ -168,9 +168,10 @@ def main() -> None:
         return art.engraving(ROOT / "art" / "bible" / spec["pic"], png, card_title, card_by, line,
                              focus=tuple(spec.get("focus", (0.5, 0.5))), zoom=spec.get("zoom", 1.0),
                              credit=credit, size=size)
+    readalong = not books and "--plain" not in sys.argv   # books: the read-along video (readalong_book.py), made below
     for pi, chs in enumerate(parts, 1):
         title = (f"{name} - BSB Audio" if books else
-                 m["title"] + (f" (Part {pi} of {len(parts)})" if len(parts) > 1 else "") + (" (Audiobook)" if lang == "en" else " (Audiolibro)"))
+                 m["title"] + (f" (Part {pi} of {len(parts)})" if len(parts) > 1 else "") + ((" - Audiobook & Readalong" if readalong else " (Audiobook)") if lang == "en" else " (Audiolibro)"))
         cards, concat = [], []
         for c in chs:
             png = yt / "_cards" / f"{c['n']:04d}.png"
@@ -188,7 +189,6 @@ def main() -> None:
         (yt / "_cards.txt").write_text("".join(concat), encoding="utf-8")
         (yt / "_audio.txt").write_text("".join(f"file '{(out / c['file']).as_posix()}'\n" for c in chs), encoding="utf-8")
         mp4 = yt / f"{safe_name(title)}.mp4"
-        readalong = not books and "--plain" not in sys.argv   # books: the read-along video (readalong_book.py), made below
         if not readalong:
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(yt / "_cards.txt"),
                             "-f", "concat", "-safe", "0", "-i", str(yt / "_audio.txt"),
