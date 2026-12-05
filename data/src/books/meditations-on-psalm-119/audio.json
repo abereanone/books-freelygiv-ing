@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "meditations-on-psalm-119.html",
  "engine": "elevenlabs|eleven_turbo_v2_5|nmXO1zDz1r1Tojkd4D80|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.5}",
- "duration": 29057.27,
+ "duration": 29007.96,
  "chapters": [
   {
    "n": 1,
@@ -18,43 +18,43 @@
    "n": 2,
    "title": "Introduction",
    "file": "02-introduction.mp3",
-   "duration": 140.99,
-   "bytes": 1128634
+   "duration": 141.5,
+   "bytes": 1132605
   },
   {
    "n": 3,
    "title": "1. Blessed!",
    "file": "03-1-blessed.mp3",
-   "duration": 376.66,
-   "bytes": 3014047
+   "duration": 379.82,
+   "bytes": 3039125
   },
   {
    "n": 4,
    "title": "2. Where Is the Love?",
    "file": "04-2-where-is-the-love.mp3",
-   "duration": 538.59,
-   "bytes": 4309313
+   "duration": 537.48,
+   "bytes": 4300536
   },
   {
    "n": 5,
    "title": "3. Purity Is the Objective",
    "file": "05-3-purity-is-the-objective.mp3",
-   "duration": 630.99,
-   "bytes": 5048688
+   "duration": 629.92,
+   "bytes": 5040119
   },
   {
    "n": 6,
    "title": "4. Declare and Delight!",
    "file": "06-4-declare-and-delight.mp3",
-   "duration": 471.15,
-   "bytes": 3769938
+   "duration": 470.73,
+   "bytes": 3766595
   },
   {
    "n": 7,
    "title": "5. Open My Eyes!",
    "file": "07-5-open-my-eyes.mp3",
-   "duration": 573.09,
-   "bytes": 4585370
+   "duration": 571.88,
+   "bytes": 4575757
   },
   {
    "n": 8,
@@ -67,15 +67,15 @@
    "n": 9,
    "title": "7. Thirst and Life",
    "file": "09-7-thirst-and-life.mp3",
-   "duration": 640.29,
-   "bytes": 5123076
+   "duration": 638.25,
+   "bytes": 5106776
   },
   {
    "n": 10,
    "title": "8. Shame Shifting",
    "file": "10-8-shame-shifting.mp3",
-   "duration": 701.53,
-   "bytes": 5612924
+   "duration": 700.74,
+   "bytes": 5606655
   },
   {
    "n": 11,
@@ -88,50 +88,50 @@
    "n": 12,
    "title": "10. Behold God’s Promise",
    "file": "12-10-behold-gods-promise.mp3",
-   "duration": 702.33,
-   "bytes": 5619228
+   "duration": 700.1,
+   "bytes": 5601465
   },
   {
    "n": 13,
    "title": "11. Answering the Taunter",
    "file": "13-11-answering-the-taunter.mp3",
-   "duration": 539.2,
-   "bytes": 4314333
+   "duration": 539.43,
+   "bytes": 4316214
   },
   {
    "n": 14,
    "title": "12. A Wide Place",
    "file": "14-12-a-wide-place.mp3",
-   "duration": 587.72,
-   "bytes": 4702399
+   "duration": 587.81,
+   "bytes": 4703235
   },
   {
    "n": 15,
    "title": "13. Comfort Amidst Affliction",
    "file": "15-13-comfort-amidst-affliction.mp3",
-   "duration": 643.74,
-   "bytes": 5150674
+   "duration": 643.51,
+   "bytes": 5148793
   },
   {
    "n": 16,
    "title": "14. Righteous Anger?",
    "file": "16-14-righteous-anger.mp3",
-   "duration": 702.49,
-   "bytes": 5620660
+   "duration": 694.41,
+   "bytes": 5555876
   },
   {
    "n": 17,
    "title": "15. What’s Your Portion?",
    "file": "17-15-whats-your-portion.mp3",
-   "duration": 636.03,
-   "bytes": 5088838
+   "duration": 632.08,
+   "bytes": 5057282
   },
   {
    "n": 18,
    "title": "16. Companionship",
    "file": "18-16-companionship.mp3",
-   "duration": 716.76,
-   "bytes": 5734760
+   "duration": 717.32,
+   "bytes": 5739148
   },
   {
    "n": 19,
@@ -151,29 +151,29 @@
    "n": 21,
    "title": "19. Sovereign Creator",
    "file": "21-19-sovereign-creator.mp3",
-   "duration": 823.03,
-   "bytes": 6584892
+   "duration": 818.72,
+   "bytes": 6550411
   },
   {
    "n": 22,
    "title": "20. May God Supply!",
    "file": "22-20-may-god-supply.mp3",
-   "duration": 757.31,
-   "bytes": 6059098
+   "duration": 755.59,
+   "bytes": 6045305
   },
   {
    "n": 23,
    "title": "21. My Soul Faints for Your Salvation",
    "file": "23-21-my-soul-faints-for-your-salvation.mp3",
-   "duration": 636.26,
-   "bytes": 5090704
+   "duration": 631.76,
+   "bytes": 5054760
   },
   {
    "n": 24,
    "title": "22. They Have Dug Pits for Me",
    "file": "24-22-they-have-dug-pits-for-me.mp3",
-   "duration": 710.41,
-   "bytes": 5683989
+   "duration": 708.55,
+   "bytes": 5669152
   },
   {
    "n": 25,
@@ -186,29 +186,29 @@
    "n": 26,
    "title": "24. Limited Perfection",
    "file": "26-24-limited-perfection.mp3",
-   "duration": 708.09,
-   "bytes": 5665383
+   "duration": 705.53,
+   "bytes": 5644903
   },
   {
    "n": 27,
    "title": "25. Elevated Wisdom",
    "file": "27-25-elevated-wisdom.mp3",
-   "duration": 564.93,
-   "bytes": 4520172
+   "duration": 564.37,
+   "bytes": 4515575
   },
   {
    "n": 28,
    "title": "26. Sweeter Than Honey",
    "file": "28-26-sweeter-than-honey.mp3",
-   "duration": 615.02,
-   "bytes": 4920789
+   "duration": 611.49,
+   "bytes": 4892577
   },
   {
    "n": 29,
    "title": "27. Freewill, Oaths, and More Affliction",
    "file": "29-27-freewill-oaths-and-more-affliction.mp3",
-   "duration": 682.23,
-   "bytes": 5458511
+   "duration": 681.49,
+   "bytes": 5452660
   },
   {
    "n": 30,
@@ -235,15 +235,15 @@
    "n": 33,
    "title": "31. Deliverance",
    "file": "33-31-deliverance.mp3",
-   "duration": 694.73,
-   "bytes": 5558588
+   "duration": 693.8,
+   "bytes": 5551064
   },
   {
    "n": 34,
    "title": "32. God’s Law > Everything on Earth",
    "file": "34-32-gods-law-everything-on-earth.mp3",
-   "duration": 619.52,
-   "bytes": 4956993
+   "duration": 615.11,
+   "bytes": 4921676
   },
   {
    "n": 35,
@@ -263,8 +263,8 @@
    "n": 37,
    "title": "35. Zeal + Ignorance = Worthless Religion",
    "file": "37-35-zeal-ignorance-worthless-religion.mp3",
-   "duration": 708.63,
-   "bytes": 5669791
+   "duration": 711.09,
+   "bytes": 5689435
   },
   {
    "n": 38,
@@ -277,57 +277,57 @@
    "n": 39,
    "title": "37. Meditate on the PROMISE",
    "file": "39-37-meditate-on-the-promise.mp3",
-   "duration": 665.93,
-   "bytes": 5328095
+   "duration": 662.45,
+   "bytes": 5300301
   },
   {
    "n": 40,
    "title": "38. Be Comforted for God Is Near",
    "file": "40-38-be-comforted-for-god-is-near.mp3",
-   "duration": 708.5,
-   "bytes": 5668737
+   "duration": 708.13,
+   "bytes": 5665602
   },
   {
    "n": 41,
    "title": "39. Christ Alone Delivers",
    "file": "41-39-christ-alone-delivers.mp3",
-   "duration": 814.95,
-   "bytes": 6520322
+   "duration": 813.7,
+   "bytes": 6510291
   },
   {
    "n": 42,
    "title": "40. We Are in a Battle",
    "file": "42-40-we-are-in-a-battle.mp3",
-   "duration": 701.14,
-   "bytes": 5609795
+   "duration": 699.98,
+   "bytes": 5600600
   },
   {
    "n": 43,
    "title": "41. Do You Hate Falsehood?",
    "file": "43-41-do-you-hate-falsehood.mp3",
-   "duration": 669.89,
-   "bytes": 5359859
+   "duration": 665.15,
+   "bytes": 5321825
   },
   {
    "n": 44,
    "title": "42. Cause → Effect",
    "file": "44-42-cause-effect.mp3",
-   "duration": 723.69,
-   "bytes": 5790161
+   "duration": 725.18,
+   "bytes": 5802073
   },
   {
    "n": 45,
    "title": "43. Eruption of Praise",
    "file": "45-43-eruption-of-praise.mp3",
-   "duration": 749.05,
-   "bytes": 5993063
+   "duration": 748.26,
+   "bytes": 5986794
   },
   {
    "n": 46,
    "title": "44. Seek Your Servant Like a Lost Sheep",
    "file": "46-44-seek-your-servant-like-a-lost-sheep.mp3",
-   "duration": 822.48,
-   "bytes": 6580522
+   "duration": 822.71,
+   "bytes": 6582403
   },
   {
    "n": 47,
@@ -346,8 +346,8 @@
  ],
  "m4b": {
   "file": "meditations-on-psalm-119.m4b",
-  "bytes": 238148796,
-  "duration": 29057.3
+  "bytes": 237644425,
+  "duration": 29008.0
  },
  "base": "https://files.books.freelygiv.ing/meditations-on-psalm-119/audio/",
  "art": "podcast.jpg",
