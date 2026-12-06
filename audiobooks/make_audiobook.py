@@ -91,7 +91,9 @@ def segments_for(book: dict, chapters: set, prepared: dict | None = None, cast_c
         if ci == len(chs) - 1 and not bible:
             blocks.append({"kind": "h", "text": f"{WORDS.get(book['lang'], WORDS['en'])[1]} {book['title']}."})
         for bi, b in enumerate(blocks):
-            if bible and cast_cfg and b["kind"] == "p" and ch["book"] in (cast_cfg.get("books") or []):
+            # cast `books:` voices a whole book; `chapters: {psa: [2]}` only those chapters (Psalm 2, 2026-12-06)
+            if bible and cast_cfg and b["kind"] == "p" and (ch["book"] in (cast_cfg.get("books") or [])
+                                                          or ch["chapter"] in ((cast_cfg.get("chapters") or {}).get(ch["book"]) or [])):
                 segs += cast_segments(ci, bi, ch, b["text"], cast_cfg, book["lang"])
                 continue
             src = b.get("rich") or b["text"]

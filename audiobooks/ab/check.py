@@ -122,6 +122,21 @@ def transcribe(wav: Path, lang: str, hint: str = "", beam: int = 1) -> str:
     return " ".join(s.text for s in segs)
 
 
+def end_blip(wav: Path) -> bool:
+    """A sound that starts after the last word has died away and is cut short (Psalm 8's title, 2026-12-06):
+    in the last 0.3 s, a near-silent 20 ms frame followed by a louder one."""
+    from .tts import read_wav
+    import numpy as np
+    a = read_wav(wav)
+    w = 480
+    tail = a[-15 * w:]
+    fr = [float(np.sqrt(np.mean(tail[k * w:(k + 1) * w] ** 2))) * 32767 for k in range(len(tail) // w)]
+    for i, v in enumerate(fr):
+        if v < 200 and any(x > 300 for x in fr[i + 1:]):
+            return True
+    return False
+
+
 def cut_off(wav: Path) -> bool:
     """The clip ends in a burst of sound after its silence: the narrator began the next line and was cut
     (ElevenLabs Turbo given next_text, 2026-12-05). A clean clip ends in near silence."""
