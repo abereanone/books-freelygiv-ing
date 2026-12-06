@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32550.47,
+ "duration": 32603.35,
  "chapters": [
   {
    "n": 1,
@@ -480,8 +480,8 @@
    "n": 68,
    "title": "Psalm 64",
    "file": "psa-064.mp3",
-   "duration": 71.8,
-   "bytes": 575046
+   "duration": 72.06,
+   "bytes": 577136
   },
   {
    "n": 69,
@@ -578,8 +578,8 @@
    "n": 82,
    "title": "Psalm 78",
    "file": "psa-078.mp3",
-   "duration": 442.97,
-   "bytes": 3544437
+   "duration": 436.41,
+   "bytes": 3491984
   },
   {
    "n": 83,
@@ -774,8 +774,8 @@
    "n": 110,
    "title": "Psalm 106",
    "file": "psa-106.mp3",
-   "duration": 292.6,
-   "bytes": 2341553
+   "duration": 288.2,
+   "bytes": 2306235
   },
   {
    "n": 111,
@@ -865,8 +865,8 @@
    "n": 123,
    "title": "Psalm 119",
    "file": "psa-119.mp3",
-   "duration": 967.6,
-   "bytes": 7741377
+   "duration": 1037.1,
+   "bytes": 8297471
   },
   {
    "n": 124,
@@ -956,8 +956,8 @@
    "n": 136,
    "title": "Psalm 132",
    "file": "psa-132.mp3",
-   "duration": 111.18,
-   "bytes": 890190
+   "duration": 116.54,
+   "bytes": 933030
   },
   {
    "n": 137,
@@ -1369,8 +1369,8 @@
    "n": 195,
    "title": "Micah 5",
    "file": "mic-005.mp3",
-   "duration": 155.87,
-   "bytes": 1247541
+   "duration": 144.59,
+   "bytes": 1157471
   },
   {
    "n": 196,
