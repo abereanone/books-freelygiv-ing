@@ -83,7 +83,7 @@ const ogImage = `${siteUrl}/static/og/person-${person.slug}.jpg`;
         <a href={person.donateUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Donate</a>
       )}
       {quoteCount > 0 && (
-        <a href={`/quotes/?author=${person.slug}`} class="btn btn-outline-secondary">Quotes ({quoteCount})</a>
+        <a href={`/quotes/?author=${person.slug}`} class="btn btn-primary">Quotes ({quoteCount})</a>
       )}
       <ShareButton title={fullName} />
     </div>
