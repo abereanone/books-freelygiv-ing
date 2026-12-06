@@ -5,21 +5,21 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32553.55,
+ "duration": 32550.47,
  "chapters": [
   {
    "n": 1,
    "title": "Ruth 1",
    "file": "rut-001.mp3",
-   "duration": 225.57,
-   "bytes": 1805306
+   "duration": 226.29,
+   "bytes": 1810949
   },
   {
    "n": 2,
    "title": "Ruth 2",
    "file": "rut-002.mp3",
-   "duration": 255.5,
-   "bytes": 2044588
+   "duration": 255.11,
+   "bytes": 2041453
   },
   {
    "n": 3,
@@ -32,8 +32,8 @@
    "n": 4,
    "title": "Ruth 4",
    "file": "rut-004.mp3",
-   "duration": 224.57,
-   "bytes": 1797156
+   "duration": 224.84,
+   "bytes": 1799455
   },
   {
    "n": 5,
@@ -1110,8 +1110,8 @@
    "n": 158,
    "title": "Lamentations 4",
    "file": "lam-004.mp3",
-   "duration": 222.43,
-   "bytes": 1780028
+   "duration": 211.07,
+   "bytes": 1689331
   },
   {
    "n": 159,
@@ -1369,8 +1369,8 @@
    "n": 195,
    "title": "Micah 5",
    "file": "mic-005.mp3",
-   "duration": 148.19,
-   "bytes": 1186101
+   "duration": 155.87,
+   "bytes": 1247541
   },
   {
    "n": 196,
