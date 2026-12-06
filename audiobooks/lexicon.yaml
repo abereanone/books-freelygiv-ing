@@ -10,6 +10,9 @@ michaelcoughlin.net: Michael Coglin dot net
 thingsabove.us: things above dot U S
 books@commonwealpress.org: books at Common Weal Press dot org
 commonwealpress.org: Common Weal Press dot org
+# The British narrator says "ate" as "et" (Ruth 2:14, Michael 2026-12-05)
+ate: eight
+Ate: Eight
 # Christian dictionary, first pass 2026-12-01 (from pronounce_test.py; check by ear)
 Philemon: Fie-lee-mun
 Abishag: Ab-ih-shag
