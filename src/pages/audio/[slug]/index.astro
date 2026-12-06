@@ -76,13 +76,17 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
       </div>
     </div>
 
-    <div class="ab-player mb-3">
+    <div class="ab-player">
       <p class="ab-now mb-2 fw-semibold" id="ab-now" lang={bookLang}>{chapters[0].title}</p>
-      <audio id="ab-audio" controls preload="none" src={chapters[0].src} style="width:100%"></audio>
-      <div class="d-flex flex-wrap gap-2 mt-2 align-items-center">
+      <div class="d-flex gap-2 align-items-center">
         <button type="button" class="btn btn-sm btn-outline-secondary" id="ab-back" aria-label="Back 15 seconds">−15s</button>
+        <audio id="ab-audio" controls preload="none" src={chapters[0].src} class="flex-grow-1" style="min-width:0"></audio>
         <button type="button" class="btn btn-sm btn-outline-secondary" id="ab-fwd" aria-label="Forward 30 seconds">+30s</button>
-        <span class="ms-2 small text-body-secondary">Speed</span>
+      </div>
+    </div>
+    <div class="mb-3">
+      <div class="d-flex flex-wrap gap-2 mt-2 align-items-center">
+        <span class="small text-body-secondary">Speed</span>
         <div class="btn-group btn-group-sm" role="group" aria-label="Playback speed" id="ab-speeds">
           {[1, 1.25, 1.5, 1.75, 2].map((r) => (
             <button type="button" class="btn btn-outline-secondary" data-rate={r}>{r}×</button>
@@ -168,6 +172,9 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
   </article>
 
   <style>
+    /* The player stays at the top of the window while the listener scrolls the chapters and text. */
+    .ab-player { position: sticky; top: 0; z-index: 10; background: var(--bs-body-bg); padding: .5rem 0;
+      border-bottom: 1px solid var(--bs-border-color-translucent); }
     .ab-chapters li { cursor: pointer; }
     .ab-chapters li.active { background: var(--bs-secondary-bg); font-weight: 600; }
     .ab-book:not([hidden]) { display: flex; gap: 1.25rem; align-items: flex-start; }
