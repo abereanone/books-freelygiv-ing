@@ -13,6 +13,11 @@ commonwealpress.org: Common Weal Press dot org
 # The British narrator says "ate" as "et" (Ruth 2:14, Michael 2026-12-05)
 ate: eight
 Ate: Eight
+# Said "Ephrata" (Ruth 4:11, Michael 2026-12-05)
+Ephrathah: Ef-ruh-thuh
+Ephrathites: Ef-ruh-thites
+Ephrathite: Ef-ruh-thite
+Ephrath: Ef-rath
 # Christian dictionary, first pass 2026-12-01 (from pronounce_test.py; check by ear)
 Philemon: Fie-lee-mun
 Abishag: Ab-ih-shag
