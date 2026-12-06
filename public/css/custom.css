@@ -320,3 +320,13 @@
     flex-wrap: wrap;
   }
 }
+
+/* Quotes buttons (book and person pages): a teal-to-indigo gradient, unlike any format button. */
+.btn-quotes {
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+  border: 0;
+  background-image: linear-gradient(135deg, #0f8a7e, #5a2fc2);
+}
+.btn-quotes:hover, .btn-quotes:focus-visible { background-image: linear-gradient(135deg, #0c7369, #4a25a6); }
