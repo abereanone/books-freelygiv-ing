@@ -26,6 +26,8 @@ TOP, BOTTOM = 250, 1020
 GREY, READ = ra.GREY, ra.READ
 HEAD, HEAD_READ = ra.NUM_GOLD, ra.DIM_GOLD     # subheadings
 END_SECS = 5.0                                 # the closing card, silent (the narrator differs from book to book)
+CH_TAIL = 2.0    # quiet on a chapter's last page after the reading ends (Michael, 2026-12-06: pauses between chapters)
+CH_HEAD = 2.0    # and the next chapter's title card held this much longer before its reading starts
 
 
 def pic_size(pic: Image.Image) -> tuple:
@@ -126,6 +128,9 @@ def display(text: str) -> str:
     text = unrespell(re.sub(r"\[[^\]]*\]\s*", "", text))
     text = re.sub(r"(\d+), verses (\d+) (?:to|through) (\d+)", r"\1:\2–\3", text)
     text = re.sub(r"(\d+), verse (\d+)", r"\1:\2", text).strip()
+    # "First John 1:9" is how the narrator says it; the page shows "1 John 1:9"
+    text = re.sub(r"\b(First|Second|Third) (Samuel|Kings|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John)"
+                  r"(?= \d)", lambda m: f"{'123'['FST'.index(m.group(1)[0])]} {m.group(2)}", text)
     if text.startswith("““") and text.endswith("”"):   # an epigraph the narration wrapped in quotes
         text = text[1:-1]
     return text
@@ -184,9 +189,18 @@ def chapter(slug: str, c: dict, pic: Image.Image, frames: Path, book: str, autho
     first = title_card(pic, frames / "0000.png", book, author, title, line)
     if not words:   # a chapter that is only its heading
         return [(first, ra.duration(mp3), f"title-{n}")], ra.duration(mp3), [], 0.0
-    pad = ra.chapter_pad(mp3, words)
+    # `youtube: gold:` phrases (names of a book's sections, say) are drawn in gold so they read as titles
+    gold, bare = set(), [re.sub(r"\W", "", w).lower() for w in words]
+    import yaml
+    cfg = yaml.safe_load((ROOT / "books" / f"{slug}.yaml").read_text(encoding="utf-8")) or {}
+    for ph in (cfg.get("youtube") or {}).get("gold") or []:
+        pw = [re.sub(r"\W", "", w).lower() for w in ph.split()]
+        for k in range(len(bare) - len(pw) + 1):
+            if bare[k:k + len(pw)] == pw:
+                gold.update(range(k, k + len(pw)))
+    pad = ra.chapter_pad(mp3, words) + CH_HEAD
     times = [t + pad for t in ra.word_times(mp3, words)]
-    audio_len = ra.duration(mp3) + pad
+    audio_len = ra.duration(mp3) + pad + CH_TAIL
     sents, start = [], 0
     for i, w in enumerate(words):
         if re.search(r"[.!?:][”’\")]*$", w) or i + 1 in starts or i == len(words) - 1:
@@ -201,14 +215,14 @@ def chapter(slug: str, c: dict, pic: Image.Image, frames: Path, book: str, autho
         trial = cur + [si]
         idx = list(range(sents[trial[0]][0], sents[trial[-1]][1]))
         if cur and ra.height(ra.wrap(d0, idx, words, starts, font)) > BOTTOM - TOP:
+            carry = []   # a subheading never ends a page: it starts the next one (and counts toward its height)
+            while len(cur) > 1 and sents[cur[-1]][0] in heads:
+                carry.insert(0, cur.pop())
             pages.append(cur)
-            cur = [si]
+            cur = carry + [si]
         else:
             cur = trial
     pages.append(cur)
-    for p in range(len(pages) - 1):   # a subheading never ends a page: it moves to the next one
-        while len(pages[p]) > 1 and sents[pages[p][-1]][0] in heads:
-            pages[p + 1].insert(0, pages[p].pop())
     page_lines = [ra.wrap(d0, list(range(sents[pg[0]][0], sents[pg[-1]][1])), words, starts, font) for pg in pages]
     page_of = {si: p for p, pg in enumerate(pages) for si in pg}
 
@@ -223,6 +237,8 @@ def chapter(slug: str, c: dict, pic: Image.Image, frames: Path, book: str, autho
             for i in ln:
                 if i in heads:
                     colour = HEAD if i >= a else HEAD_READ
+                elif i in gold:
+                    colour = HEAD if a <= i < b else HEAD_READ
                 else:
                     colour = art.CREAM if a <= i < b else READ if i < a else GREY
                 d.text((xx, y), words[i], font=font, fill=colour)
@@ -279,21 +295,21 @@ def build(slug: str, chs: list, mp4: Path, desc: Path = None, srt: Path = None, 
     total = t + END_SECS
 
     lst = work / "_list.txt"
-    lst.write_text("".join(f"file '{p.as_posix()}'\nduration {d:.3f}\n" for p, d, _ in shots)
+    lst.write_text(ra.frame_list(shots)
                    + f"file '{closing.as_posix()}'\n", encoding="utf-8")
     alst = work / "_audio.txt"   # each chapter with its title-card quiet in front, joined losslessly as WAV
     parts = []
-    for c, pad in zip(chs, pads):
+    for c, pad in zip(chs, pads):   # a heading-only chapter has no pad and no tail
         wav = work / f"{c['n']:03d}" / "audio.wav"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out / c["file"]), "-af",
-                        f"aresample=44100,aformat=channel_layouts=mono,adelay={int(pad * 1000)}:all=1",
+                        f"aresample=44100,aformat=channel_layouts=mono,adelay={int(pad * 1000)}:all=1" + (f",apad=pad_dur={CH_TAIL}" if pad else ""),
                         "-c:a", "pcm_s16le", str(wav)], check=True)
         parts.append(wav)
     alst.write_text("".join(f"file '{p.as_posix()}'\n" for p in parts), encoding="utf-8")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-f", "concat", "-safe", "0", "-i", str(alst), "-filter_complex",
-                    f"[1:a]adelay={int(ra.LEAD_IN * 1000)}:all=1,apad[a]",
-                    "-map", "0:v", "-map", "[a]", "-t", f"{total:.3f}", "-r", "24",
+                    ra.HOLD + f"[1:a]adelay={int(ra.LEAD_IN * 1000)}:all=1,apad[a]",
+                    "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-r", "24",
                     "-c:v", "libx264", "-tune", "stillimage", "-g", "1200", "-preset", "medium", "-crf", "28",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(mp4)], check=True)
     for p in parts:

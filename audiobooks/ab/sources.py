@@ -444,6 +444,15 @@ def load(slug: str, source: str | None = None, bible_books: list | None = None) 
         raise SystemExit(f"{slug}: no html, epub, pdf or bsb source found in {content}")
     skip = set(ov.get("skip_chapters", []))
     chapters = [c for c in chapters if c["title"] not in skip]
+    for c in chapters:   # `join:` paragraph endings the source breaks mid-sentence (the next one is read on)
+        bl = c["blocks"]
+        k = 1
+        while k < len(bl):
+            if any(bl[k - 1]["text"].endswith(j) for j in ov.get("join", [])):
+                bl[k - 1] = {**bl[k - 1], "text": f'{bl[k - 1]["text"]} {bl[k]["text"]}'}
+                del bl[k]
+            else:
+                k += 1
     return {
         "slug": slug,
         "title": meta["title"],

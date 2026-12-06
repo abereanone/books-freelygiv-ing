@@ -4,3 +4,10 @@ pdf:
   skip_pages: [1, 2, 7]
 youtube:
   pictures: pdf   # each devotion shows its facing illustration and memory verse
+  gold:   # the four section names, in To Parents and Teachers (Michael, 2026-12-06)
+    - Loving and Trusting God
+    - Learning to Obey
+    - Loving Others at Home and Everywhere
+    - Growing in a Humble and Faithful Heart
+join:   # the PDF wraps these onto a line of their own; read straight on (Michael, 2026-12-06)
+  - "unkind to our brothers and"

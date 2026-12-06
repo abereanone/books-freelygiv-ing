@@ -63,17 +63,46 @@ def chapter_words(book: str, ch: int) -> tuple:
     return words, starts
 
 
-# Cast books: the sentence being read is tinted by who is speaking (the same voice, the same colour).
-# The narrator stays cream; a role not listed here gets OTHER.
+# Cast books: the sentence being read is tinted by who is speaking. Each named character keeps one
+# colour in every book; types of Christ share the red letters (Michael 2026-12-06). Anyone else gets
+# the colour of the voice that reads them. The narrator stays cream; an unlisted role gets OTHER.
+RED = (238, 140, 128)   # red letters, as in a red-letter Bible
 SPEAKER_COLOURS = {
-    "god": (238, 140, 128), "jesus": (238, 140, 128),     # red letters, as in a red-letter Bible
+    "god": RED, "jesus": RED,
     "man-middle": (140, 190, 245), "man-young": (150, 215, 245), "man-old": (120, 205, 190),
     "crowd": (165, 208, 130), "ruler": (190, 165, 240),
     "woman-young": (245, 170, 210), "woman-older": (235, 185, 135), "crowd-women": (215, 175, 225),
-    "boaz": (120, 200, 240), "amos": (140, 190, 245), "hosea": (140, 190, 245),
+    "boaz": RED, "amos": (140, 190, 245), "hosea": (120, 205, 190),
+    "esther": (250, 215, 120), "mordecai": (150, 215, 245), "haman": (200, 200, 110),
 }
+TYPES_OF_CHRIST = {"boaz", "joseph", "moses", "david", "melchizedek", "isaac", "jonah", "joshua"}
+CHARACTER_COLOURS = {
+    "ruth": (245, 170, 210), "naomi": (235, 185, 135),
+    "esther": (250, 215, 120), "mordecai": (150, 215, 245), "haman": (200, 200, 110),
+    "job": (140, 190, 245), "eliphaz": (120, 205, 190), "bildad": (190, 165, 240),
+    "zophar": (235, 185, 135), "elihu": (230, 200, 110),
+    "peter": (150, 215, 245), "paul": (190, 165, 240), "john": (120, 205, 190),
+    "abraham": (235, 185, 135), "jacob": (140, 190, 245), "samuel": (120, 205, 190),
+    "king saul": (190, 165, 240), "elijah": (235, 185, 135), "elisha": (150, 215, 245),
+    "daniel": (150, 215, 245), "amos": (140, 190, 245), "hosea": (120, 205, 190),
+    "satan": (175, 175, 175), "the kinsman-redeemer": (120, 205, 190),
+}
+ALIASES = {"abram": "abraham", "israel": "jacob", "simon peter": "peter", "simon": "peter",
+           "saul of tarsus": "paul", "queen esther": "esther", "king david": "david",
+           "joseph the son of jacob": "joseph", "the devil": "satan", "the serpent": "satan"}
+
+
+def speaker_colour(r: dict) -> tuple:
+    """The tint for one quotation: types of Christ red, then the character's own colour, then the voice's."""
+    who = (r.get("speaker") or "").strip().lower()
+    who = ALIASES.get(who, who)
+    if who in TYPES_OF_CHRIST:
+        return RED
+    return CHARACTER_COLOURS.get(who) or SPEAKER_COLOURS.get(r.get("role"), OTHER)
+
+
 OTHER = (200, 190, 175)
-SPEAKER = {}   # word index -> role, for quoted words in a cast book
+SPEAKER = {}   # word index -> colour, for quoted words in a cast book
 
 
 def speakers(book: str, ch: int, text: str, words: list, offs: list) -> dict:
@@ -104,7 +133,7 @@ def speakers(book: str, ch: int, text: str, words: list, offs: list) -> dict:
         for i, o in enumerate(offs):
             first = o + next((n for n, c in enumerate(words[i]) if c.isalnum()), 0)
             if a <= first < b:
-                out[i] = r["role"]
+                out[i] = speaker_colour(r)
     return out
 
 
@@ -135,10 +164,15 @@ def word_times(mp3: Path, known: list) -> list:
     key = hashlib.sha1((f"{mp3.stat().st_size}:{mp3.stat().st_mtime_ns}\n" + " ".join(known)).encode("utf-8")).hexdigest()[:16]
     cache = mp3.parent / "_times" / f"{mp3.stem}-{key}.json"
     if cache.exists():
-        return json.loads(cache.read_text(encoding="utf-8"))
+        times = json.loads(cache.read_text(encoding="utf-8"))
+        if not isinstance(times, dict):   # cached before tail(): hear the ending again once
+            kk = [(check.words(w) or [""])[0] for w in known]
+            times = {"tail": 1, "times": tail(mp3, known, kk, relisten(mp3, known, kk, list(times)))}
+            cache.write_text(json.dumps(times), encoding="utf-8")
+        return times["times"]
     times = _word_times(mp3, known)
     cache.parent.mkdir(exist_ok=True)
-    cache.write_text(json.dumps(times), encoding="utf-8")
+    cache.write_text(json.dumps({"tail": 1, "times": times}), encoding="utf-8")
     return times
 
 
@@ -151,12 +185,104 @@ def _word_times(mp3: Path, known: list) -> list:
     for a, b, n in difflib.SequenceMatcher(None, kk, hk, autojunk=False).get_matching_blocks():
         for i in range(n):
             times[a + i] = heard[b + i][1]
+    fill(times, duration(mp3))
+    return tail(mp3, known, kk, relisten(mp3, known, kk, times))
+
+
+def fill(times: list, end: float = None) -> None:
     last = 0.0
     for i, t in enumerate(times):   # unmatched words: halfway between their matched neighbours
         if t is None:
-            nxt = next((times[j] for j in range(i + 1, len(times)) if times[j] is not None), last + 0.4)
+            nxt = next((times[j] for j in range(i + 1, len(times)) if times[j] is not None), None)
+            if nxt is None:   # unheard words at the end: spread over the rest of the audio, not crammed after the last one
+                n = len(times) - i
+                step = max(0.2, ((end or 0) - 1.5 - last) / (n + 1)) if end else 0.2
+                for k in range(n):
+                    times[i + k] = last + step * (k + 1)
+                return
             times[i] = last + (nxt - last) * 0.5
         last = times[i]
+
+
+def tail(mp3: Path, known: list, kk: list, times: list) -> list:
+    """Whisper over a whole chapter drifts most at the end (the prayer, memory verse and reference), so the last
+    words, back to a sentence start, are heard again on their own (Our Sin, His Mercy 3 and 8). Whisper may drop
+    a short line from one clip and keep it from another, so three starting points are tried and the best kept."""
+    import subprocess
+    import tempfile
+    end = duration(mp3)
+    best = None
+    a = max(0, len(times) - 12)
+    while a > 0 and len(times) - a < 60 and not re.search(r"[.!?][”’\")]*$", known[a - 1]):
+        a -= 1
+    for lead in (0.3, 1.5, 4.0):
+        t0 = max(0.0, times[max(0, a - 2)] - lead)
+        with tempfile.TemporaryDirectory() as tmp:
+            clip = Path(tmp) / "clip.wav"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.2f}", "-i", str(mp3),
+                            "-ac", "1", "-ar", "16000", str(clip)], check=True)
+            segs, _ = check.model("en").transcribe(str(clip), word_timestamps=True, beam_size=5)
+            heard = [(w.word, w.start + t0) for s in segs for w in s.words]
+        hk = [check.words(w)[0] if check.words(w) else "" for w, _ in heard]
+        new = [None] * (len(times) - a)
+        for x, y, n in difflib.SequenceMatcher(None, kk[a:], hk, autojunk=False).get_matching_blocks():
+            for k in range(n):
+                new[x + k] = heard[y + k][1]
+        got = sum(t is not None for t in new)
+        if got >= len(new) // 2 and (best is None or got / len(new) > best[0]):
+            best = (got / len(new), a, new)
+    if best is None:
+        return times
+    _, a, new = best
+    times = list(times)
+    for k, t in enumerate(new):
+        times[a + k] = t
+    for k in range(a + 1, len(times)):   # keep the times in order
+        if times[k] is not None and times[k - 1] is not None and times[k] < times[k - 1]:
+            times[k] = None
+    fill(times, end)
+    return times
+
+
+def relisten(mp3: Path, known: list, kk: list, times: list) -> list:
+    """Whisper over a whole chapter sometimes loses its place near the end and stamps a run of words at one
+    moment (Our Sin, His Mercy 16: the memory verse lit 4 s late, then all at once). Each run of 5+ words read
+    faster than 8 a second is heard again on its own, from the last good word to the next one (or the end)."""
+    import subprocess
+    import tempfile
+    end = duration(mp3)
+    i = 0
+    while i < len(times) - 1:
+        j = i
+        while j + 1 < len(times) and times[j + 1] - times[j] < 0.125:
+            j += 1
+        if j - i >= 4:
+            a = max(0, i - 1)
+            b = j + 1
+            # the words just before the run are often stretched over its missing time: hear the whole sentence
+            while a > 0 and i - a < 40 and not re.search(r"[.!?][”’\")]*$", known[a - 1]):
+                a -= 1
+            t0 = max(0.0, times[max(0, a - 2)] - 0.3)   # Whisper pins the first word it hears to the clip start
+            t1 = times[b] + 0.5 if b < len(times) else end
+            with tempfile.TemporaryDirectory() as tmp:
+                clip = Path(tmp) / "clip.wav"
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.2f}", "-to", f"{t1:.2f}", "-i", str(mp3),
+                                "-ac", "1", "-ar", "16000", str(clip)], check=True)
+                segs, _ = check.model("en").transcribe(str(clip), word_timestamps=True, beam_size=5)
+                heard = [(w.word, w.start + t0) for s in segs for w in s.words]
+            hk = [check.words(w)[0] if check.words(w) else "" for w, _ in heard]
+            new = [None] * (b - a)
+            for x, y, n in difflib.SequenceMatcher(None, kk[a:b], hk, autojunk=False).get_matching_blocks():
+                for k in range(n):
+                    new[x + k] = heard[y + k][1]
+            if sum(t is not None for t in new) >= (b - a) // 2:
+                for k, t in enumerate(new):
+                    times[a + k] = t
+                for k in range(a + 1, min(b + 1, len(times))):   # keep the times in order
+                    if times[k] is not None and times[k - 1] is not None and times[k] < times[k - 1]:
+                        times[k] = None
+                fill(times)
+        i = j + 1
     return times
 
 
@@ -301,7 +427,8 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
     audio_len = duration(mp3) + pad
     sents, start = [], 0
     for i, w in enumerate(words):
-        if re.search(r"[.!?][”’\"]?$", w) or i == len(words) - 1:
+        # a new verse also starts a new highlight: a genealogy (Ruth 4:18-22) is one sentence of commas
+        if re.search(r"[.!?][”’\"]*$", w) or i + 1 in VERSES or i == len(words) - 1:
             sents.append((start, i + 1))
             start = i + 1
 
@@ -345,7 +472,7 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
             y += gap
             x = X + ind
             for i in ln:
-                colour = (SPEAKER_COLOURS.get(SPEAKER[i], OTHER) if i in SPEAKER else art.CREAM) if a <= i < b                     else READ if i < a else GREY
+                colour = (SPEAKER[i] if i in SPEAKER else art.CREAM) if a <= i < b                     else READ if i < a else GREY
                 if i in VERSES:   # bold gold verse number, nearly the text size
                     nf = num_font(font)
                     d.text((x, y + 1), verse_mark(i, font), font=nf, fill=NUM_GOLD if i >= a else DIM_GOLD)
@@ -419,6 +546,24 @@ def chapter_pad(mp3: Path, words: list) -> float:
     return max(0.0, TITLE_HOLD + FADE - word_times(mp3, words)[0])
 
 
+# ffmpeg's concat reader drops the last picture's time, so the end card vanished (Ruth 8.8 s, Our Sin,
+# His Mercy 5 s) when the output -r did the frame rate: the fps filter keeps it, and -t cuts the video at its true length.
+HOLD = "[0:v]fps=24,tpad=stop_mode=clone:stop_duration=60[v];"
+
+
+def frame_list(shots: list, fps: int = 24) -> str:
+    """The concat list, each picture's time rounded on the running total to whole frames. Rounded one by
+    one, the 0.075 s fade steps each lost a part-frame and the end card fell off (Our Sin, His Mercy: 5 s)."""
+    out, t, done = [], 0.0, 0
+    for p, d, _ in shots:
+        t += d
+        n = round(t * fps) - done
+        if n > 0:
+            out.append(f"file '{p.as_posix()}'\nduration {n / fps:.6f}\n")
+            done += n
+    return "".join(out)
+
+
 def main() -> None:
     """python readalong.py jon -> the book's YouTube video (read-along), captions.srt and description times."""
     from youtube import stamp
@@ -442,7 +587,7 @@ def main() -> None:
     total = t + end_secs
 
     lst = yt / "_readalong" / "_list.txt"
-    lst.write_text("".join(f"file '{p.as_posix()}'\nduration {d:.3f}\n" for p, d, _ in shots)
+    lst.write_text(frame_list(shots)
                    + f"file '{closing.as_posix()}'\n", encoding="utf-8")
     # audio: a second of quiet, each chapter after its title-card quiet, then the closing line
     ins = ["-f", "lavfi", "-t", f"{LEAD_IN}", "-i", "anullsrc=r=44100:cl=mono"]
@@ -463,7 +608,7 @@ def main() -> None:
         if p != mp4 and not p.name.startswith("readalong-"):
             p.unlink()
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), *ins,
-                    "-filter_complex", flt, "-map", "0:v", "-map", "[out]", "-t", f"{total:.3f}", "-r", "24",
+                    "-filter_complex", HOLD + flt, "-map", "[v]", "-map", "[out]", "-t", f"{total:.3f}", "-r", "24",
                     "-c:v", "libx264", "-tune", "stillimage", "-g", "1200", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(mp4)], check=True)
     (yt / "captions.srt").write_text("".join(f"{i}\n{stamp(a, True)} --> {stamp(b, True)}\n{txt}\n\n"
