@@ -61,6 +61,17 @@ def read_wav(path: Path) -> np.ndarray:
         return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32767
 
 
+def trim_end(a: np.ndarray, keep: float = 0.15) -> np.ndarray:
+    """Cut trailing silence to `keep` seconds (the pause between lines is added when assembling)."""
+    w = 240
+    n = len(a) // w
+    if not n:
+        return a
+    frames = np.sqrt(np.mean(a[:n * w].reshape(-1, w) ** 2, axis=1))
+    loud = np.nonzero(frames > 10 ** (-45 / 20))[0]
+    return a[:min(len(a), (loud[-1] + 1) * w + int(keep * RATE))] if len(loud) else a
+
+
 class Kokoro:
     name = "kokoro"
 
@@ -126,7 +137,10 @@ class ElevenLabs:
         return {"used": j["character_count"], "limit": j["character_limit"], "reset_unix": j.get("next_character_count_reset_unix")}
 
     def synth(self, text: str, prev: str = "", nxt: str = "") -> tuple[np.ndarray, dict | None]:
-        body = {"text": text, "model_id": self.model, "voice_settings": self.settings}
+        v3 = self.model == "eleven_v3"
+        # v3 drops the end of the last word ("Of Solomon." stopped mid-"n", 3 of 3 takes, 2026-12-06), on both
+        # endpoints. A trailing [pause] tag moves the cut into silence, which trim_end() then shortens.
+        body = {"text": text + " [pause]" if v3 else text, "model_id": self.model, "voice_settings": self.settings}
         if self.model != "eleven_v3":   # v3 takes no previous/next text
             # No next_text: with it, Turbo starts saying the next line and the clip ends cut off in that sound
             # (tested 2026-12-05: 4 of 4 takes cut with next_text, 0 of 8 without). previous_text keeps the flow.
@@ -142,7 +156,7 @@ class ElevenLabs:
             r.raise_for_status()
             j = r.json()
             pcm = np.frombuffer(base64.b64decode(j["audio_base64"]), "<i2").astype(np.float32) / 32767
-            return pcm, j.get("alignment")
+            return (trim_end(pcm) if v3 else pcm), j.get("alignment")
         r.raise_for_status()
         raise RuntimeError("ElevenLabs kept failing")
 
