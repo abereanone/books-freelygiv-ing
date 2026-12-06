@@ -1625,11 +1625,6 @@
    "bytes": 2106444
   }
  ],
- "m4b": {
-  "file": "berean-standard-bible.m4b",
-  "bytes": 142546094,
-  "duration": 17523.1
- },
  "base": "https://files.books.freelygiv.ing/berean-standard-bible/audio/",
  "art": "podcast.jpg",
  "published": true,

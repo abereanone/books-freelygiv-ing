@@ -166,8 +166,8 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
     )}
 
     <p class="small">
-      <a href={audio.base + audio.m4b.file} download>Download the whole book</a> (M4B with chapters, {Math.round(audio.m4b.bytes / 1e6)} MB)
-      · <a href={bookUrl}>Book page</a>
+      {audio.m4b && <><a href={audio.base + audio.m4b.file} download>Download the whole book</a> (M4B with chapters, {Math.round(audio.m4b.bytes / 1e6)} MB) · </>}
+      <a href={bookUrl}>Book page</a>
     </p>
   </article>
 
