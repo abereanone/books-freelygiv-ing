@@ -2,7 +2,7 @@
 import json, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
-html = (ROOT / "bible-voices.html").read_text(encoding="utf-8")
+html = (ROOT.parent / "public" / "bible-voices.html").read_text(encoding="utf-8")
 rows = re.findall(r"\['([a-z0-9]{3})','([^']+)',(\d+),(\d+),'([^']*)'", html)
 SHORT = {"Man, young": "Young man", "Man, middle-aged": "Middle-aged man", "Man, old": "Older man", "Woman, young": "Young woman", "Woman, older": "Older woman", "God / the LORD": "God"}
 cast = dict(re.findall(r"(\w+):\s*\['([^']+)'", html.split("const CAST")[1].split("};")[0]))

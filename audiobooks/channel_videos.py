@@ -22,7 +22,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 BOOKS = ROOT.parent / "data" / "src" / "books"
-STATUS = ROOT / "status.html"
+STATUS = ROOT.parent / "public" / "audiobook-status.html"
 BSB = BOOKS / "berean-standard-bible" / "book.yaml"
 BIBLE_BOOKS = json.loads((ROOT / "ab" / "bible_books.json").read_text(encoding="utf-8"))
 YOUTUBE = "https://www.youtube.com/feeds/videos.xml?channel_id=UC217b7DWEdxdGwdQoVt4MEA"
