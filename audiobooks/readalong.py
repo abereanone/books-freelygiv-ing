@@ -458,7 +458,7 @@ def main() -> None:
                   + f"[a{i}];" for i in range(n))   # input 0 is the pictures; chapters get their title-card quiet
     flt += f"[a{n - 1}]adelay={int(END_BEFORE * 1000)}:all=1,apad=pad_dur={END_AFTER}[e];"
     flt += "".join(f"[a{i}]" for i in range(n - 1)) + f"[e]concat=n={n}:v=0:a=1[out]"
-    mp4 = yt / f"{NAMES[book]} - BSB Audio.mp4"   # named as the YouTube title
+    mp4 = yt / f"{NAMES[book]} - BSB Audiobook & Readalong.mp4"   # named as the YouTube title
     for p in yt.glob("*.mp4"):
         if p != mp4 and not p.name.startswith("readalong-"):
             p.unlink()

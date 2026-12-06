@@ -170,7 +170,7 @@ def main() -> None:
                              credit=credit, size=size)
     readalong = not books and "--plain" not in sys.argv   # books: the read-along video (readalong_book.py), made below
     for pi, chs in enumerate(parts, 1):
-        title = (f"{name} - BSB Audio" if books else
+        title = (f"{name} - BSB Audiobook & Readalong" if books else
                  m["title"] + (f" (Part {pi} of {len(parts)})" if len(parts) > 1 else "") + ((" - Audiobook & Readalong" if readalong else " (Audiobook)") if lang == "en" else " (Audiolibro)"))
         cards, concat = [], []
         for c in chs:
