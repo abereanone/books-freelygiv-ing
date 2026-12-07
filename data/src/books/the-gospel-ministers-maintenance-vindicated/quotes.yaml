@@ -1,0 +1,73 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: keach-do-you-think-service-gods
+  text: Do you think the service of God’s house can be carried on without any charge, or is God less careful of his Church and ministry under the gospel, than he was under the law.
+  author: benjamin-keach
+  book: the-gospel-ministers-maintenance-vindicated
+  chapter: The Gospel Minister’s Maintenance Vindicated
+  anchor: chapter-02-h1
+  topics: [church, preaching]
+  scripture: ['1 Corinthians 9:14']
+  words: 34
+  status: candidate
+  featured: false
+  background: {dark: forest-17.jpg, light: light-41.jpg, solid: violet}
+  added: '2026-12-07'
+  tone: dark
+- id: keach-tho-we-fear-some-give
+  text: Tho we fear some give more to the meanest servants in their house, than they do give to the ministers of Christ.
+  author: benjamin-keach
+  book: the-gospel-ministers-maintenance-vindicated
+  chapter: Motives to Press the Duty of the Minister’s Maintenance, with an Answer to Other Objections
+  anchor: chapter-03-h1
+  topics: [church, preaching]
+  scripture: ['1 Timothy 5:17']
+  words: 22
+  status: candidate
+  featured: false
+  background: {dark: forest-27.jpg, light: light-38.jpg, solid: teal}
+  added: '2026-12-07'
+  tone: solid
+- id: keach-man-at-best-but-worm
+  text: Man at best is but a worm, he is but a poor dark-sighted creature, we (saith the apostle) know but in part.
+  author: benjamin-keach
+  book: the-gospel-ministers-maintenance-vindicated
+  chapter: The Great and Weighty Work of a True Gospel Minister Opened
+  anchor: chapter-04-h1
+  topics: [humility]
+  scripture: ['1 Corinthians 13:9']
+  words: 22
+  status: candidate
+  featured: false
+  background: {dark: road-04.jpg, light: light-42.jpg, solid: rust}
+  added: '2026-12-07'
+  tone: dark
+- id: keach-man-at-best-with-all
+  text: Man at best with all his accomplishments, is attended with weakness, and carries about with him, a body of sin and death.
+  author: benjamin-keach
+  book: the-gospel-ministers-maintenance-vindicated
+  chapter: The Great and Weighty Work of a True Gospel Minister Opened
+  anchor: chapter-04-h1
+  topics: [sin, humility]
+  scripture: ['Romans 7:24']
+  words: 22
+  status: candidate
+  featured: false
+  background: {dark: storm-20.jpg, light: light-43.jpg, solid: evergreen}
+  added: '2026-12-07'
+  tone: solid
+- id: keach-man-at-best-subject-to
+  text: Man at best is subject to great discouragements, and liable to many grievous temptations.
+  author: benjamin-keach
+  book: the-gospel-ministers-maintenance-vindicated
+  chapter: The Great and Weighty Work of a True Gospel Minister Opened
+  anchor: chapter-04-h1
+  topics: [temptation, affliction]
+  scripture: []
+  words: 14
+  status: candidate
+  featured: false
+  background: {dark: storm-18.jpg, light: light-45.jpg, solid: burgundy}
+  added: '2026-12-07'
+  tone: dark

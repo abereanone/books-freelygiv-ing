@@ -1,0 +1,115 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: sibbes-men-may-speak-comfort-but
+  text: Men may speak comfort, but it is Christs Spirit that can only comfort.
+  author: richard-sibbes
+  book: the-bruised-reed
+  chapter: To the Christian Reader
+  anchor: to-the-reader-h1
+  topics: [holy-spirit, affliction]
+  scripture: ['2 Corinthians 1:4']
+  words: 13
+  status: candidate
+  featured: false
+  background: {dark: sky-16.jpg, light: light-29.jpg, solid: burgundy}
+  added: '2026-12-07'
+  tone: dark
+- id: sibbes-never-fear-to-go-to
+  text: Never fear to go to God since we have such a Mediator with him, that is not only our friend, but our brother and husband.
+  author: richard-sibbes
+  book: the-bruised-reed
+  chapter: Christ Will Not Break the Bruised Reed
+  anchor: ch02-christ-will-not-break-the-bruised-reed-h1
+  topics: [christ, prayer]
+  scripture: ['Hebrews 4:15']
+  words: 25
+  status: candidate
+  featured: false
+  background: {dark: sky-48.jpg, light: light-30.jpg, solid: navy}
+  added: '2026-12-07'
+  tone: light
+- id: sibbes-grace-will-never-join-with
+  text: Grace will never join with sin, no more than fire with water.
+  author: richard-sibbes
+  book: the-bruised-reed
+  chapter: Examine Whether We Be Such as Christ Will Not Quench
+  anchor: ch06-examine-whether-we-be-such-h1
+  topics: [grace, sin]
+  scripture: ['Romans 6:2']
+  words: 12
+  status: candidate
+  featured: false
+  background: {dark: sky-17.jpg, light: light-31.jpg, solid: violet}
+  added: '2026-12-07'
+  tone: light
+- id: sibbes-god-can-pick-sense-out
+  text: GOD can pick sense out of a confused prayer.
+  author: richard-sibbes
+  book: the-bruised-reed
+  chapter: We Are Encouraged to Set upon Duties Notwithstanding Our Weaknesses
+  anchor: ch08-encouraged-to-set-upon-duties-h1
+  topics: [prayer]
+  scripture: ['Romans 8:26']
+  words: 9
+  status: candidate
+  featured: false
+  background: {dark: forest-13.jpg, light: light-39.jpg, solid: teal}
+  added: '2026-12-07'
+  tone: solid
+- id: sibbes-mercy-part-churches-jointure-christ
+  text: Mercy is a part of the churches jointure, Christ marries her in mercy.
+  author: richard-sibbes
+  book: the-bruised-reed
+  chapter: A Case About Indisposition to Duty Resolved
+  anchor: ch09-a-case-about-indisposition-to-duty-h1
+  topics: [mercy, church]
+  scripture: ['Hosea 2:19']
+  words: 13
+  status: candidate
+  featured: false
+  background: {dark: sky-49.jpg, light: light-34.jpg, solid: rust}
+  added: '2026-12-07'
+  tone: light
+- id: sibbes-present-trouble-in-conflict-against
+  text: 'The present trouble in conflict against a sin, is not so much as that disquiet which any corruption favored will bring upon us afterwards: True peace is in conquering, not in yielding.'
+  author: richard-sibbes
+  book: the-bruised-reed
+  chapter: Reproof of Such as Sin Against This Merciful Disposition in Christ
+  anchor: ch11-reproof-of-such-as-sin-against-this-mercy-h1
+  topics: [mortification, peace]
+  scripture: []
+  words: 32
+  status: candidate
+  featured: false
+  background: {dark: storm-11.jpg, light: light-36.jpg, solid: evergreen}
+  added: '2026-12-07'
+  tone: dark
+- id: sibbes-our-disposition-must-be-changed
+  text: Our disposition must be changed, we must be new creatures; They seek for heaven in hell, that seek for spiritual love in an unchanged heart.
+  author: richard-sibbes
+  book: the-bruised-reed
+  chapter: Christ Is So Mild That Yet He Will Rule
+  anchor: ch13-christ-is-so-mild-that-yet-he-will-rule-h1
+  topics: [conversion, heart]
+  scripture: ['2 Corinthians 5:17']
+  words: 25
+  status: candidate
+  featured: false
+  background: {dark: sky-19.jpg, light: light-35.jpg, solid: burgundy}
+  added: '2026-12-07'
+  tone: solid
+- id: sibbes-keep-grace-in-exercise-it
+  text: 'Keep grace in exercise: it is not sleepy habits, but grace in exercise that preserveth us.'
+  author: richard-sibbes
+  book: the-bruised-reed
+  chapter: Christ’s Government Is Victorious
+  anchor: ch15-christs-government-is-victorious-h1
+  topics: [grace, holiness]
+  scripture: []
+  words: 16
+  status: candidate
+  featured: false
+  background: {dark: sky-18.jpg, light: light-37.jpg, solid: navy}
+  added: '2026-12-07'
+  tone: light

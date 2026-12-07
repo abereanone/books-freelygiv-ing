@@ -1,0 +1,101 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: bunyan-christ-head-just-they-are
+  text: Christ is the head of the just, and they are the members of his body; and because of this union, therefore the just must arise.
+  author: john-bunyan
+  book: the-resurrection-of-the-dead
+  chapter: The Truth of the Resurrection of the Just
+  anchor: ch02-the-truth-of-the-resurrection-h1
+  topics: [christ, hope]
+  scripture: ['1 Corinthians 15:20']
+  words: 25
+  status: candidate
+  featured: false
+  background: {dark: sky-24.jpg, light: light-46.jpg, solid: navy}
+  added: '2026-12-07'
+  tone: light
+- id: bunyan-man-by-creation-was-made
+  text: Man by creation was made upright, and sinless; but man by sin, hath made himself crooked and sinful.
+  author: john-bunyan
+  book: the-resurrection-of-the-dead
+  chapter: The Book of the Creatures
+  anchor: ch08-the-book-of-the-creatures-h1
+  topics: [sin]
+  scripture: ['Ecclesiastes 7:29']
+  words: 18
+  status: candidate
+  featured: false
+  background: {dark: storm-13.jpg, light: light-48.jpg, solid: violet}
+  added: '2026-12-07'
+  tone: solid
+- id: bunyan-conscience-terrible-accuser-it-will
+  text: Conscience is a terrible accuser, it will hold pace with the witness of God, as to the truth of evidence, to a hair’s breadth.
+  author: john-bunyan
+  book: the-resurrection-of-the-dead
+  chapter: The Witnesses
+  anchor: ch11-the-witnesses-h1
+  topics: [conscience]
+  scripture: ['Romans 2:15']
+  words: 24
+  status: candidate
+  featured: false
+  background: {dark: road-01.jpg, light: light-49.jpg, solid: teal}
+  added: '2026-12-07'
+  tone: dark
+- id: bunyan-men-think-that-because-they
+  text: 'Men think, that because they can sin with delight: that therefore God can let them escape without punishment.'
+  author: john-bunyan
+  book: the-resurrection-of-the-dead
+  chapter: The Witnesses
+  anchor: ch11-the-witnesses-h1
+  topics: [sin, hypocrisy]
+  scripture: ['Galatians 6:7']
+  words: 18
+  status: candidate
+  featured: false
+  background: {dark: storm-14.jpg, light: light-50.jpg, solid: rust}
+  added: '2026-12-07'
+  tone: solid
+- id: bunyan-though-time-in-which-men
+  text: Though the time in which men commit sin, is short, yet the time of God’s punishing of them for their sin, is long.
+  author: john-bunyan
+  book: the-resurrection-of-the-dead
+  chapter: The Sentence
+  anchor: ch13-the-sentence-h1
+  topics: [sin]
+  scripture: ['Matthew 25:46']
+  words: 23
+  status: candidate
+  featured: false
+  background: {dark: storm-12.jpg, light: light-51.jpg, solid: evergreen}
+  added: '2026-12-07'
+  tone: dark
+- id: bunyan-righteous-now-shall-never-fear
+  text: 'The righteous now shall never fear death, the devil, and hell more: and the wicked shall never hope of life.'
+  author: john-bunyan
+  book: the-resurrection-of-the-dead
+  chapter: The Final Conclusion of the Whole World
+  anchor: ch14-the-final-conclusion-h1
+  topics: [heaven, death]
+  scripture: ['Revelation 21:4']
+  words: 20
+  status: candidate
+  featured: false
+  background: {dark: sky-21.jpg, light: light-52.jpg, solid: burgundy}
+  added: '2026-12-07'
+  tone: light
+- id: bunyan-when-godly-think-hell-it
+  text: When the godly think of hell, it will increase their comfort; but when the wicked think of heaven, it will twinge them like a serpent.
+  author: john-bunyan
+  book: the-resurrection-of-the-dead
+  chapter: The Final Conclusion of the Whole World
+  anchor: ch14-the-final-conclusion-h1
+  topics: [heaven, fear]
+  scripture: []
+  words: 25
+  status: candidate
+  featured: false
+  background: {dark: sky-46.jpg, light: light-27.jpg, solid: navy}
+  added: '2026-12-07'
+  tone: light

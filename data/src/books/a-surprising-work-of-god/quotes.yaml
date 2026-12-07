@@ -1,0 +1,101 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: edwards-town-seemed-to-be-full
+  text: 'The town seemed to be full of the presence of God: it never was so full of love, nor so full of joy; and yet so full of distress, as it was then.'
+  author: jonathan-edwards
+  book: a-surprising-work-of-god
+  chapter: A Faithful Narrative of the Surprising Work of God
+  anchor: p1-narrative-h1
+  topics: [joy, conversion]
+  scripture: []
+  words: 33
+  status: candidate
+  featured: false
+  background: {dark: sky-36.jpg, light: light-44.jpg, solid: evergreen}
+  added: '2026-12-07'
+  tone: light
+- id: edwards-we-are-to-consider-that
+  text: We are to consider that the end for which God pours out his Spirit, is to make men holy, and not to make them politicians.
+  author: jonathan-edwards
+  book: a-surprising-work-of-god
+  chapter: What Are Not Evidences That a Work Is Not From the Spirit of God
+  anchor: p2-sermon-h1
+  topics: [holy-spirit, holiness]
+  scripture: []
+  words: 25
+  status: candidate
+  featured: false
+  background: {dark: sky-14.jpg, light: light-33.jpg, solid: burgundy}
+  added: '2026-12-07'
+  tone: solid
+- id: edwards-whatever-spirit-removes-our-darkness
+  text: Whatever Spirit removes our darkness, and brings us to the light; undeceives us, and convinces us of the truth; does us a kindness.
+  author: jonathan-edwards
+  book: a-surprising-work-of-god
+  chapter: The Sure, Distinguishing Marks of a Work of the Spirit of God
+  anchor: p2-sermon-h1
+  topics: [holy-spirit, truthfulness]
+  scripture: ['John 16:13']
+  words: 23
+  status: candidate
+  featured: false
+  background: {dark: sky-39.jpg, light: light-47.jpg, solid: navy}
+  added: '2026-12-07'
+  tone: dark
+- id: edwards-love-that-appeared-in-that
+  text: The love that appeared in that Lamb of God, was not only a love to friends, but to enemies, and a love attended with a meek and humble Spirit.
+  author: jonathan-edwards
+  book: a-surprising-work-of-god
+  chapter: The Sure, Distinguishing Marks of a Work of the Spirit of God
+  anchor: p2-sermon-h1
+  topics: [love, christ]
+  scripture: ['Romans 5:8']
+  words: 29
+  status: candidate
+  featured: false
+  background: {dark: forest-25.jpg, light: light-27.jpg, solid: violet}
+  added: '2026-12-07'
+  tone: solid
+- id: edwards-fruits-earth-are-first-green
+  text: The fruits of the earth are first green, before they are ripe, and come to their proper perfection gradually; and so Christ tells us, is the kingdom of God.
+  author: jonathan-edwards
+  book: a-surprising-work-of-god
+  chapter: The Application
+  anchor: p2-sermon-h1
+  topics: [grace, patience]
+  scripture: ['Mark 4:28']
+  words: 29
+  status: candidate
+  featured: false
+  background: {dark: sky-56.jpg, light: light-40.jpg, solid: teal}
+  added: '2026-12-07'
+  tone: light
+- id: edwards-when-god-sends-forth-his
+  text: When God sends forth his word it shall not return to him void; much less his Spirit.
+  author: jonathan-edwards
+  book: a-surprising-work-of-god
+  chapter: The Application
+  anchor: p2-sermon-h1
+  topics: [scripture, holy-spirit]
+  scripture: ['Isaiah 55:11']
+  words: 17
+  status: candidate
+  featured: false
+  background: {dark: sky-15.jpg, light: light-32.jpg, solid: rust}
+  added: '2026-12-07'
+  tone: dark
+- id: edwards-humility-self-diffidence-entire-dependance
+  text: Humility and self-diffidence, and an entire dependance on our Lord Jesus Christ, will be our best defense.
+  author: jonathan-edwards
+  book: a-surprising-work-of-god
+  chapter: The Application
+  anchor: p2-sermon-h1
+  topics: [humility, christ]
+  scripture: []
+  words: 17
+  status: candidate
+  featured: false
+  background: {dark: road-05.jpg, light: light-28.jpg, solid: evergreen}
+  added: '2026-12-07'
+  tone: solid
