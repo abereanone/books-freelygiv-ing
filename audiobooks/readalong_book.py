@@ -28,6 +28,7 @@ HEAD, HEAD_READ = ra.NUM_GOLD, ra.DIM_GOLD     # subheadings
 END_SECS = 5.0                                 # the closing card, silent (the narrator differs from book to book)
 CH_TAIL = 2.0    # quiet on a chapter's last page after the reading ends (Michael, 2026-12-06: pauses between chapters)
 CH_HEAD = 2.0    # and the next chapter's title card held this much longer before its reading starts
+SECTION_SECS = 4.0   # a section's opening page from the PDF, quiet, before its first chapter (Michael, 2026-12-07)
 
 
 def pic_size(pic: Image.Image) -> tuple:
@@ -98,6 +99,20 @@ def title_card(pic: Image.Image, out: Path, book: str, author: str, chapter: str
         y += 30
         d.line((x + 4, y, x + 124, y), fill=art.GOLD, width=3)
         d.text((x + 2, y + 30), line, font=ImageFont.truetype(art.SERIF_I, 40), fill=art.CREAM)
+    img.save(out, "PNG", compress_level=1)
+    return out
+
+
+def section_card(page: Image.Image, out: Path) -> Path:
+    """A section's opening page, whole, centred on the dark background."""
+    img = Image.new("RGB", (W, H), art.NIGHT)
+    s = H * 0.9 / page.height
+    pw, ph = int(page.width * s), int(page.height * s)
+    px, py = (W - pw) // 2, (H - ph) // 2
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).rectangle((px + 10, py + 14, px + pw + 10, py + ph + 14), fill=150)
+    img.paste(Image.new("RGB", (W, H), (0, 0, 0)), (0, 0), sh.filter(ImageFilter.GaussianBlur(18)))
+    img.paste(page.resize((pw, ph), Image.LANCZOS), (px, py))
     img.save(out, "PNG", compress_level=1)
     return out
 
@@ -282,6 +297,13 @@ def build(slug: str, chs: list, mp4: Path, desc: Path = None, srt: Path = None, 
     for c in chs:
         pic = Image.open(pictures[c["n"]]).convert("RGB") if pictures and c["n"] in pictures else cover
         s, length, q, pad = chapter(slug, c, pic, work / f"{c['n']:03d}", book, author, single, numbered)
+        sec = (pictures or {}).get("sections", {}).get(c["n"])
+        if sec and pad:   # the section's page first, quiet; everything after it moves along
+            card = section_card(Image.open(sec).convert("RGB"), work / f"{c['n']:03d}" / "section.png")
+            s.insert(0, (card, SECTION_SECS, f"section-{c['n']}"))
+            q = [(a + SECTION_SECS, b + SECTION_SECS, txt) for a, b, txt in q]
+            pad += SECTION_SECS
+            length += SECTION_SECS
         if not shots:
             s[0] = (s[0][0], s[0][1] + ra.LEAD_IN, s[0][2])
         shots += s

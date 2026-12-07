@@ -24,6 +24,7 @@ voices:
   cast-woman-young:   {id: riFoQdNtubyfuCBrCJzY, model: eleven_v3, stability: 0.0}   # Ruth, Mary
   cast-amos:          {id: 0QufWS6ppHzLovG1rtsk, model: eleven_v3, stability: 0.0}   # Amos only
   cast-hosea:         {id: AcPvK5BtIM2AcoQCTSQk, model: eleven_v3, stability: 0.0}   # Hosea only
+  cast-mocker:        {id: 7HSeWY3fLesK0dUxKHQ4, model: eleven_v3, stability: 0.0}   # a single mocker/scoffer (Psalms); take 1, Michael 2026-12-07
   cast-boaz:          {id: jAcNqC27p80fT5SdApne, model: eleven_v3, stability: 0.0}   # Boaz only
   cast-esther:        {id: jevDhTt21QtN3jeVDV04, model: eleven_v3, stability: 0.0}   # Esther only
   cast-mordecai:      {id: fQch6akVBasXH2o88iLs, model: eleven_v3, stability: 0.0}   # Mordecai only

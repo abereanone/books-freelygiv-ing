@@ -153,6 +153,20 @@ CAST = {
               "Their laws are different from everyone else's, and they do not obey the king's laws. If it pleases the "
               "king, let a decree be issued to destroy them. Queen Esther invited no one but me to join the king at the "
               "banquet. Yet none of this satisfies me as long as I see Mordecai the Jew sitting at the king's gate."),
+    # Psalms (Michael 2026-12-07): one sneering voice for a single mocker (the wicked man, the fool, the enemy, Doeg),
+    # and David for the psalmist's own quoted words.
+    "mocker": ("A scornful, arrogant man in his thirties with a sneering, mocking voice and a crisp English accent. "
+               "Smug and contemptuous, a cold half-laugh under the words, sure that no one will ever call him to "
+               "account. Not a cartoon villain: quiet, cutting scorn." + STUDIO,
+               "I will not be moved; from age to age I am free of distress. God has forgotten; He hides His face and "
+               "never sees. You will never call me to account. There is no God. I have overcome him. David has gone "
+               "to the house of Ahimelech. Where is your God now? Let the LORD deliver him, since He delights in him."),
+    "david": ("King David in his prime, a man in his forties with a warm, earnest, expressive baritone and a light "
+              "British accent. A shepherd-poet and a king: tender in sorrow, bold in praise, plain-spoken and sincere, "
+              "never theatrical." + STUDIO,
+              "O LORD, deliver my soul! I am greatly afflicted. Why have You forgotten me? Why must I walk in sorrow "
+              "because of the enemy's oppression? You are my refuge and my fortress, my God, in whom I trust. My foot "
+              "is slipping. O my God, do not take me in the midst of my days! Your years go on through all generations."),
     "crowd-women": ("A group of several village women speaking together in unison, many women's voices at once, "
                     "warm and joyful, some young and some older, as a chorus." + STUDIO,
                     "Can this be Naomi? Blessed be Yahweh, who has not left you this day without a kinsman-redeemer. "

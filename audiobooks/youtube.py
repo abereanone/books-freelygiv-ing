@@ -99,7 +99,8 @@ def captions(chapters: list, timeline: dict, segs: dict) -> list:
 
 
 def pdf_pictures(slug: str, chapters: list, yt: Path) -> dict:
-    """{chapter n: PNG} for books whose books/SLUG.yaml says `youtube: {pictures: pdf}`.
+    """{chapter n: PNG} for books whose books/SLUG.yaml says `youtube: {pictures: pdf}`, plus
+    "sections": {chapter n: PNG} for chapters that open a section.
     Each chapter gets the illustrated page that follows the page where its title is printed
     (within two pages): the illustration with whatever is printed around it (a memory verse),
     cropped to the content. Chapters without one keep the cover."""
@@ -123,6 +124,13 @@ def pdf_pictures(slug: str, chapters: list, yt: Path) -> dict:
         pic = next((j for j in range(at + 1, min(at + 3, len(doc))) if doc[j].get_images()), None)
         if pic is None:
             continue
+        # a section's opening page (its name and the titles in it, over a picture) just before the
+        # chapter's own page: held a few seconds before the chapter's title card (Michael, 2026-12-07)
+        if at > 0 and doc[at - 1].get_images() and title in texts[at - 1]:
+            png = yt / "_cards" / f"section-{c['n']:04d}.png"
+            png.parent.mkdir(parents=True, exist_ok=True)
+            doc[at - 1].get_pixmap(dpi=220).save(png)
+            out.setdefault("sections", {})[c["n"]] = png
         page = doc[pic]
         rects = [page.get_image_bbox(img) for img in page.get_images(full=True)]
         rects += [fitz.Rect(b[:4]) for b in page.get_text("blocks") if b[4].strip() and not b[4].strip().isdigit()]

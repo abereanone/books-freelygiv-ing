@@ -36,6 +36,7 @@ ROLES = {
     "man-old": "an old man, an elder, a captain or master", "woman-young": "a young woman or girl",
     "woman-older": "a mature or old woman", "ruler": "a male king, ruler, governor, Pharaoh, high priest or official (a queen is a woman role)",
     "crowd": "a group speaking together: sailors, people, crowds, Pharisees as a body, elders, multitudes",
+    "mocker": "a single scoffer, fool or wicked man speaking in scorn (\"There is no God\", \"Aha, aha!\")",
     "crowd-women": "a group of women speaking together: the women of a town, daughters, two women at once",
     # Main characters with a voice of their own (Michael 2026-12-04)
     "amos": "Amos the prophet", "hosea": "Hosea the prophet", "boaz": "Boaz", "esther": "Queen Esther",
