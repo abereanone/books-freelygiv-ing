@@ -264,11 +264,13 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
           if (textFor !== i) return;
           document.getElementById('ab-text-title').textContent = items[i].dataset.title;
           const p = document.createElement('p');
+          const head = document.createElement('p'); head.className = 'fst-italic mb-2';   // a psalm's heading is verse 0
           vs.forEach(([n, t]) => {
+            if (n === 0) { head.textContent = t; return; }
             const sup = document.createElement('sup'); sup.textContent = n;
             p.append(sup, t + ' ');
           });
-          document.getElementById('ab-text-body').replaceChildren(p);
+          document.getElementById('ab-text-body').replaceChildren(...(head.textContent ? [head] : []), p);
           textOk = true;
           textBox.hidden = shown !== null && bookOf(i) !== shown;
         }).catch(() => { if (textFor === i) textBox.hidden = true; });

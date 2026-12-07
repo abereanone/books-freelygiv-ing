@@ -1,6 +1,8 @@
 // /audio/<bible slug>/text/<code>-<nnn>.json: one Bible chapter's verses ([[verse, text], ...]),
 // fetched by the player when that chapter is loaded, so the page shows what is being read.
 // Same modified BSB the audio was read from (public/bible/bible-tooltips-verses.json, synced from confession).
+// A psalm's heading ("A Psalm of David ...") is read aloud before verse 1, so it comes first as verse 0
+// (data/bible/chapter-titles.json, taken from confession's shared/data/bsb.json, 2026-12-06).
 import fs from 'node:fs';
 import path from 'node:path';
 import { getAudiobooks } from '../../../../lib/data.js';
@@ -30,6 +32,8 @@ export function getStaticPaths() {
 
 export function GET({ params }: { params: { ch: string } }) {
   const [, code, n] = params.ch.match(/^([a-z0-9]+)-(\d{3})$/)!;
-  const out = chapters().get(`${code} ${+n}`) ?? [];
+  const titles = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'bible', 'chapter-titles.json'), 'utf-8'));
+  const title = titles[`${code} ${+n}`];
+  const out = [...(title ? [[0, title]] : []), ...(chapters().get(`${code} ${+n}`) ?? [])];
   return new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json' } });
 }
