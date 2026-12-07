@@ -6,9 +6,9 @@ publishing a release to see what the site took, and anything to fix in the next 
 Nothing in it needs a change on the site's side: fix things in the release and publish a new
 one, and the next sync picks it up.
 
-- Last sync: 2026-12-02
-- Release: 2026.11.27
-- Editions in the release: 47; on the site: 47; hidden: 0; not imported or not updated: 0
+- Last sync: 2026-12-07
+- Release: 2026.12.05
+- Editions in the release: 62; on the site: 47; hidden: 15; not imported or not updated: 0
 
 ## Editions
 
@@ -16,29 +16,44 @@ one, and the next sync picks it up.
 | --- | --- | --- | --- |
 | the-1689-baptist-confession-of-faith | v2 | on the site | https://books.freely.giving/books/courtney-hicks/the-1689-baptist-confession-of-faith/ |
 | the-anatomy-of-simon-magus | v7 | on the site | https://books.freely.giving/books/anonymous/the-anatomy-of-simon-magus/ |
+| the-gospel-ministers-maintenance-vindicated | v1 | imported, hidden until the site owner finishes it |  |
+| the-gospel-ministers-maintenance-vindicated-modern | v1 | imported, hidden until the site owner finishes it |  |
 | all-of-grace | v17 | on the site | https://books.freely.giving/books/charles-spurgeon/all-of-grace/ |
 | all-of-grace-modern | v2 | on the site | https://books.freely.giving/books/charles-spurgeon/all-of-grace-modern/ |
 | grace-abounding | v3 | on the site | https://books.freely.giving/books/john-bunyan/grace-abounding/ |
 | grace-abounding-modern | v2 | on the site | https://books.freely.giving/books/john-bunyan/grace-abounding-modern/ |
 | the-pilgrims-progress | v17 | on the site | https://books.freely.giving/books/john-bunyan/the-pilgrims-progress/ |
 | the-pilgrims-progress-modern | v1 | on the site | https://books.freely.giving/books/john-bunyan/the-pilgrims-progress-modern/ |
-| institutes-of-the-christian-religion-volume-1 | v1.1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-1/ |
-| institutes-of-the-christian-religion-volume-2 | v1.1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-2/ |
-| institutes-of-the-christian-religion-volume-3 | v1.1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-3/ |
-| institutes-of-the-christian-religion-volume-4 | v1.1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-4/ |
-| institutes-of-the-christian-religion-volume-5 | v1.1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-5/ |
-| institutes-of-the-christian-religion-volume-6 | v1.1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-6/ |
+| the-resurrection-of-the-dead | v1.1 | imported, hidden until the site owner finishes it |  |
+| the-resurrection-of-the-dead-modern | v1 | imported, hidden until the site owner finishes it |  |
+| institutes-of-the-christian-religion-volume-1 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-1/ |
+| institutes-of-the-christian-religion-volume-2 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-2/ |
+| institutes-of-the-christian-religion-volume-3 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-3/ |
+| institutes-of-the-christian-religion-volume-4 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-4/ |
+| institutes-of-the-christian-religion-volume-5 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-5/ |
+| institutes-of-the-christian-religion-volume-6 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-6/ |
+| institutes-of-the-christian-religion-modern-volume-1 | v1 | imported, hidden until the site owner finishes it |  |
+| institutes-of-the-christian-religion-modern-volume-2 | v1 | imported, hidden until the site owner finishes it |  |
+| institutes-of-the-christian-religion-modern-volume-3 | v1 | imported, hidden until the site owner finishes it |  |
+| institutes-of-the-christian-religion-modern-volume-4 | v1 | imported, hidden until the site owner finishes it |  |
+| institutes-of-the-christian-religion-modern-volume-5 | v1 | imported, hidden until the site owner finishes it |  |
+| institutes-of-the-christian-religion-modern-volume-6 | v1 | imported, hidden until the site owner finishes it |  |
 | indwelling-sin | v3 | on the site | https://books.freely.giving/books/john-owen/indwelling-sin/ |
 | indwelling-sin-modern | v1 | on the site | https://books.freely.giving/books/john-owen/indwelling-sin-modern/ |
 | of-temptation | v3 | on the site | https://books.freely.giving/books/john-owen/of-temptation/ |
 | of-temptation-modern | v1 | on the site | https://books.freely.giving/books/john-owen/of-temptation-modern/ |
-| the-death-of-death | v3 | on the site | https://books.freely.giving/books/john-owen/the-death-of-death/ |
+| the-death-of-death | v3.1 | on the site | https://books.freely.giving/books/john-owen/the-death-of-death/ |
+| the-death-of-death-modern | v1 | imported, hidden until the site owner finishes it |  |
 | the-mortification-of-sin | v4 | on the site | https://books.freely.giving/books/john-owen/the-mortification-of-sin/ |
 | the-mortification-of-sin-modern | v1 | on the site | https://books.freely.giving/books/john-owen/the-mortification-of-sin-modern/ |
+| a-surprising-work-of-god | v1.1 | imported, hidden until the site owner finishes it |  |
+| a-surprising-work-of-god-modern | v1 | imported, hidden until the site owner finishes it |  |
 | religious-affections | v1 | on the site | https://books.freely.giving/books/jonathan-edwards/religious-affections/ |
 | religious-affections-modern | v2 | on the site | https://books.freely.giving/books/jonathan-edwards/religious-affections-modern/ |
 | sinners-in-the-hands-of-an-angry-god | v10 | on the site | https://books.freely.giving/books/jonathan-edwards/sinners-in-the-hands-of-an-angry-god/ |
 | sinners-in-the-hands-of-an-angry-god-modern | v2 | on the site | https://books.freely.giving/books/jonathan-edwards/sinners-in-the-hands-of-an-angry-god-modern/ |
+| the-bruised-reed | v2 | imported, hidden until the site owner finishes it |  |
+| the-bruised-reed-modern | v1 | imported, hidden until the site owner finishes it |  |
 | the-glorious-feast-of-the-gospel | v16 | on the site | https://books.freely.giving/books/richard-sibbes/the-glorious-feast-of-the-gospel/ |
 | the-glorious-feast-of-the-gospel-modern | v1 | on the site | https://books.freely.giving/books/richard-sibbes/the-glorious-feast-of-the-gospel-modern/ |
 | the-crook-in-the-lot | v3 | on the site | https://books.freely.giving/books/thomas-boston/the-crook-in-the-lot/ |

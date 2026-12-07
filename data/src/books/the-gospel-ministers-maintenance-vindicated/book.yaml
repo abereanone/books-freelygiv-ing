@@ -1,0 +1,48 @@
+- title: The Gospel Minister’s Maintenance Vindicated
+  sortTitle: Gospel Minister’s Maintenance Vindicated
+  hidden: true
+  credits:
+    - name: Benjamin Keach
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1681
+  addedDate: 2026-12-07
+  pages: 72
+  tags:
+    - classic
+  description: "Should churches support their ministers? Benjamin Keach answers from Scripture: Christ settled a regular, called ministry, and those who preach the gospel should live of the gospel. He answers every objection, and ends on the great and weighty work of a true gospel minister."
+  license: CC0
+  path: /static/books/the-gospel-ministers-maintenance-vindicated
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-gospel-ministers-maintenance-vindicated
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-gospel-ministers-maintenance-vindicated/the-gospel-ministers-maintenance-vindicated.html
+    - type: whatsNew
+      label: What's New?
+      sources:
+        - name: Compare
+          url: /static/books/the-gospel-ministers-maintenance-vindicated/the-gospel-ministers-maintenance-vindicated-whats-new.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-gospel-ministers-maintenance-vindicated/the-gospel-ministers-maintenance-vindicated.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-gospel-ministers-maintenance-vindicated/the-gospel-ministers-maintenance-vindicated.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-gospel-ministers-maintenance-vindicated/print-ready.zip

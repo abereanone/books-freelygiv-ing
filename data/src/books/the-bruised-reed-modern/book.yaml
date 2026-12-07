@@ -1,0 +1,43 @@
+- title: The Bruised Reed and Smoking Flax (Modern English)
+  sortTitle: Bruised Reed and Smoking Flax (Modern English)
+  hidden: true
+  credits:
+    - person: richard-sibbes
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1630
+  addedDate: 2026-12-07
+  pages: 154
+  tags:
+    - modernized
+  description: Sibbes's sermons on Matthew 12:20, "A bruised reed shall he not break, and smoking flax shall he not quench," written for weaker Christians. He shows why Christ bruises before he heals, how tenderly he deals with the smallest spark of grace mingled with corruption, how weak believers may know and keep that spark, and why Christ's gentle rule in the heart is sure to prevail until he sends forth judgment into victory.
+  license: CC0
+  path: /static/books/the-bruised-reed-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-bruised-reed
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-bruised-reed-modern/the-bruised-reed-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-bruised-reed-modern/the-bruised-reed-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-bruised-reed-modern/the-bruised-reed-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-bruised-reed-modern/print-ready.zip

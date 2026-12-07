@@ -1,0 +1,43 @@
+- title: A Surprising Work of God (Modern English)
+  sortTitle: Surprising Work of God (Modern English)
+  hidden: true
+  credits:
+    - person: jonathan-edwards
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1743
+  addedDate: 2026-12-07
+  pages: 231
+  tags:
+    - modernized
+  description: "Three of Jonathan Edwards's writings on the revival in New England, in the order he wrote them: A Faithful Narrative of the Surprising Work of God in Northampton (1736), The Distinguishing Marks of a Work of the Spirit of God (1741), and his letter to Thomas Prince on the revival at Northampton from 1740 to 1742 (1743)."
+  license: CC0
+  path: /static/books/a-surprising-work-of-god-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: a-surprising-work-of-god
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/a-surprising-work-of-god-modern/a-surprising-work-of-god-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/a-surprising-work-of-god-modern/a-surprising-work-of-god-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/a-surprising-work-of-god-modern/a-surprising-work-of-god-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/a-surprising-work-of-god-modern/print-ready.zip

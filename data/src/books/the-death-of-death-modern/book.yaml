@@ -1,0 +1,43 @@
+- title: The Death of Death in the Death of Christ (Modern English)
+  sortTitle: Death of Death in the Death of Christ (Modern English)
+  hidden: true
+  credits:
+    - person: john-owen
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1648
+  addedDate: 2026-12-07
+  pages: 476
+  tags:
+    - modernized
+  description: Owen's long argument that Christ's death did not merely make salvation possible but actually secured the redemption and reconciliation of those for whom he died.
+  license: CC0
+  path: /static/books/the-death-of-death-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-death-of-death
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-death-of-death-modern/the-death-of-death-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-death-of-death-modern/the-death-of-death-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-death-of-death-modern/the-death-of-death-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-death-of-death-modern/print-ready.zip

@@ -1,0 +1,45 @@
+- title: Institutes of the Christian Religion (Modern English), Volume VI
+  sortTitle: Institutes of the Christian Religion (Modern English), Volume VI
+  hidden: true
+  credits:
+    - person: john-calvin
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1559
+  addedDate: 2026-12-07
+  pages: 241
+  tags:
+    - modernized
+  description: "John Calvin's Institutes of the Christian Religion in modern English: Henry Beveridge's translation brought into today's words and corrected against Calvin's 1559 Latin, in six volumes."
+  license: CC0
+  path: /static/books/institutes-of-the-christian-religion-modern-volume-6
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: institutes-of-the-christian-religion
+  volume: 6
+  volumeLabel: Vol. VI
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/institutes-of-the-christian-religion-modern-volume-6/institutes-of-the-christian-religion-modern-volume-6.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/institutes-of-the-christian-religion-modern-volume-6/institutes-of-the-christian-religion-modern-volume-6.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/institutes-of-the-christian-religion-modern-volume-6/institutes-of-the-christian-religion-modern-volume-6.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/institutes-of-the-christian-religion-modern-volume-6/print-ready.zip

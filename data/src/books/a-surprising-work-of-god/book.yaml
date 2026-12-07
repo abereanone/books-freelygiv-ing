@@ -1,0 +1,48 @@
+- title: A Surprising Work of God
+  sortTitle: Surprising Work of God
+  hidden: true
+  credits:
+    - person: jonathan-edwards
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1743
+  addedDate: 2026-12-07
+  pages: 232
+  tags:
+    - classic
+  description: "Three of Jonathan Edwards's writings on the revival in New England, in the order he wrote them: A Faithful Narrative of the Surprising Work of God in Northampton (1736), The Distinguishing Marks of a Work of the Spirit of God (1741), and his letter to Thomas Prince on the revival at Northampton from 1740 to 1742 (1743)."
+  license: CC0
+  path: /static/books/a-surprising-work-of-god
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: a-surprising-work-of-god
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/a-surprising-work-of-god/a-surprising-work-of-god.html
+    - type: whatsNew
+      label: What's New?
+      sources:
+        - name: Compare
+          url: /static/books/a-surprising-work-of-god/a-surprising-work-of-god-whats-new.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/a-surprising-work-of-god/a-surprising-work-of-god.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/a-surprising-work-of-god/a-surprising-work-of-god.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/a-surprising-work-of-god/print-ready.zip
