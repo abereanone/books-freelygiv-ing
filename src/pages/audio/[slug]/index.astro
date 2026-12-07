@@ -287,6 +287,16 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
         if (Math.abs(audio.currentTime - last) > 5) { last = audio.currentTime; store.set({ chapter: cur, time: audio.currentTime }); remember(cur, audio.currentTime); }
       });
       audio.addEventListener('ended', () => { if (auto.checked && cur + 1 < items.length) load(cur + 1, 0, true); });
+      // Keep the screen on while a chapter plays, so it doesn't dim during read-along (iPad, 2026-12-06).
+      // The browser drops the lock when the tab is hidden; it is asked for again on return if still playing.
+      let wake = null;
+      async function holdScreen() {
+        if (!('wakeLock' in navigator) || wake || audio.paused) return;
+        try { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } catch {}
+      }
+      audio.addEventListener('play', holdScreen);
+      audio.addEventListener('pause', () => { if (wake) { wake.release(); wake = null; } });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') holdScreen(); });
       items.forEach((el, i) => {
         el.addEventListener('click', () => load(i, 0, true));
         el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(i, 0, true); } });
