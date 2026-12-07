@@ -5,14 +5,14 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32727.39,
+ "duration": 32728.32,
  "chapters": [
   {
    "n": 1,
    "title": "Ruth 1",
    "file": "rut-001.mp3",
-   "duration": 226.29,
-   "bytes": 1810949
+   "duration": 226.93,
+   "bytes": 1816173
   },
   {
    "n": 2,
@@ -25,15 +25,15 @@
    "n": 3,
    "title": "Ruth 3",
    "file": "rut-003.mp3",
-   "duration": 186.01,
-   "bytes": 1488702
+   "duration": 185.7,
+   "bytes": 1486194
   },
   {
    "n": 4,
    "title": "Ruth 4",
    "file": "rut-004.mp3",
-   "duration": 224.84,
-   "bytes": 1799455
+   "duration": 225.44,
+   "bytes": 1804261
   },
   {
    "n": 5,

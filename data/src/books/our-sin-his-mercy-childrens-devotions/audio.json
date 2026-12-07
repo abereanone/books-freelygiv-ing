@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "OurSinHisMercyChildrensDevotions.pdf",
  "engine": "elevenlabs|eleven_turbo_v2_5|nmXO1zDz1r1Tojkd4D80|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.5}",
- "duration": 1644.0,
+ "duration": 1643.16,
  "chapters": [
   {
    "n": 1,
@@ -60,8 +60,8 @@
    "n": 8,
    "title": "4. Not Listening to God’s Word",
    "file": "08-4-not-listening-to-gods-word.mp3",
-   "duration": 78.69,
-   "bytes": 630279
+   "duration": 79.16,
+   "bytes": 634041
   },
   {
    "n": 9,
@@ -88,8 +88,8 @@
    "n": 12,
    "title": "8. Being Impatient While Waiting",
    "file": "12-8-being-impatient-while-waiting.mp3",
-   "duration": 99.59,
-   "bytes": 797433
+   "duration": 99.21,
+   "bytes": 794507
   },
   {
    "n": 13,
@@ -109,8 +109,8 @@
    "n": 15,
    "title": "11. Being Unkind to Brothers and Sisters",
    "file": "15-11-being-unkind-to-brothers-and-sisters.mp3",
-   "duration": 98.33,
-   "bytes": 787410
+   "duration": 97.4,
+   "bytes": 779886
   },
   {
    "n": 16,
@@ -157,8 +157,8 @@
  ],
  "m4b": {
   "file": "our-sin-his-mercy-childrens-devotions.m4b",
-  "bytes": 12700392,
-  "duration": 1644.0
+  "bytes": 12690830,
+  "duration": 1643.2
  },
  "base": "https://files.books.freelygiv.ing/our-sin-his-mercy-childrens-devotions/audio/",
  "art": "podcast.jpg",
