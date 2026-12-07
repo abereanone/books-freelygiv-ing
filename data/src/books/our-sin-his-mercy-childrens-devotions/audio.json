@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "OurSinHisMercyChildrensDevotions.pdf",
  "engine": "elevenlabs|eleven_turbo_v2_5|nmXO1zDz1r1Tojkd4D80|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.5}",
- "duration": 1643.16,
+ "duration": 1677.98,
  "chapters": [
   {
    "n": 1,
@@ -32,8 +32,8 @@
    "n": 4,
    "title": "A Note for Children",
    "file": "04-a-note-for-children.mp3",
-   "duration": 65.6,
-   "bytes": 525536
+   "duration": 100.42,
+   "bytes": 804106
   },
   {
    "n": 5,
@@ -60,8 +60,8 @@
    "n": 8,
    "title": "4. Not Listening to God’s Word",
    "file": "08-4-not-listening-to-gods-word.mp3",
-   "duration": 79.16,
-   "bytes": 634041
+   "duration": 78.88,
+   "bytes": 631742
   },
   {
    "n": 9,
@@ -88,8 +88,8 @@
    "n": 12,
    "title": "8. Being Impatient While Waiting",
    "file": "12-8-being-impatient-while-waiting.mp3",
-   "duration": 99.21,
-   "bytes": 794507
+   "duration": 99.49,
+   "bytes": 796597
   },
   {
    "n": 13,
@@ -157,8 +157,8 @@
  ],
  "m4b": {
   "file": "our-sin-his-mercy-childrens-devotions.m4b",
-  "bytes": 12690830,
-  "duration": 1643.2
+  "bytes": 12951090,
+  "duration": 1678.0
  },
  "base": "https://files.books.freelygiv.ing/our-sin-his-mercy-childrens-devotions/audio/",
  "art": "podcast.jpg",
