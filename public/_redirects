@@ -15,3 +15,7 @@
 /books/john-calvin/institutes-of-the-christian-religion-part-1   /books/john-calvin/institutes-of-the-christian-religion-volume-1/  301
 /books/john-calvin/institutes-of-the-christian-religion-part-2/  /books/john-calvin/institutes-of-the-christian-religion-volume-3/  301
 /books/john-calvin/institutes-of-the-christian-religion-part-2   /books/john-calvin/institutes-of-the-christian-religion-volume-3/  301
+# Michael's links page, in case a phone capitalises it (2026-12-07). Only slashless forms:
+# a capitalised "/Michael/" rule could match /michael/ itself if matching ignores case.
+/Michael  /michael/  301
+/MICHAEL  /michael/  301
