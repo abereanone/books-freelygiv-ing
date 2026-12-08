@@ -26,6 +26,11 @@
       sources:
         - name: Read
           url: /static/books/morning-and-evening/morning-and-evening.html
+    - type: htmlBook
+      label: Index of Texts
+      sources:
+        - name: Index of Texts
+          url: /static/books/morning-and-evening/morning-and-evening.html#index
     - type: pdfBook
       label: PDF
       sources:
