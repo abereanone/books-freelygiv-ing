@@ -9,16 +9,25 @@ export function getStaticPaths() {
   // Quotes counted once for the whole build, not once per page.
   const quoteCount = new Map<string, number>();
   for (const q of getQuotes()) quoteCount.set(q.book, (quoteCount.get(q.book) ?? 0) + 1);
-  return getBooks().map((book: any) => ({
-    params: {
-      authorSlug: bookAuthorSlug(book),
-      bookSlug:   bookSlugFromPath(book.path),
-    },
-    props: { book, quotes: quoteCount.get(bookSlugFromPath(book.path)) ?? 0 },
-  }));
+  return getBooks().map((book: any) => {
+    const slug = bookSlugFromPath(book.path);
+    let quotes = quoteCount.get(slug) ?? 0;
+    let quotesSlug = slug;
+    // A modern wording has no quotes of its own (quotes keep the original wording):
+    // link to its classic version's, the one the Version switcher goes to.
+    if (!quotes && book.version === 'modern') {
+      const classic = book.setAxes?.find((a: any) => a.key === 'version')
+        ?.options.find((o: any) => !o.current)?.href.split('/').filter(Boolean).pop();
+      if (classic && quoteCount.get(classic)) { quotes = quoteCount.get(classic)!; quotesSlug = classic; }
+    }
+    return {
+      params: { authorSlug: bookAuthorSlug(book), bookSlug: slug },
+      props: { book, quotes, quotesSlug },
+    };
+  });
 }
 
-const { book, quotes } = Astro.props;
+const { book, quotes, quotesSlug } = Astro.props;
 const authorCredits   = bookCredits(book, 'author');
 const preparers       = bookCredits(book, 'preparer');
 const audioPreparers  = bookCredits(book, 'audioPreparer');
@@ -181,7 +190,8 @@ const views = [
 
     {quotes > 0 && (
       <div class="mt-4">
-        <a href={`/quotes/?book=${ogSlug}`} class="btn btn-quotes">Quotes from this {book.volume ? 'volume' : 'book'}</a>
+        <a href={`/quotes/?book=${quotesSlug}`} class="btn btn-quotes">Quotes from this {book.volume ? 'volume' : 'book'}</a>
+        {quotesSlug !== ogSlug && <span class="ms-2 text-body-secondary small">in the original wording</span>}
       </div>
     )}
 
