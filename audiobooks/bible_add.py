@@ -12,6 +12,7 @@ Then add the book to the confession site's list (apps/web/src/lib/bible/audio.ts
 from __future__ import annotations
 
 import argparse
+import filecmp
 import json
 import shutil
 import subprocess
@@ -41,6 +42,9 @@ def main() -> None:
     chapters.sort(key=lambda c: (ORDER.index(c["file"].split("-")[0]), c["file"]))
     for i, c in enumerate(chapters, 1):
         c["n"] = i
+    # Only chapters whose MP3 differs from the published copy go to R2 (a one-chapter fix re-sent all 150 Psalms, 2026-12-10)
+    changed = sorted(c["file"] for c in new
+                     if not (dst / c["file"]).exists() or not filecmp.cmp(src / c["file"], dst / c["file"], shallow=False))
     for c in new:
         shutil.copy2(src / c["file"], dst / c["file"])
     live["chapters"] = chapters
@@ -50,7 +54,10 @@ def main() -> None:
         fh.write("\n")
     print(f"{len(new)} chapters added; the Bible now has {len(chapters)} chapters, {live['duration'] / 3600:.2f} h")
     if a.upload:
-        subprocess.run(["node", str(ROOT / "upload-audio.mjs"), SLUG, *sorted(files)], check=True, cwd=ROOT.parent)
+        if not changed:
+            print("no MP3 changed: nothing to upload")
+            return
+        subprocess.run(["node", str(ROOT / "upload-audio.mjs"), SLUG, *changed], check=True, cwd=ROOT.parent)
 
 
 if __name__ == "__main__":
