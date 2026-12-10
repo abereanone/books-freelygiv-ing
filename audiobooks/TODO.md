@@ -19,7 +19,7 @@ On BFG: https://books.freely.giving/audio/berean-standard-bible/ (pick the book)
 - [ ] Malachi (4, 11 min)
 - [ ] Hebrews (13, 45 min)
 - [ ] James (5, 16 min) and Jude (1, 4 min)
-- [ ] Psalms: keep checking each psalm. No YouTube video until all of them are right.
+- [ ] Psalms: keep checking each psalm (approved ones in APPROVED.md). No YouTube video until all of them are right.
 
 ## YouTube uploads, all in one playlist set to Manual order (kits ready: video, thumbnail, description, captions)
 Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
