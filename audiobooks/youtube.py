@@ -206,7 +206,8 @@ def main() -> None:
                            check=True)
         suffix = f"-part{pi}" if len(parts) > 1 else ""
 
-        lines = ([f"The Book of {name} from the {m['title']} (BSB), read by a narrator with a voice for each speaker.", "",
+        lines = ([f"The Book of {name} from the {m['title']} (BSB), read by a narrator"
+                  + (" with a voice for each speaker." if cast_book(books) else "."), "",
                   "Freely given: free to watch, listen, download, copy and share. "
                   "“Freely you+ have received; freely give.” (Matthew 10:8)", "",
                   f"Listen free, by book and chapter: {SITE}/audio/{slug}/",
@@ -252,6 +253,12 @@ def main() -> None:
         for b in books.split(","):
             subprocess.run([sys.executable, str(ROOT / "readalong.py"), b], check=True)
     print(f"kit: {yt}")
+
+
+def cast_book(books: str) -> bool:
+    """True when every book in --books has character voices (books/berean-standard-bible.yaml cast.books)."""
+    cfg = (yaml.safe_load((ROOT / "books" / "berean-standard-bible.yaml").read_text(encoding="utf-8")) or {}).get("cast") or {}
+    return all(b in (cfg.get("books") or []) for b in books.split(","))
 
 
 def plain(text: str) -> str:
