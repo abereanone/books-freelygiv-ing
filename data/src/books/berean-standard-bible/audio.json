@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32732.61,
+ "duration": 32733.75,
  "chapters": [
   {
    "n": 1,
@@ -578,8 +578,8 @@
    "n": 82,
    "title": "Psalm 78",
    "file": "psa-078.mp3",
-   "duration": 438.88,
-   "bytes": 3511628
+   "duration": 440.02,
+   "bytes": 3520823
   },
   {
    "n": 83,
