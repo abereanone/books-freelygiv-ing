@@ -11,8 +11,8 @@
     "sync:fgb": "node scripts/sync-freely-given.js"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "@aws-sdk/client-s3": "^3.0.0",
+    "@astrojs/sitemap": "^3.7.7",
+    "@aws-sdk/client-s3": "^3.1188.0",
     "astro": "^7.4.0",
     "yaml": "^2.8.1"
   },
