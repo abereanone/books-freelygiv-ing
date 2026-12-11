@@ -75,6 +75,30 @@ A generated `data/src/books/<slug>/audio.json` (chapter titles, files, durations
 - Captions: an SRT straight from the ElevenLabs timestamps, no Whisper pass needed.
 - YouTube's limit is 12 hours a video, so anything longer is split (Morning and Evening, some Institutes volumes).
 - BSB: one video per Bible book (66; the longest, Psalms, is about 5 hours), chapter timestamps inside each, and three playlists: Whole Bible, Old Testament, New Testament, in canonical order. Not one 61-hour file (over the limit), not one video per chapter (1,189 manual uploads).
+- BSB long books (decided 2026-12-11): a Bible book over about 2 hours is split at its known divisions, whole
+  chapters only, about 1 to 1.5 h a part; one playlist per split book. Each part keeps the book's section colour
+  but gets its own picture (Abraham, Joseph...). Title: "Genesis 12–25: Abraham - Berean Standard Audio Bible".
+  Only Bible books split this way; other books stay one video per book or volume.
+  - Genesis 1–11 Beginnings · 12–25 Abraham · 26–36 Isaac and Jacob · 37–50 Joseph
+  - Exodus 1–15 Out of Egypt · 16–24 To Sinai and the Law · 25–40 The Tabernacle
+  - Leviticus 1–16 Offerings and priests · 17–27 Be holy
+  - Numbers 1–10 At Sinai · 11–25 In the wilderness · 26–36 On the plains of Moab
+  - Deuteronomy 1–11 Moses remembers · 12–26 The laws · 27–34 Covenant and Moses' death
+  - 1 Samuel 1–15 Samuel and Saul · 16–31 David and Saul
+  - 2 Samuel 1–10 David's kingdom · 11–24 David's sin and its cost
+  - 1 Kings 1–11 Solomon · 12–22 The divided kingdom, Elijah
+  - 2 Kings 1–17 To the fall of Israel · 18–25 Judah to exile
+  - 1 Chronicles 1–9 Genealogies · 10–29 David
+  - 2 Chronicles 1–9 Solomon · 10–20 · 21–36 The kings of Judah
+  - Psalms: its five books, 1–41 · 42–72 · 73–89 · 90–106 · 107–150
+  - Isaiah 1–12 · 13–27 · 28–39 · 40–55 · 56–66
+  - Jeremiah 1–12 · 13–25 · 26–45 Jeremiah's story · 46–52 The nations, Jerusalem falls
+  - Ezekiel 1–24 Judgment on Jerusalem · 25–32 The nations · 33–39 Restoration · 40–48 The new temple
+  - Matthew 1–7 Birth and the Sermon on the Mount · 8–18 In Galilee · 19–28 Jerusalem, the cross, the empty tomb
+  - Luke 1–9 Galilee · 10–19 The road to Jerusalem · 20–24 Jerusalem
+  - John 1–12 The signs · 13–21 The upper room to the resurrection
+  - Acts 1–12 Jerusalem to Antioch · 13–20 Paul's journeys · 21–28 Paul's arrest, to Rome
+  - Whole: Joshua, Judges, Job, Proverbs, Daniel, Mark, Romans, Revelation, the minor prophets and the letters.
 - Morning and Evening: optionally one short daily video/episode per reading.
 - Uploads stay manual (an unaudited YouTube API project locks uploads to private). Each finished book leaves an upload kit: MP4 named as the title, thumbnail, description.txt, captions.srt.
 
