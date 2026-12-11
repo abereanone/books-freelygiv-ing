@@ -90,7 +90,10 @@ A generated `data/src/books/<slug>/audio.json` (chapter titles, files, durations
   - 2 Kings 1–17 To the fall of Israel · 18–25 Judah to exile
   - 1 Chronicles 1–9 Genealogies · 10–29 David
   - 2 Chronicles 1–9 Solomon · 10–20 · 21–36 The kings of Judah
-  - Psalms: its five books, 1–41 · 42–72 · 73–89 · 90–106 · 107–150
+  - Psalms: its five books, 1–41 · 42–72 · 73–89 · 90–106 · 107–150. Pictures (Michael 2026-12-11): a nature
+    photo per psalm (150), matched to the psalm (23 pastures, 19 night sky, 104 creatures), changing with each
+    psalm as Jonah's do. Public-domain US government photos only (NPS, USFWS, NASA, via Wikimedia Commons).
+    Full colour or tinted: not decided.
   - Isaiah 1–12 · 13–27 · 28–39 · 40–55 · 56–66
   - Jeremiah 1–12 · 13–25 · 26–45 Jeremiah's story · 46–52 The nations, Jerusalem falls
   - Ezekiel 1–24 Judgment on Jerusalem · 25–32 The nations · 33–39 Restoration · 40–48 The new temple
