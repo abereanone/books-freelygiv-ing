@@ -172,10 +172,12 @@ def main() -> None:
     bart = bible_art.book_art().get(books.split(",")[0], {}) if books else {}
     credit = bart.get("credit", yt_cfg.get("credit", ""))
 
-    def engraving_card(spec: dict, png: Path, line: str, size: tuple) -> Path:
+    g = art.ground(books.split(",")[0]) if books else None   # Bible: the section's colour (art.SECTIONS)
+
+    def engraving_card(spec: dict, png: Path, line: str, size: tuple, big: bool = False) -> Path:
         return art.engraving(ROOT / "art" / "bible" / spec["pic"], png, card_title, card_by, line,
                              focus=tuple(spec.get("focus", (0.5, 0.5))), zoom=spec.get("zoom", 1.0),
-                             credit=credit, size=size)
+                             credit=credit, size=size, g=g, big=big)
     readalong = not books and "--plain" not in sys.argv   # books: the read-along video (readalong_book.py), made below
     for pi, chs in enumerate(parts, 1):
         title = (f"{name} - BSB Audiobook & Readalong" if books else
@@ -245,7 +247,7 @@ def main() -> None:
         print(f"{mp4.name}  ({t / 3600:.2f} h, {mp4.stat().st_size / 1e6:.0f} MB)")
 
     if bart.get("thumb"):
-        engraving_card(bart["thumb"], yt / "thumbnail.png", "Audio Bible", (1280, 720))
+        engraving_card(bart["thumb"], yt / "thumbnail.png", "Audio Bible", (1280, 720), big=True)
     else:
         art.frame(cover, yt / "thumbnail.png", card_title, card_by,
                   "Audiobook" if lang == "en" else "Audiolibro")

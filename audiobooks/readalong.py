@@ -29,10 +29,7 @@ X, TOP, BOTTOM = 70, 270, 1020
 MAX_W = int(W * (PANEL - 0.035)) - X
 COVER = ROOT.parent / "data/src/books/berean-standard-bible/content/cover.jpg"
 SIZE, LEAD = 40, 60
-GREY = (150, 142, 128)   # still to come
-READ = (86, 82, 76)      # already read
-NUM_GOLD = (232, 190, 105)   # verse numbers still to come
-DIM_GOLD = (150, 124, 74)    # verse numbers already read
+G = art.ground()   # the book's section colours (art.SECTIONS): text being read, to come, read; verse numbers. main() sets it
 
 
 BSB = Path("C:/code/confession/shared/data/bsb.json")   # the modified BSB master
@@ -97,8 +94,16 @@ def speaker_colour(r: dict) -> tuple:
     who = (r.get("speaker") or "").strip().lower()
     who = ALIASES.get(who, who)
     if who in TYPES_OF_CHRIST:
-        return RED
-    return CHARACTER_COLOURS.get(who) or SPEAKER_COLOURS.get(r.get("role"), OTHER)
+        return readable(RED)
+    return readable(CHARACTER_COLOURS.get(who) or SPEAKER_COLOURS.get(r.get("role"), OTHER))
+
+
+def readable(c: tuple) -> tuple:
+    """A speaker's tint, darkened (light grounds) or lightened (deep ones) until it reads at 4.5:1."""
+    target, bg = G["text"], G["page"]
+    while art.contrast(c, bg) < 4.5 and c != target:
+        c = art.mix(c, target, 0.15) if art.contrast(art.mix(c, target, 0.15), bg) > art.contrast(c, bg) else target
+    return c
 
 
 OTHER = (200, 190, 175)
@@ -307,7 +312,7 @@ def base(spec: dict, right: bool = False) -> Image.Image:
     scale = min(aw / src.width, ah / src.height)
     pic = src.resize((int(src.width * scale), int(src.height * scale)), Image.LANCZOS)
     pic = ImageOps.colorize(ImageOps.autocontrast(pic, cutoff=1), black=art.NIGHT, white=art.CREAM, mid=(118, 102, 80))
-    canvas = Image.new("RGB", (W, H), art.NIGHT)
+    canvas = Image.new("RGB", (W, H), G["page"])
     x0 = pad if right else int(W * PANEL) + pad
     canvas.paste(pic, (x0 + (aw - pic.width) // 2, (ah - pic.height) // 2))
     return canvas
@@ -334,7 +339,7 @@ def header(img: Image.Image, name: str, ch) -> None:
     b = badge(size)
     img.paste(b, (X, 64), b)
     tx = X + size + 26
-    art._tracked(d, (tx + 2, 74), "BEREAN STANDARD BIBLE", ImageFont.truetype(art.SANS, 19), art.GOLD, 4)
+    art._tracked(d, (tx + 2, 74), "BEREAN STANDARD BIBLE", ImageFont.truetype(art.SANS, 19), G["page_accent"], 4)
     cf = ImageFont.truetype(art.SERIF_I, 32)
     label = f"Chapter {ch}" if ch else ""
     room = X + MAX_W - tx - (d.textlength(label, font=cf) + 18 if label else 0)
@@ -342,10 +347,10 @@ def header(img: Image.Image, name: str, ch) -> None:
     while size_t > 30 and d.textlength(name.upper(), font=ImageFont.truetype(art.SERIF_B, size_t)) + len(name) * 2 > room:
         size_t -= 2
     tf = ImageFont.truetype(art.SERIF_B, size_t)
-    w = art._tracked(d, (tx, 100 + (52 - size_t) // 2), name.upper(), tf, art.CREAM, 2)
+    w = art._tracked(d, (tx, 100 + (52 - size_t) // 2), name.upper(), tf, G["text"], 2)
     if label:
-        d.text((tx + w + 18, 114), label, font=cf, fill=art.CREAM)
-    d.line((X + 4, 210, X + 4 + 100, 210), fill=art.GOLD, width=3)
+        d.text((tx + w + 18, 114), label, font=cf, fill=G["text"])
+    d.line((X + 4, 210, X + 4 + 100, 210), fill=G["page_accent"], width=3)
 
 
 INDENT = {"q1": (0, 2), "q2": (1, 3), "li1": (0, 2), "li2": (1, 3), "qr": (2, 3)}   # (first line, wrapped) in steps
@@ -369,19 +374,19 @@ def with_end_line(mp3: Path, out: Path) -> float:
 
 def end_card(out: Path) -> Path:
     """The closing card: where to find more."""
-    img = Image.new("RGB", (W, H), art.NIGHT)
+    img = Image.new("RGB", (W, H), G["bg"])
     d = ImageDraw.Draw(img)
     b = badge(200)
     img.paste(b, ((W - 200) // 2, 230), b)
     big = ImageFont.truetype(art.SERIF_B, 96)
     site = "BOOKS.FREELY.GIVING"
     sw = sum(d.textlength(c, font=big) + 6 for c in site) - 6
-    art._tracked(d, ((W - sw) / 2, 500), site, big, art.GOLD, 6)
-    d.line(((W - 140) // 2, 650, (W + 140) // 2, 650), fill=art.GOLD, width=3)
+    art._tracked(d, ((W - sw) / 2, 500), site, big, G["text"], 6)
+    d.line(((W - 140) // 2, 650, (W + 140) // 2, 650), fill=G["accent"], width=3)
     small = ImageFont.truetype(art.SANS, 40)
     line = "MORE FREE CHRISTIAN RESOURCES"
     lw = sum(d.textlength(c, font=small) + 8 for c in line) - 8
-    art._tracked(d, ((W - lw) / 2, 690), line, small, art.CREAM, 8)
+    art._tracked(d, ((W - lw) / 2, 690), line, small, G["text"], 8)
     img.save(out, "PNG", optimize=True)
     return out
 
@@ -462,7 +467,7 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
     frames.mkdir(parents=True, exist_ok=True)
     title = art.engraving(ROOT / "art" / "bible" / spec["pic"], frames / "0000.png", name, "Berean Standard Bible",
                           "Audio Bible" if single else f"Chapter {ch}", focus=tuple(spec.get("focus", (0.5, 0.5))), zoom=spec.get("zoom", 1.0),
-                          credit=bart.get("credit", ""))
+                          credit=bart.get("credit", ""), g=G)
     shots, cues = [(title, times[0], f"title-{ch}")], []
     for si, (a, b) in enumerate(sents):
         img = bg.copy()
@@ -472,10 +477,10 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
             y += gap
             x = X + ind
             for i in ln:
-                colour = (SPEAKER[i] if i in SPEAKER else art.CREAM) if a <= i < b                     else READ if i < a else GREY
+                colour = (SPEAKER[i] if i in SPEAKER else G["text"]) if a <= i < b else G["read"] if i < a else G["soon"]
                 if i in VERSES:   # bold gold verse number, nearly the text size
                     nf = num_font(font)
-                    d.text((x, y + 1), verse_mark(i, font), font=nf, fill=NUM_GOLD if i >= a else DIM_GOLD)
+                    d.text((x, y + 1), verse_mark(i, font), font=nf, fill=G["num"] if i >= a else G["dim_num"])
                     x += d.textlength(verse_mark(i, font), font=nf) + 12
                 d.text((x, y), words[i], font=font, fill=colour)
                 x += d.textlength(words[i] + " ", font=font)
@@ -522,7 +527,7 @@ def with_fades(shots: list, folder: Path) -> list:
         out.append((png, dur - f, scene))
         a, b = Image.open(png).convert("RGB"), Image.open(nxt[0]).convert("RGB")
         page_turn = scene.startswith("page-") and nxt[2].rsplit("-", 1)[0] == scene.rsplit("-", 1)[0]
-        dark = Image.new("RGB", a.size, art.NIGHT)
+        dark = Image.new("RGB", a.size, G["page"])
         for k in range(1, FADE_STEPS + 1):
             mid = folder / f"{n:04d}-{k}.png"
             x = k / (FADE_STEPS + 1)
@@ -567,7 +572,9 @@ def frame_list(shots: list, fps: int = 24) -> str:
 def main() -> None:
     """python readalong.py jon -> the book's YouTube video (read-along), captions.srt and description times."""
     from youtube import stamp
+    global G
     book = sys.argv[1]
+    G = art.ground(book)
     yt = ROOT / "out" / f"{SLUG}-{book}" / "youtube"
     chapters = sorted(int(p.stem.split("-")[1]) for p in yt.parent.glob(f"{book}-[0-9][0-9][0-9].mp3"))
     shots, cues, offsets, t = [], [], [], LEAD_IN
