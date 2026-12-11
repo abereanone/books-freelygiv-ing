@@ -155,6 +155,7 @@ def main() -> None:
         videos = get()
         live = {u for _, u in videos}
         for title, url in videos:
+            title = re.sub(r"\s+", " ", title).strip()   # "Jude -  BSB ..." (two spaces, YouTube 2026-12-10)
             bible = re.fullmatch(r"(.+?) - (?:Berean Standard Audio Bible|BSB Audio(?: Bible)?|BSB Audiobook(?: (?:&|and) Read-?along)?)", title, re.I)
             if bible and norm(bible.group(1)) in names:
                 code, row = names[norm(bible.group(1))], bible.group(1)

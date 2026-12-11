@@ -25,7 +25,8 @@ On BFG: https://books.freely.giving/audio/berean-standard-bible/ (pick the book)
 Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 - [x] Jonah (jon): YouTube and Let's Church 2026-12-04
 - [ ] Lamentations (lam), Hosea (hos), Joel (jol), Amos (amo), Obadiah (oba), Micah (mic), Nahum (nah), Habakkuk (hab), Zephaniah (zep), Haggai (hag), Malachi (mal)
-- [ ] Hebrews (heb), James (jas), Jude (jud)
+- [ ] Hebrews (heb), James (jas)
+- [x] Jude (jud): YouTube and Let's Church 2026-12-10
 - [x] Ruth (rut): YouTube and Let's Church 2026-12-06
 
 ## Talk through before recording
