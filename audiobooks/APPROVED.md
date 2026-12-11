@@ -5,6 +5,8 @@ Chapters Michael has listened to and approved. Add each one as he reports it. A 
 ## Psalms (BSB)
 - 79: 2026-12-10
 - 80: 2026-12-10
+- 81: 2026-12-11
+- 82: 2026-12-11
 
 ## Jude (BSB)
 - 1: 2026-12-10
