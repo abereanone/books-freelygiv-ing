@@ -355,7 +355,8 @@ def base(spec: dict, right: bool = False) -> Image.Image:
     return canvas
 
 
-PHOTOS = ROOT / "art" / "psalms"          # picks.json: {"023": [{pic, caption, from, focus}, ...]}; the JPGs are not in git
+PHOTOS = ROOT / "art" / "psalms"          # picks.json: {"023": [{pic, caption, from, focus}, ...]}; pic is under art/
+ART = ROOT / "art"                         # nature/ is the shared photo library (index.json); the JPGs are not in git
 PHOTO_PANEL = 0.36                         # the text panel's share of the width beside a photo
 
 
@@ -367,7 +368,8 @@ def photos(book: str, ch: int) -> list:
         return []
     got = json.loads(f.read_text(encoding="utf-8")).get(f"{ch:03d}") or []
     got = [got] if isinstance(got, dict) else got
-    got = [dict(p, **{"from": p.get("from", 1)}) for p in got if (PHOTOS / p["pic"]).exists()]
+    got = [dict(p, **{"from": p.get("from", 1), "pic": p["pic"] if "/" in p["pic"] else "psalms/" + p["pic"]}) for p in got]
+    got = [p for p in got if (ART / p["pic"]).exists()]
     return sorted(got, key=lambda p: p["from"])
 
 
@@ -385,7 +387,7 @@ def base_photo(p: dict) -> Image.Image:
     """The photo in full colour, cropped to fill everything right of the text panel, with where it was
     taken in small italic type at the bottom right (Michael 2026-12-11)."""
     from PIL import ImageFilter
-    src = Image.open(PHOTOS / p["pic"]).convert("RGB")
+    src = Image.open(ART / p["pic"]).convert("RGB")
     x0 = int(W * PANEL)
     pic = ImageOps.fit(src, (W - x0, H), Image.LANCZOS, centering=tuple(p.get("focus", (0.5, 0.5))))
     canvas = Image.new("RGB", (W, H), G["page"])
@@ -529,7 +531,7 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
             b_ = base_photo(p)
             header(b_, name, None if single else ch)
             bgs.append((p["from"], b_))
-        spec = {"pic": str(PHOTOS / shots_photos[0]["pic"]), "focus": shots_photos[0].get("focus", (0.5, 0.5))}
+        spec = {"pic": str(ART / shots_photos[0]["pic"]), "focus": shots_photos[0].get("focus", (0.5, 0.5))}
         bart = {"credit": shots_photos[0]["caption"]}
     else:
         bart = bible_art.book_art()[book]

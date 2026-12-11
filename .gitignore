@@ -37,3 +37,4 @@ __pycache__/
 public/static/audio/
 audiobooks/art/bible/???.jpg
 audiobooks/art/psalms/*.jpg
+audiobooks/art/nature/*.jpg
