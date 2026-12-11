@@ -23,8 +23,8 @@ import readalong as ra  # noqa: E402
 W, H = ra.W, ra.H
 SIZE, LEAD = 46, 70
 TOP, BOTTOM = 250, 1020
-GREY, READ = ra.GREY, ra.READ
-HEAD, HEAD_READ = ra.NUM_GOLD, ra.DIM_GOLD     # subheadings
+GREY, READ = (150, 142, 128), (86, 82, 76)   # still to come, already read (the dark panel)
+HEAD, HEAD_READ = (232, 190, 105), (150, 124, 74)     # subheadings
 END_SECS = 5.0                                 # the closing card, silent (the narrator differs from book to book)
 CH_TAIL = 2.0    # quiet on a chapter's last page after the reading ends (Michael, 2026-12-06: pauses between chapters)
 CH_HEAD = 2.0    # and the next chapter's title card held this much longer before its reading starts
@@ -75,7 +75,7 @@ def title_card(pic: Image.Image, out: Path, book: str, author: str, chapter: str
     x, width, _ = layout(pic)
     art._tracked(d, (x + 4, 330), book.upper(), ImageFont.truetype(art.SANS, 30), art.GOLD, 6)
     if author:
-        d.text((x + 2, 380), author, font=ImageFont.truetype(art.SERIF_I, 38), fill=ra.DIM_GOLD)
+        d.text((x + 2, 380), author, font=ImageFont.truetype(art.SERIF_I, 38), fill=HEAD_READ)
     size = 96
     while True:
         f = ImageFont.truetype(art.SERIF_B, size)

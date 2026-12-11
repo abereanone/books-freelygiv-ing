@@ -174,10 +174,47 @@ def word_times(mp3: Path, known: list) -> list:
             kk = [(check.words(w) or [""])[0] for w in known]
             times = {"tail": 1, "times": tail(mp3, known, kk, relisten(mp3, known, kk, list(times)))}
             cache.write_text(json.dumps(times), encoding="utf-8")
+        if times.get("snap") != 1:
+            times = {"tail": 1, "snap": 1, "times": snap(mp3, times["times"])}
+            cache.write_text(json.dumps(times), encoding="utf-8")
         return times["times"]
-    times = _word_times(mp3, known)
+    times = snap(mp3, _word_times(mp3, known))
     cache.parent.mkdir(exist_ok=True)
-    cache.write_text(json.dumps({"tail": 1, "times": times}), encoding="utf-8")
+    cache.write_text(json.dumps({"tail": 1, "snap": 1, "times": times}), encoding="utf-8")
+    return times
+
+
+def snap(mp3: Path, times: list) -> list:
+    """A word Whisper hears but gives no length to gets stamped in the silence after it ("Amen." in Our Sin,
+    His Mercy 5 lit 0.8 s late, after it was over, 2026-12-10). A word whose time falls in silence moves forward
+    to speech starting within 0.6 s, or else back to the start of the stretch of speech it sat after, when that
+    stretch follows a pause and starts well after the word before."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, "<i2").astype(np.float32)
+    fr = 320   # 20 ms frames
+    rms = np.sqrt((a[: len(a) // fr * fr].reshape(-1, fr) ** 2).mean(axis=1))
+    loud = rms > 0.05 * np.percentile(rms, 95)
+    n = len(loud)
+    times = list(times)
+    for i, t in enumerate(times):
+        k = min(n - 1, max(0, int(t * 50)))
+        if loud[k:k + 4].any():   # speech within 80 ms: leave it
+            continue
+        nxt = next((j for j in range(k, min(n, k + 30)) if loud[j]), None)
+        if nxt is not None:
+            times[i] = nxt / 50
+            continue
+        if i == 0:
+            continue
+        j = k
+        while j > 0 and not loud[j]:
+            j -= 1
+        while j > 0 and loud[j - 1]:
+            j -= 1
+        if j / 50 - times[i - 1] >= 0.25 and j >= 8 and not loud[j - 8:j].any():
+            times[i] = j / 50
     return times
 
 
