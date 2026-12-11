@@ -68,6 +68,16 @@ def _lexicon() -> list:
 
 LEXICON = _lexicon()
 
+
+def book_lexicon(entries: dict | None) -> None:
+    """A book's own respellings (books/SLUG.yaml `lexicon:`) replace lexicon.yaml's for the same word; a word
+    mapped to itself is said as printed (Joe's narrator says "Sahlm" as "solemn", 2026-12-10)."""
+    global LEXICON
+    if not entries:
+        return
+    keep = [(pat, v) for pat, v in _lexicon() if re.sub(r"\\(.)", r"\1", pat.pattern[2:-2]) not in entries]
+    LEXICON = keep + [(re.compile(rf"\b{re.escape(k)}\b"), v) for k, v in entries.items() if k != v]
+
 # Hebrew letter names (Psalm 119's stanzas), respelled from Merriam-Webster's first pronunciation (2026-12-03). Several are English words (He, Pe, Nun, Mem, Shin),
 # so they are respelled only as a stanza name: "Part 14. Nun." or "the Nun octet".
 HEBREW_LETTERS = {"Aleph": "Ah-lef", "Beth": "Bayth", "Gimel": "Ghim-uhl", "Daleth": "Dah-leth", "He": "Hay",

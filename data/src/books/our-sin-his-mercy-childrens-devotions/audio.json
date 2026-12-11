@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "OurSinHisMercyChildrensDevotions.pdf",
  "engine": "elevenlabs|eleven_turbo_v2_5|nmXO1zDz1r1Tojkd4D80|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.5}",
- "duration": 1677.98,
+ "duration": 1677.66,
  "chapters": [
   {
    "n": 1,
@@ -60,15 +60,15 @@
    "n": 8,
    "title": "4. Not Listening to God’s Word",
    "file": "08-4-not-listening-to-gods-word.mp3",
-   "duration": 78.88,
-   "bytes": 631742
+   "duration": 78.69,
+   "bytes": 630279
   },
   {
    "n": 9,
    "title": "5. Being Afraid Instead of Trusting God",
    "file": "09-5-being-afraid-instead-of-trusting-god.mp3",
-   "duration": 87.75,
-   "bytes": 702771
+   "duration": 87.52,
+   "bytes": 700890
   },
   {
    "n": 10,
@@ -88,8 +88,8 @@
    "n": 12,
    "title": "8. Being Impatient While Waiting",
    "file": "12-8-being-impatient-while-waiting.mp3",
-   "duration": 99.49,
-   "bytes": 796597
+   "duration": 99.59,
+   "bytes": 797433
   },
   {
    "n": 13,
@@ -157,8 +157,8 @@
  ],
  "m4b": {
   "file": "our-sin-his-mercy-childrens-devotions.m4b",
-  "bytes": 12951090,
-  "duration": 1678.0
+  "bytes": 12941006,
+  "duration": 1677.7
  },
  "base": "https://files.books.freelygiv.ing/our-sin-his-mercy-childrens-devotions/audio/",
  "art": "podcast.jpg",

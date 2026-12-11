@@ -12,3 +12,6 @@ youtube:
 join:   # the PDF wraps these onto a line of their own; read straight on (Michael, 2026-12-06)
   - "unkind to our brothers and"
   - "sent His Son, Jesus Christ, to save"   # A Note for Children, new text 2026-12-07
+lexicon:   # this narrator says "Sahlm" as "solemn"; Michael picked plain Psalm (2026-12-10)
+  Psalm: Psalm
+  Psalms: Psalms

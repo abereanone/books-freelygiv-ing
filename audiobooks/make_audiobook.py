@@ -145,6 +145,7 @@ def main() -> None:
         logf.flush()
 
     book = sources.load(a.slug, a.source, bible_books)
+    speech.book_lexicon(sources.overrides(a.slug).get("lexicon"))
     cast_cfg = sources.overrides(a.slug).get("cast") if book["source"] == "bsb" else None
     warn = sources.compare_sources(a.slug) if book["source"] != "bsb" else None
     if warn:
