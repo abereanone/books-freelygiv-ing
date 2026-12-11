@@ -355,6 +355,52 @@ def base(spec: dict, right: bool = False) -> Image.Image:
     return canvas
 
 
+PHOTOS = ROOT / "art" / "psalms"          # picks.json: {"023": [{pic, caption, from, focus}, ...]}; the JPGs are not in git
+PHOTO_PANEL = 0.36                         # the text panel's share of the width beside a photo
+
+
+def photos(book: str, ch: int) -> list:
+    """The chapter's photos in verse order (Psalms only), or [] for the engraving."""
+    import json
+    f = PHOTOS / "picks.json"
+    if book != "psa" or not f.exists():
+        return []
+    got = json.loads(f.read_text(encoding="utf-8")).get(f"{ch:03d}") or []
+    got = [got] if isinstance(got, dict) else got
+    got = [dict(p, **{"from": p.get("from", 1)}) for p in got if (PHOTOS / p["pic"]).exists()]
+    return sorted(got, key=lambda p: p["from"])
+
+
+def fit_fixed(panel: float) -> None:
+    """A fixed text panel (photos fill the rest, cropped)."""
+    global PANEL, X, MAX_W, SIZE, LEAD
+    PANEL = panel
+    pw, margin = int(W * PANEL), 70
+    SIZE, LEAD = (46, 68) if pw >= 900 else (40, 60)
+    MAX_W = min(pw - 2 * margin, MAX_LINE)
+    X = margin
+
+
+def base_photo(p: dict) -> Image.Image:
+    """The photo in full colour, cropped to fill everything right of the text panel, with where it was
+    taken in small italic type at the bottom right (Michael 2026-12-11)."""
+    from PIL import ImageFilter
+    src = Image.open(PHOTOS / p["pic"]).convert("RGB")
+    x0 = int(W * PANEL)
+    pic = ImageOps.fit(src, (W - x0, H), Image.LANCZOS, centering=tuple(p.get("focus", (0.5, 0.5))))
+    canvas = Image.new("RGB", (W, H), G["page"])
+    canvas.paste(pic, (x0, 0))
+    if p.get("caption"):
+        f = ImageFont.truetype(art.SERIF_I, 22)
+        d = ImageDraw.Draw(canvas)
+        xy = (W - 28 - d.textlength(p["caption"], font=f), H - 46)
+        sh = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(sh).text(xy, p["caption"], font=f, fill=200)
+        canvas.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(3)))
+        d.text(xy, p["caption"], font=f, fill=(240, 234, 220))
+    return canvas
+
+
 def badge(d_px: int) -> Image.Image:
     """The BSB cover's title, cropped into a circle with a thin gold ring."""
     c = Image.open(COVER).convert("RGB")
@@ -474,14 +520,36 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
             sents.append((start, i + 1))
             start = i + 1
 
-    bart = bible_art.book_art()[book]
-    chs = bart.get("chapters") or {}
-    spec = chs.get(str(ch)) or chs.get(ch) or bart["thumb"]   # a chapter's own picture, else the book's
+    shots_photos = photos(book, ch)
     right = False                                     # text always on the left, picture on the right
-    fit_panel(spec, right)
+    if shots_photos:   # Psalms: nature photos in full colour, several a psalm, each from its first verse
+        fit_fixed(PHOTO_PANEL)
+        bgs = []
+        for p in shots_photos:
+            b_ = base_photo(p)
+            header(b_, name, None if single else ch)
+            bgs.append((p["from"], b_))
+        spec = {"pic": str(PHOTOS / shots_photos[0]["pic"]), "focus": shots_photos[0].get("focus", (0.5, 0.5))}
+        bart = {"credit": shots_photos[0]["caption"]}
+    else:
+        bart = bible_art.book_art()[book]
+        chs = bart.get("chapters") or {}
+        spec = chs.get(str(ch)) or chs.get(ch) or bart["thumb"]   # a chapter's own picture, else the book's
+        fit_panel(spec, right)
+        b_ = base(spec, right)
+        header(b_, name, None if single else ch)
+        bgs = [(0, b_)]
     font = ImageFont.truetype(art.SERIF, SIZE)
-    bg = base(spec, right)
-    header(bg, name, None if single else ch)
+    bg = bgs[0][1]
+    verse_at = {}   # word index -> its verse number
+    v = 1
+    for i in range(len(words)):
+        v = VERSES.get(i, v)
+        verse_at[i] = v
+
+    def bg_for(si: int) -> Image.Image:
+        v_ = verse_at[sents[si][0]]
+        return [b_ for f, b_ in bgs if f <= v_][-1] if any(f <= v_ for f, _ in bgs) else bgs[0][1]
     d0 = ImageDraw.Draw(bg)
     # pages hold whole sentences; each page is wrapped on its own
     pages, cur = [], []
@@ -504,10 +572,10 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
     frames.mkdir(parents=True, exist_ok=True)
     title = art.engraving(ROOT / "art" / "bible" / spec["pic"], frames / "0000.png", name, "Berean Standard Bible",
                           "Audio Bible" if single else f"Chapter {ch}", focus=tuple(spec.get("focus", (0.5, 0.5))), zoom=spec.get("zoom", 1.0),
-                          credit=bart.get("credit", ""), g=G)
+                          credit=bart.get("credit", ""), g=G, colour=bool(shots_photos))
     shots, cues = [(title, times[0], f"title-{ch}")], []
     for si, (a, b) in enumerate(sents):
-        img = bg.copy()
+        img = bg_for(si).copy()
         d = ImageDraw.Draw(img)
         y = TOP
         for ind, gap, ln in page_lines[page_of[si]]:

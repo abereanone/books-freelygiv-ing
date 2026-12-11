@@ -183,22 +183,23 @@ def _tracked(d, xy, text: str, font, fill, spacing: float) -> int:
 
 def engraving(picture: Path, out: Path, title: str, label: str, line: str, focus: tuple = (0.5, 0.5),
               zoom: float = 1.0, credit: str = "", size: tuple = (1920, 1080), g: dict = None,
-              big: bool = False) -> Path:
+              big: bool = False, colour: bool = False) -> Path:
     """A dark card: the engraving, tinted ink-and-parchment, fills the right two thirds and fades into a
     night panel on the left that holds a gold label, the title in large capitals, and one line under it.
     focus is the point of the picture (fractions) to keep in view; zoom > 1 crops closer."""
     W, H = size
     g = g or ground()
     pw = int(W * (0.50 if big else 0.66))   # big: the thumbnail, the book's name the largest thing on it
-    src = Image.open(picture).convert("L")
+    src = Image.open(picture).convert("RGB" if colour else "L")   # colour: a photo (Psalms), not an engraving
     aspect = pw / H
     cw = min(src.width / zoom, src.height * aspect / zoom)
     ch_ = cw / aspect
     cx = min(max(focus[0] * src.width - cw / 2, 0), src.width - cw)
     cy = min(max(focus[1] * src.height - ch_ / 2, 0), src.height - ch_)
     pic = src.crop((int(cx), int(cy), int(cx + cw), int(cy + ch_))).resize((pw, H), Image.LANCZOS)
-    pic = ImageOps.autocontrast(pic, cutoff=1)
-    pic = ImageOps.colorize(pic, black=NIGHT, white=CREAM, mid=(118, 102, 80))
+    if not colour:
+        pic = ImageOps.autocontrast(pic, cutoff=1)
+        pic = ImageOps.colorize(pic, black=NIGHT, white=CREAM, mid=(118, 102, 80))
     canvas = Image.new("RGB", size, g["bg"])
     canvas.paste(pic, (W - pw, 0))
     fade = int(W * 0.16)                                   # picture melts into the panel
@@ -230,7 +231,7 @@ def engraving(picture: Path, out: Path, title: str, label: str, line: str, focus
     d.text((x + 2, y), line, font=sf, fill=g["text"])
     if credit:
         cf = ImageFont.truetype(SERIF_I, max(14, int(H * 0.018)))
-        d.text((W - int(W * 0.015) - d.textlength(credit, font=cf), H - int(H * 0.04)), credit, font=cf, fill=DIM)   # it sits on the picture
+        d.text((W - int(W * 0.015) - d.textlength(credit, font=cf), H - int(H * 0.04)), credit, font=cf, fill=(240, 234, 220) if colour else DIM)   # it sits on the picture
     out.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out, "PNG", optimize=True)
     return out
