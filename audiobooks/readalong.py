@@ -355,20 +355,23 @@ def base(spec: dict, right: bool = False) -> Image.Image:
     return canvas
 
 
-PHOTOS = ROOT / "art" / "psalms"          # picks.json: {"023": [{pic, caption, from, focus}, ...]}; pic is under art/
 ART = ROOT / "art"                         # nature/ is the shared photo library (index.json); the JPGs are not in git
 PHOTO_PANEL = 0.36                         # the text panel's share of the width beside a photo
 
 
+PHOTO_BOOKS = {"psa": "psalms", "sng": "song"}  # books whose chapters show nature photos (art/<folder>/picks.json)
+
+
 def photos(book: str, ch: int) -> list:
-    """The chapter's photos in verse order (Psalms only), or [] for the engraving."""
+    """The chapter's photos in verse order (books in PHOTO_BOOKS), or [] for the engraving."""
     import json
-    f = PHOTOS / "picks.json"
-    if book != "psa" or not f.exists():
+    folder = PHOTO_BOOKS.get(book)
+    f = ART / folder / "picks.json" if folder else None
+    if not f or not f.exists():
         return []
     got = json.loads(f.read_text(encoding="utf-8")).get(f"{ch:03d}") or []
     got = [got] if isinstance(got, dict) else got
-    got = [dict(p, **{"from": p.get("from", 1), "pic": p["pic"] if "/" in p["pic"] else "psalms/" + p["pic"]}) for p in got]
+    got = [dict(p, **{"from": p.get("from", 1), "pic": p["pic"] if "/" in p["pic"] else folder + "/" + p["pic"]}) for p in got]
     got = [p for p in got if (ART / p["pic"]).exists()]
     return sorted(got, key=lambda p: p["from"])
 
