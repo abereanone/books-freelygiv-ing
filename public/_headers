@@ -1,4 +1,11 @@
 # Cloudflare Pages response headers.
+
+# Security headers for every response. Set here because freely.giving's DNS is on NS1, so
+# there is no Cloudflare zone to set them on (the other sites get them from zone settings).
+# Pages already sends nosniff and Referrer-Policy.
+/*
+  Strict-Transport-Security: max-age=15552000
+  X-Frame-Options: SAMEORIGIN
 # The sync report for Courtney Hicks (written by scripts/sync-freely-given.js): plain text, never
 # cached stale, kept out of search results.
 /CourtneyHicks.md
