@@ -12,153 +12,175 @@
    "title": "Introduction",
    "file": "01-introduction.mp3",
    "duration": 75.37,
-   "bytes": 603683
+   "bytes": 603683,
+   "hash": "0bf4092b5b"
   },
   {
    "n": 2,
    "title": "To You!",
    "file": "02-to-you.mp3",
    "duration": 151.74,
-   "bytes": 1214525
+   "bytes": 1214525,
+   "hash": "43237fe71b"
   },
   {
    "n": 3,
    "title": "What Are We Aiming At?",
    "file": "03-what-are-we-aiming-at.mp3",
    "duration": 142.47,
-   "bytes": 1140352
+   "bytes": 1140352,
+   "hash": "03e0bbd8f4"
   },
   {
    "n": 4,
    "title": "God Justifies The Ungodly",
    "file": "04-god-justifies-the-ungodly.mp3",
    "duration": 983.77,
-   "bytes": 7870752
+   "bytes": 7870752,
+   "hash": "04ce67a62b"
   },
   {
    "n": 5,
    "title": "“It Is God Who Justifies”",
    "file": "05-it-is-god-who-justifies.mp3",
    "duration": 696.76,
-   "bytes": 5574721
+   "bytes": 5574721,
+   "hash": "d6910014e5"
   },
   {
    "n": 6,
    "title": "Just And The Justifier",
    "file": "06-just-and-the-justifier.mp3",
    "duration": 628.46,
-   "bytes": 5028417
+   "bytes": 5028417,
+   "hash": "f4a29ceacf"
   },
   {
    "n": 7,
    "title": "Concerning Deliverance From Sinning",
    "file": "07-concerning-deliverance-from-sinning.mp3",
    "duration": 696.25,
-   "bytes": 5570733
+   "bytes": 5570733,
+   "hash": "b3c1ace151"
   },
   {
    "n": 8,
    "title": "By Grace Through Faith",
    "file": "08-by-grace-through-faith.mp3",
    "duration": 276.15,
-   "bytes": 2209910
+   "bytes": 2209910,
+   "hash": "d47c7c5ffa"
   },
   {
    "n": 9,
    "title": "Faith, What Is It?",
    "file": "09-faith-what-is-it.mp3",
    "duration": 545.65,
-   "bytes": 4365948
+   "bytes": 4365948,
+   "hash": "ca78f91f1e"
   },
   {
    "n": 10,
    "title": "How May Faith Be Illustrated?",
    "file": "10-how-may-faith-be-illustrated.mp3",
    "duration": 717.16,
-   "bytes": 5737911
+   "bytes": 5737911,
+   "hash": "00f6e319a1"
   },
   {
    "n": 11,
    "title": "Why Are We Saved By Faith?",
    "file": "11-why-are-we-saved-by-faith.mp3",
    "duration": 550.76,
-   "bytes": 4406708
+   "bytes": 4406708,
+   "hash": "95e790cc16"
   },
   {
    "n": 12,
    "title": "Alas! I Can Do Nothing!",
    "file": "12-alas-i-can-do-nothing.mp3",
    "duration": 1465.11,
-   "bytes": 11721618
+   "bytes": 11721618,
+   "hash": "02265039c2"
   },
   {
    "n": 13,
    "title": "The Increase Of Faith",
    "file": "13-the-increase-of-faith.mp3",
    "duration": 521.92,
-   "bytes": 4175990
+   "bytes": 4175990,
+   "hash": "65f0fcf917"
   },
   {
    "n": 14,
    "title": "Regeneration And The Holy Spirit",
    "file": "14-regeneration-and-the-holy-spirit.mp3",
    "duration": 333.71,
-   "bytes": 2670303
+   "bytes": 2670303,
+   "hash": "8b5b9184d9"
   },
   {
    "n": 15,
    "title": "“My Redeemer Lives”",
    "file": "15-my-redeemer-lives.mp3",
    "duration": 261.55,
-   "bytes": 2093110
+   "bytes": 2093110,
+   "hash": "3f9ffbb269"
   },
   {
    "n": 16,
    "title": "Repentance Must Go With Forgiveness",
    "file": "16-repentance-must-go-with-forgiveness.mp3",
    "duration": 674.61,
-   "bytes": 5397489
+   "bytes": 5397489,
+   "hash": "c714bc1fdf"
   },
   {
    "n": 17,
    "title": "How Repentance Is Given",
    "file": "17-how-repentance-is-given.mp3",
    "duration": 522.4,
-   "bytes": 4179962
+   "bytes": 4179962,
+   "hash": "581cd7b33e"
   },
   {
    "n": 18,
    "title": "The Fear Of Final Falling",
    "file": "18-the-fear-of-final-falling.mp3",
    "duration": 646.02,
-   "bytes": 5168856
+   "bytes": 5168856,
+   "hash": "b1a2ec499a"
   },
   {
    "n": 19,
    "title": "Confirmation",
    "file": "19-confirmation.mp3",
    "duration": 525.38,
-   "bytes": 4203775
+   "bytes": 4203775,
+   "hash": "ea8ee2da28"
   },
   {
    "n": 20,
    "title": "Why Saints Persevere",
    "file": "20-why-saints-persevere.mp3",
    "duration": 443.27,
-   "bytes": 3546751
+   "bytes": 3546751,
+   "hash": "44995cc42c"
   },
   {
    "n": 21,
    "title": "Close",
    "file": "21-close.mp3",
    "duration": 318.95,
-   "bytes": 2552202
+   "bytes": 2552202,
+   "hash": "9a1238bf0f"
   }
  ],
  "m4b": {
   "file": "all-of-grace-modern.m4b",
   "bytes": 91566444,
-  "duration": 11177.5
+  "duration": 11177.5,
+  "hash": "33c5f063de"
  },
  "base": "https://files.books.freelygiv.ing/all-of-grace-modern/audio/",
  "art": "podcast.jpg",

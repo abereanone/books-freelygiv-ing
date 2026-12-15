@@ -2,7 +2,7 @@
 // published at once, in order (itunes:type serial). Submitted once to Apple, Spotify,
 // Amazon Music and Podcast Index; they pick up changes by themselves.
 import type { APIRoute } from 'astro';
-import { getAudiobooks, authorNames, bookAuthorSlug, bookCredits, plainText, AUDIO_FEED_EMAIL } from '../../../lib/data.js';
+import { getAudiobooks, audioUrl, authorNames, bookAuthorSlug, bookCredits, plainText, AUDIO_FEED_EMAIL } from '../../../lib/data.js';
 
 export function getStaticPaths() {
   return getAudiobooks({ includeDrafts: import.meta.env.DEV }).map(({ slug, book, audio }) => ({
@@ -37,7 +37,7 @@ export const GET: APIRoute = ({ props, site }) => {
     <item>
       <title>${esc(c.title)}</title>
       <description>${esc(`${book.title}, chapter ${c.n} of ${audio.chapters.length}. ${DISCLOSURE[book.lang] ?? DISCLOSURE.en}`)}</description>
-      <enclosure url="${esc(audio.base + c.file)}" length="${c.bytes}" type="audio/mpeg"/>
+      <enclosure url="${esc(audioUrl(audio, c))}" length="${c.bytes}" type="audio/mpeg"/>
       <guid isPermaLink="false">${esc(`${slug}-${c.n}`)}</guid>
       <pubDate>${new Date(start + i * 60_000).toUTCString()}</pubDate>
       <itunes:episode>${c.n}</itunes:episode>

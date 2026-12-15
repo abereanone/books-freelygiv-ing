@@ -12,153 +12,175 @@
    "title": "Dedication",
    "file": "01-dedication.mp3",
    "duration": 30.42,
-   "bytes": 244032
+   "bytes": 244032,
+   "hash": "a7c207ca65"
   },
   {
    "n": 2,
    "title": "Mission Statement",
    "file": "02-mission-statement.mp3",
    "duration": 14.2,
-   "bytes": 114262
+   "bytes": 114262,
+   "hash": "bd0ec83370"
   },
   {
    "n": 3,
    "title": "To Parents and Teachers",
    "file": "03-to-parents-and-teachers.mp3",
    "duration": 68.96,
-   "bytes": 552290
+   "bytes": 552290,
+   "hash": "3234c085e3"
   },
   {
    "n": 4,
    "title": "A Note for Children",
    "file": "04-a-note-for-children.mp3",
    "duration": 100.42,
-   "bytes": 804106
+   "bytes": 804106,
+   "hash": "963eec4416"
   },
   {
    "n": 5,
    "title": "1. Not Loving God as We Should",
    "file": "05-1-not-loving-god-as-we-should.mp3",
    "duration": 83.04,
-   "bytes": 664937
+   "bytes": 664937,
+   "hash": "cbaf9cfc3e"
   },
   {
    "n": 6,
    "title": "2. Forgetting to Thank God",
    "file": "06-2-forgetting-to-thank-god.mp3",
    "duration": 83.2,
-   "bytes": 666186
+   "bytes": 666186,
+   "hash": "bed92e214e"
   },
   {
    "n": 7,
    "title": "3. Not Praying Like We Should",
    "file": "07-3-not-praying-like-we-should.mp3",
    "duration": 88.86,
-   "bytes": 711538
+   "bytes": 711538,
+   "hash": "153bcddb8b"
   },
   {
    "n": 8,
    "title": "4. Not Listening to God’s Word",
    "file": "08-4-not-listening-to-gods-word.mp3",
    "duration": 78.69,
-   "bytes": 630279
+   "bytes": 630279,
+   "hash": "40377b6b47"
   },
   {
    "n": 9,
    "title": "5. Being Afraid Instead of Trusting God",
    "file": "09-5-being-afraid-instead-of-trusting-god.mp3",
    "duration": 87.52,
-   "bytes": 700890
+   "bytes": 700890,
+   "hash": "cd05e5e7f6"
   },
   {
    "n": 10,
    "title": "6. Not Obeying Our Parents",
    "file": "10-6-not-obeying-our-parents.mp3",
    "duration": 72.49,
-   "bytes": 580715
+   "bytes": 580715,
+   "hash": "1f00da1e64"
   },
   {
    "n": 11,
    "title": "7. Being Lazy About Doing What Is Right",
    "file": "11-7-being-lazy-about-doing-what-is-right.mp3",
    "duration": 90.12,
-   "bytes": 721580
+   "bytes": 721580,
+   "hash": "2e2311b78d"
   },
   {
    "n": 12,
    "title": "8. Being Impatient While Waiting",
    "file": "12-8-being-impatient-while-waiting.mp3",
    "duration": 99.59,
-   "bytes": 797433
+   "bytes": 797433,
+   "hash": "9bc8b70698"
   },
   {
    "n": 13,
    "title": "9. Getting Angry Too Quickly",
    "file": "13-9-getting-angry-too-quickly.mp3",
    "duration": 78.88,
-   "bytes": 631708
+   "bytes": 631708,
+   "hash": "55001afb02"
   },
   {
    "n": 14,
    "title": "10. Being Selfish Instead of Sharing",
    "file": "14-10-being-selfish-instead-of-sharing.mp3",
    "duration": 83.04,
-   "bytes": 664944
+   "bytes": 664944,
+   "hash": "0ada1fa839"
   },
   {
    "n": 15,
    "title": "11. Being Unkind to Brothers and Sisters",
    "file": "15-11-being-unkind-to-brothers-and-sisters.mp3",
    "duration": 97.4,
-   "bytes": 779886
+   "bytes": 779886,
+   "hash": "1378e54e73"
   },
   {
    "n": 16,
    "title": "12. Not Telling the Truth",
    "file": "16-12-not-telling-the-truth.mp3",
    "duration": 100.84,
-   "bytes": 807457
+   "bytes": 807457,
+   "hash": "c53fac6e06"
   },
   {
    "n": 17,
    "title": "13. Wanting What Others Have",
    "file": "17-13-wanting-what-others-have.mp3",
    "duration": 105.76,
-   "bytes": 846748
+   "bytes": 846748,
+   "hash": "1196b28713"
   },
   {
    "n": 18,
    "title": "14. Being Proud Instead of Humble",
    "file": "18-14-being-proud-instead-of-humble.mp3",
    "duration": 96.6,
-   "bytes": 773401
+   "bytes": 773401,
+   "hash": "ed76b621d6"
   },
   {
    "n": 19,
    "title": "15. Giving Up When Following Jesus Is Hard",
    "file": "19-15-giving-up-when-following-jesus-is-hard.mp3",
    "duration": 88.72,
-   "bytes": 710507
+   "bytes": 710507,
+   "hash": "09e1b2acce"
   },
   {
    "n": 20,
    "title": "16. Not Saying Sorry When We Sin",
    "file": "20-16-not-saying-sorry-when-we-sin.mp3",
    "duration": 89.79,
-   "bytes": 719065
+   "bytes": 719065,
+   "hash": "dd9c3b4f39"
   },
   {
    "n": 21,
    "title": "Remember This",
    "file": "21-remember-this.mp3",
    "duration": 39.12,
-   "bytes": 313626
+   "bytes": 313626,
+   "hash": "bfb7736784"
   }
  ],
  "m4b": {
   "file": "our-sin-his-mercy-childrens-devotions.m4b",
   "bytes": 12941006,
-  "duration": 1677.7
+  "duration": 1677.7,
+  "hash": "996ef939e5"
  },
  "base": "https://files.books.freelygiv.ing/our-sin-his-mercy-childrens-devotions/audio/",
  "art": "podcast.jpg",

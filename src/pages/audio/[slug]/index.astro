@@ -2,7 +2,7 @@
 // The audiobook player for one book: one <audio> element and the chapter list, nothing else
 // loaded. Remembers where the listener stopped (localStorage) and the speed they chose.
 import Base from '../../../layouts/Base.astro';
-import { getAudiobooks, authorNames, bookAuthorSlug, bookCredits, clock } from '../../../lib/data.js';
+import { getAudiobooks, audioUrl, authorNames, bookAuthorSlug, bookCredits, clock } from '../../../lib/data.js';
 import BIBLE_BOOKS from '../../../../audiobooks/ab/bible_books.json';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,7 @@ const bookUrl = `/books/${bookAuthorSlug(book)}/${slug}/`;
 const by = book.authors?.length ? authorNames(book.authors) : '';
 const audioPreparers = bookCredits(book, 'audioPreparer');
 const bookLang = book.lang && book.lang !== 'en' ? book.lang : undefined;
-const chapters = audio.chapters.map((c: any) => ({ ...c, src: audio.base + c.file }));
+const chapters = audio.chapters.map((c: any) => ({ ...c, src: audioUrl(audio, c) }));
 // The Bible (files named by book and chapter, "psa-023.mp3"): pick a book, then a chapter,
 // instead of one list of every chapter.
 const BIBLE_FILE = /^([a-z0-9]+)-(\d{3})\.mp3$/;
@@ -166,7 +166,7 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
     )}
 
     <p class="small">
-      {audio.m4b && <><a href={audio.base + audio.m4b.file} download>Download the whole book</a> (M4B with chapters, {Math.round(audio.m4b.bytes / 1e6)} MB) · </>}
+      {audio.m4b && <><a href={audioUrl(audio, audio.m4b)} download>Download the whole book</a> (M4B with chapters, {Math.round(audio.m4b.bytes / 1e6)} MB) · </>}
       <a href={bookUrl}>Book page</a>
     </p>
   </article>
@@ -259,7 +259,7 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
         if (!textBox || textFor === i) return;
         textFor = i;
         textOk = false;
-        const file = items[i].dataset.src.split('/').pop().replace(/\.mp3$/, '');
+        const file = items[i].dataset.src.split('?')[0].split('/').pop().replace(/\.mp3$/, '');
         fetch(textBox.dataset.base + file + '.json').then((r) => r.ok ? r.json() : Promise.reject()).then((vs) => {
           if (textFor !== i) return;
           document.getElementById('ab-text-title').textContent = items[i].dataset.title;

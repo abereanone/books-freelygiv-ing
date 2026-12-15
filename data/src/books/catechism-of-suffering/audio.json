@@ -12,69 +12,79 @@
    "title": "Catechism of Suffering",
    "file": "01-catechism-of-suffering.mp3",
    "duration": 34.28,
-   "bytes": 274995
+   "bytes": 274995,
+   "hash": "2c1fc3f17e"
   },
   {
    "n": 2,
    "title": "Introduction",
    "file": "02-introduction.mp3",
    "duration": 46.8,
-   "bytes": 375086
+   "bytes": 375086,
+   "hash": "fc9ed8ab26"
   },
   {
    "n": 3,
    "title": "How to Use This Catechism",
    "file": "03-how-to-use-this-catechism.mp3",
    "duration": 115.17,
-   "bytes": 921999
+   "bytes": 921999,
+   "hash": "fc6694b9dc"
   },
   {
    "n": 4,
    "title": "Section 1: The Reality of Suffering",
    "file": "04-section-1-the-reality-of-suffering.mp3",
    "duration": 182.81,
-   "bytes": 1463266
+   "bytes": 1463266,
+   "hash": "4d7bd0beda"
   },
   {
    "n": 5,
    "title": "Section 2: The God Who Reigns",
    "file": "05-section-2-the-god-who-reigns.mp3",
    "duration": 189.68,
-   "bytes": 1518221
+   "bytes": 1518221,
+   "hash": "3308662d4c"
   },
   {
    "n": 6,
    "title": "Section 3: The God Who Draws Near",
    "file": "06-section-3-the-god-who-draws-near.mp3",
    "duration": 191.45,
-   "bytes": 1532227
+   "bytes": 1532227,
+   "hash": "8e68335326"
   },
   {
    "n": 7,
    "title": "Section 4: The Purpose of Suffering",
    "file": "07-section-4-the-purpose-of-suffering.mp3",
    "duration": 201.43,
-   "bytes": 1612268
+   "bytes": 1612268,
+   "hash": "90503ef0c0"
   },
   {
    "n": 8,
    "title": "Section 5: The Comfort of the Saints",
    "file": "08-section-5-the-comfort-of-the-saints.mp3",
    "duration": 203.48,
-   "bytes": 1628570
+   "bytes": 1628570,
+   "hash": "8d189f2275"
   },
   {
    "n": 9,
    "title": "Section 6: The Glory to Come",
    "file": "09-section-6-the-glory-to-come.mp3",
    "duration": 192.7,
-   "bytes": 1542253
+   "bytes": 1542253,
+   "hash": "deb974efc5"
   }
  ],
  "m4b": {
   "file": "catechism-of-suffering.m4b",
   "bytes": 10681994,
-  "duration": 1357.8
+  "duration": 1357.8,
+  "hash": "101db340f8"
  },
  "base": "https://files.books.freelygiv.ing/catechism-of-suffering/audio/",
  "art": "podcast.jpg",

@@ -6,6 +6,7 @@ Loudness: -16 LUFS, peaks under -1.5 dBTP (podcast and YouTube norm). Web MP3s a
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -40,6 +41,12 @@ def probe(path: Path) -> float:
 
 CAST_GAP = {"same": 0.22, "turn": 0.38}   # cast runs: same voice continuing, or the voice changing
 TARGET_RMS = 10 ** (-20 / 20)              # cast runs: every voice brought to the same speaking level
+
+
+def md5(path: Path) -> str:
+    """First 10 hex digits of the file's MD5 (= R2's ETag for it). The site puts it on the file's URL
+    (?v=...), so a re-recorded chapter gets a new address and no browser plays a cached old copy."""
+    return hashlib.md5(path.read_bytes()).hexdigest()[:10]
 
 
 def tidy(a: np.ndarray) -> np.ndarray:
@@ -120,7 +127,8 @@ def build(book: dict, segments: list, out_dir: Path, cover: Path | None, log=pri
              "-metadata", f"album={book['title']}", "-metadata", f"artist={book['author'] or book['title']}",
              "-metadata", f"track={ci + 1}", str(mp3)])
         chapters.append({"n": ci + 1, "title": ch["title"], "file": mp3.name, "wav": str(wav),
-                         "duration": round(probe(mp3), 2), "bytes": mp3.stat().st_size, "timeline": timeline})
+                         "duration": round(probe(mp3), 2), "bytes": mp3.stat().st_size, "hash": md5(mp3),
+                         "timeline": timeline})
         log(f"  {mp3.name}  {chapters[-1]['duration'] / 60:.1f} min")
 
     # Whole book: one M4B with chapter marks and the cover.
@@ -149,8 +157,8 @@ def build(book: dict, segments: list, out_dir: Path, cover: Path | None, log=pri
         "slug": book["slug"], "title": book["title"], "author": book["author"], "lang": book["lang"],
         "source": book["source"], "engine": segments[0]["engine"] if segments else "",
         "duration": round(sum(c["duration"] for c in chapters), 2),
-        "chapters": [{k: c[k] for k in ("n", "title", "file", "duration", "bytes")} for c in chapters],
-        "m4b": {"file": m4b.name, "bytes": m4b.stat().st_size, "duration": round(probe(m4b), 2)},
+        "chapters": [{k: c[k] for k in ("n", "title", "file", "duration", "bytes", "hash")} for c in chapters],
+        "m4b": {"file": m4b.name, "bytes": m4b.stat().st_size, "hash": md5(m4b), "duration": round(probe(m4b), 2)},
     }
     (out_dir / "audio.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
     (out_dir / "timeline.json").write_text(json.dumps(

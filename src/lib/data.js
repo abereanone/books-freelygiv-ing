@@ -457,6 +457,12 @@ export function personPhotos(person, limit = 2) {
 
 export const AUDIO_FEED_EMAIL = "books@freelygiv.ing"; // owner email for podcast directories; forwards to Michael (Cloudflare Email Routing)
 
+// A file's URL with its content hash (?v=), so a re-recorded chapter gets a new address and no
+// browser or podcast app keeps playing a cached old copy.
+export function audioUrl(audio, item) {
+  return audio.base + item.file + (item.hash ? `?v=${item.hash}` : "");
+}
+
 export function getAudiobooks({ includeDrafts = false } = {}) {
   return getBooks().flatMap((book) => {
     const slug = bookSlugFromPath(book.path);
