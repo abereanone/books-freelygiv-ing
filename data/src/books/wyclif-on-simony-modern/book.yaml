@@ -1,0 +1,43 @@
+- title: On Simony (Modern English)
+  sortTitle: On Simony (Modern English)
+  hidden: true
+  credits:
+    - name: John Wyclif
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1380
+  addedDate: 2026-12-19
+  pages: 166
+  tags:
+    - modernized
+  description: "John Wyclif on simony, the buying and selling of spiritual things, newly translated from his Latin: why it is heresy, how it enters by the door of every church office, and how pope, bishops, lords and patrons must root it out."
+  license: CC0
+  path: /static/books/wyclif-on-simony-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: wyclif-on-simony
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/wyclif-on-simony-modern/wyclif-on-simony-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/wyclif-on-simony-modern/wyclif-on-simony-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/wyclif-on-simony-modern/wyclif-on-simony-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/wyclif-on-simony-modern/print-ready.zip

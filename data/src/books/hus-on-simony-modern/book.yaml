@@ -1,0 +1,43 @@
+- title: On Simony (Modern English)
+  sortTitle: On Simony (Modern English)
+  hidden: true
+  credits:
+    - name: Jan Hus
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1413
+  addedDate: 2026-12-19
+  pages: 166
+  tags:
+    - modernized
+  description: "Jan Hus on simony, the buying and selling of spiritual things, newly translated from his Czech: what heresy is, how pope, bishops, priests, monks and lords trade in holy things, and why what was freely received must be freely given."
+  license: CC0
+  path: /static/books/hus-on-simony-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: hus-on-simony
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/hus-on-simony-modern/hus-on-simony-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/hus-on-simony-modern/hus-on-simony-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/hus-on-simony-modern/hus-on-simony-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/hus-on-simony-modern/print-ready.zip

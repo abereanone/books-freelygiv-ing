@@ -1,0 +1,51 @@
+- title: Theses Sabbaticae
+  sortTitle: Theses Sabbaticae
+  hidden: true
+  credits:
+    - name: Thomas Shepard
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1649
+  addedDate: 2026-12-19
+  pages: 389
+  tags:
+    - classic
+  description: |-
+    Thomas Shepard of Cambridge, New England, on the fourth commandment, in numbered theses first preached as sermons to his congregation. He argues that a seventh part of our time is owed to God by a moral and perpetual law, not a ceremony of Moses; that the Sabbath was rightly changed to the first day of the week, the Lord's day of Christ's resurrection; that the day begins at evening; and how it is to be kept holy. Along the way he takes up whether the moral law is a rule of life to the believer, against the antinomians of his day.
+
+    The 1650 London printing, with the 1649 first printing deciding its misprints.
+  license: CC0
+  path: /static/books/theses-sabbaticae
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: theses-sabbaticae
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/theses-sabbaticae/theses-sabbaticae.html
+    - type: whatsNew
+      label: What's New?
+      sources:
+        - name: Compare
+          url: /static/books/theses-sabbaticae/theses-sabbaticae-whats-new.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/theses-sabbaticae/theses-sabbaticae.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/theses-sabbaticae/theses-sabbaticae.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/theses-sabbaticae/print-ready.zip

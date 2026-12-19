@@ -1,0 +1,33 @@
+- title: Evening by Evening
+  sortTitle: Evening by Evening
+  hidden: true
+  credits:
+    - person: charles-spurgeon
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1868
+  addedDate: 2026-12-19
+  pages: 374
+  tags:
+    - classic
+  description: "Evening by Evening (1868): Charles Spurgeon's readings for every evening of the year, a short meditation on a verse of Scripture for each day, in its first text."
+  license: CC0
+  path: /static/books/evening-by-evening
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: evening-by-evening
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/evening-by-evening/evening-by-evening.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/evening-by-evening/print-ready.zip

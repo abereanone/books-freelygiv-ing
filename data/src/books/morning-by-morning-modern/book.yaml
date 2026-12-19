@@ -1,0 +1,33 @@
+- title: Morning by Morning (Modern English)
+  sortTitle: Morning by Morning (Modern English)
+  hidden: true
+  credits:
+    - person: charles-spurgeon
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1866
+  addedDate: 2026-12-19
+  pages: 373
+  tags:
+    - modernized
+  description: "Morning by Morning in modern English: Charles Spurgeon's readings for every morning of the year, a short meditation on a verse of Scripture for each day."
+  license: CC0
+  path: /static/books/morning-by-morning-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: morning-by-morning
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/morning-by-morning-modern/morning-by-morning-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/morning-by-morning-modern/print-ready.zip

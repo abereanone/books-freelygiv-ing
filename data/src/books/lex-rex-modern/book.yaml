@@ -1,0 +1,43 @@
+- title: Lex, Rex (Modern English)
+  sortTitle: Lex, Rex (Modern English)
+  hidden: true
+  credits:
+    - name: Samuel Rutherford
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1644
+  addedDate: 2026-12-19
+  pages: 557
+  tags:
+    - modernized
+  description: "Samuel Rutherford's Lex, Rex in modern English: his argument, in forty-four Questions, that the king is under the law, made by the people and bound to them by covenant, and that subjects may lawfully defend themselves against a king's violence. Brought into today's words from the 1644 London printing."
+  license: CC0
+  path: /static/books/lex-rex-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: lex-rex
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/lex-rex-modern/lex-rex-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/lex-rex-modern/lex-rex-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/lex-rex-modern/lex-rex-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/lex-rex-modern/print-ready.zip

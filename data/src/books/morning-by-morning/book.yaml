@@ -1,0 +1,33 @@
+- title: Morning by Morning
+  sortTitle: Morning by Morning
+  hidden: true
+  credits:
+    - person: charles-spurgeon
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1866
+  addedDate: 2026-12-19
+  pages: 373
+  tags:
+    - classic
+  description: "Morning by Morning (1866): Charles Spurgeon's readings for every morning of the year, a short meditation on a verse of Scripture for each day, in its first text."
+  license: CC0
+  path: /static/books/morning-by-morning
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: morning-by-morning
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/morning-by-morning/morning-by-morning.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/morning-by-morning/print-ready.zip

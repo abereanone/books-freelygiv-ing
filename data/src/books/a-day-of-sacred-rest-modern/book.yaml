@@ -1,0 +1,46 @@
+- title: A Day of Sacred Rest (Modern English)
+  sortTitle: Day of Sacred Rest (Modern English)
+  hidden: true
+  credits:
+    - person: john-owen
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1671
+  addedDate: 2026-12-19
+  pages: 291
+  tags:
+    - modernized
+  description: |-
+    Owen's treatise on the Sabbath, written for his commentary on Hebrews and published first on its own. In six exercitations he traces the names of a day of sacred rest, its origin at the creation of the world, the law of nature and of the fourth commandment that requires it, the Jewish Sabbath and its end, and the Lord's day, the first day of the week, founded on Christ's resurrection and rest from his works; the last gives practical directions for keeping it, steering between Pharisaic rigor and careless liberty.
+
+    The 1671 London first edition.
+  license: CC0
+  path: /static/books/a-day-of-sacred-rest-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: a-day-of-sacred-rest
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/a-day-of-sacred-rest-modern/a-day-of-sacred-rest-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/a-day-of-sacred-rest-modern/a-day-of-sacred-rest-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/a-day-of-sacred-rest-modern/a-day-of-sacred-rest-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/a-day-of-sacred-rest-modern/print-ready.zip

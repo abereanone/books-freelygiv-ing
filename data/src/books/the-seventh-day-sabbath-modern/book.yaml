@@ -1,0 +1,43 @@
+- title: Questions about the Nature and Perpetuity of the Seventh-Day Sabbath (Modern English)
+  sortTitle: Questions about the Nature and Perpetuity of the Seventh-Day Sabbath (Modern English)
+  hidden: true
+  credits:
+    - person: john-bunyan
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1685
+  addedDate: 2026-12-19
+  pages: 70
+  tags:
+    - modernized
+  description: "Bunyan's answer to those who would bring the Jewish seventh-day Sabbath back upon the churches, put as five questions: whether the seventh day is known by the light of nature, whether it was kept before Moses, whether the Gentiles were bound by it, whether it fell with the other ceremonies, and what day Christians are to keep. He shows from the resurrection, the meetings of the first churches, Pentecost and the collections for the saints that the first day of the week, the Lord's day, is the Christian Sabbath."
+  license: CC0
+  path: /static/books/the-seventh-day-sabbath-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-seventh-day-sabbath
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-seventh-day-sabbath-modern/the-seventh-day-sabbath-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-seventh-day-sabbath-modern/the-seventh-day-sabbath-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-seventh-day-sabbath-modern/the-seventh-day-sabbath-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-seventh-day-sabbath-modern/print-ready.zip

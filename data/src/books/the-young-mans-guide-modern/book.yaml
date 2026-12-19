@@ -1,0 +1,43 @@
+- title: The Young Man's Guide (Modern English)
+  sortTitle: Young Man's Guide (Modern English)
+  hidden: true
+  credits:
+    - person: thomas-gouge
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1676
+  addedDate: 2026-12-19
+  pages: 215
+  tags:
+    - modernized
+  description: "Thomas Gouge to the young men of London in modern English, on Ecclesiastes 12:1, “Remember now your Creator in the days of your youth”: why to begin with God early, the six vices of youth, honest dealing in a trade, company, money and pleasure, and how to order a whole life by godliness."
+  license: CC0
+  path: /static/books/the-young-mans-guide-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-young-mans-guide
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-young-mans-guide-modern/the-young-mans-guide-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-young-mans-guide-modern/the-young-mans-guide-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-young-mans-guide-modern/the-young-mans-guide-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-young-mans-guide-modern/print-ready.zip

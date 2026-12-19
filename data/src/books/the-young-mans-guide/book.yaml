@@ -1,0 +1,48 @@
+- title: The Young Man's Guide
+  sortTitle: Young Man's Guide
+  hidden: true
+  credits:
+    - person: thomas-gouge
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1676
+  addedDate: 2026-12-19
+  pages: 219
+  tags:
+    - classic
+  description: "Thomas Gouge to the young men of London on Ecclesiastes 12:1, “Remember now thy Creator in the days of thy youth”: why to begin with God early, the six vices of youth, honest dealing in a trade, company, money and pleasure, and how to order a whole life by godliness."
+  license: CC0
+  path: /static/books/the-young-mans-guide
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-young-mans-guide
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-young-mans-guide/the-young-mans-guide.html
+    - type: whatsNew
+      label: What's New?
+      sources:
+        - name: Compare
+          url: /static/books/the-young-mans-guide/the-young-mans-guide-whats-new.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-young-mans-guide/the-young-mans-guide.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-young-mans-guide/the-young-mans-guide.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-young-mans-guide/print-ready.zip

@@ -1,0 +1,43 @@
+- title: The Sabbath’s Sanctification (Modern English)
+  sortTitle: Sabbath’s Sanctification (Modern English)
+  hidden: true
+  credits:
+    - person: william-gouge
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1641
+  addedDate: 2026-12-19
+  pages: 79
+  tags:
+    - modernized
+  description: "William Gouge's short catechism on keeping the Lord's day, taught for years in his own household: why the Sabbath is moral, how all its hours are to be spent in duties of piety and mercy, why the Lord's day is the Christian's Sabbath, the errors about it, and thirteen motives to keep it holy."
+  license: CC0
+  path: /static/books/the-sabbaths-sanctification-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-sabbaths-sanctification
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-sabbaths-sanctification-modern/the-sabbaths-sanctification-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-sabbaths-sanctification-modern/the-sabbaths-sanctification-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-sabbaths-sanctification-modern/the-sabbaths-sanctification-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-sabbaths-sanctification-modern/print-ready.zip
