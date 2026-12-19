@@ -1,0 +1,73 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: bunyan-sabbath-then-or-day-rest
+  text: 'A Sabbath then, or day of rest from worldly affairs to solemnize worship to God in, all good men do by nature conclude is meet, yea, necessary: yet that, not nature, but God reveals.'
+  author: john-bunyan
+  book: the-seventh-day-sabbath
+  chapter: To the Reader
+  anchor: to-the-reader-h1
+  topics: [worship]
+  scripture: []
+  words: 34
+  status: candidate
+  featured: false
+  background: {dark: forest-20.jpg, light: light-33.jpg, solid: rust}
+  added: '2026-12-19'
+  tone: solid
+- id: bunyan-rest-to-come-which-seventh
+  text: A rest to come, of which the seventh day in which God rested, and the land of Canaan, was a type; which rest begins in Christ now, and shall be consummated in glory.
+  author: john-bunyan
+  book: the-seventh-day-sabbath
+  chapter: Question IV
+  anchor: question-4-h1
+  topics: [heaven, christ]
+  scripture: ['Hebrews 4:9']
+  words: 33
+  status: candidate
+  featured: false
+  background: {dark: sky-44.jpg, light: light-35.jpg, solid: evergreen}
+  added: '2026-12-19'
+  tone: light
+- id: bunyan-christ-nor-his-father-gives
+  text: Christ, nor his Father, gives grace by the law, no not by that law in which is contained the old Seventh-day-sabbath it self.
+  author: john-bunyan
+  book: the-seventh-day-sabbath
+  chapter: 'Question: Why No More Is Spoken of Its Institution'
+  anchor: question-5-h10
+  topics: [grace]
+  scripture: []
+  words: 23
+  status: candidate
+  featured: false
+  background: {dark: sky-50.jpg, light: light-51.jpg, solid: burgundy}
+  added: '2026-12-19'
+  tone: light
+- id: bunyan-you-know-church-worship-duty
+  text: You know church-worship is a duty so long as we are in the world, and so long also is this of making collections for the saints.
+  author: john-bunyan
+  book: the-seventh-day-sabbath
+  chapter: 'Question: Another Reason for the Collection on This Day'
+  anchor: question-5-h6
+  topics: [church, worship]
+  scripture: ['1 Corinthians 16:2']
+  words: 26
+  status: candidate
+  featured: false
+  background: {dark: forest-14.jpg, light: light-40.jpg, solid: navy}
+  added: '2026-12-19'
+  tone: dark
+- id: bunyan-do-you-i-say-that
+  text: Do you, I say, that love the Lord Jesus, keep close to his Testament, his word, his Gospel, and observe HIS Holy-day.
+  author: john-bunyan
+  book: the-seventh-day-sabbath
+  chapter: A Caution in Conclusion
+  anchor: question-5-h11
+  topics: [worship, christ]
+  scripture: ['Revelation 1:10']
+  words: 22
+  status: candidate
+  featured: false
+  background: {dark: forest-15.jpg, light: light-41.jpg, solid: violet}
+  added: '2026-12-19'
+  tone: solid

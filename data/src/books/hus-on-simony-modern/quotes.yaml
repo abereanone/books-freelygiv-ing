@@ -1,0 +1,87 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: hus-dear-christ-while-he-lived
+  text: Dear Christ, while he lived here, obeyed his Father in everything; so Antichrist will be against Christ in everything.
+  author: Jan Hus
+  book: hus-on-simony-modern
+  chapter: '[A]'
+  anchor: chapter-2-h1
+  topics: [christ]
+  scripture: []
+  words: 19
+  status: candidate
+  featured: false
+  background: {dark: sky-33.jpg, light: light-39.jpg, solid: teal}
+  added: '2026-12-19'
+  tone: light
+- id: hus-office-pope-like-office-apostles
+  text: 'The office of the pope, like the office of the apostles, is this: to preach the word of God, to administer holy things, and to pray diligently to God for the people.'
+  author: Jan Hus
+  book: hus-on-simony-modern
+  chapter: '[C]'
+  anchor: chapter-4-h1
+  topics: [preaching, church, prayer]
+  scripture: []
+  words: 32
+  status: candidate
+  featured: false
+  background: {dark: road-02.jpg, light: light-50.jpg, solid: rust}
+  added: '2026-12-19'
+  tone: dark
+- id: hus-peter-too-when-he-was
+  text: Peter too, when he was in Rome, did not press the disobedient to the faith by power, but by preaching the word of God.
+  author: Jan Hus
+  book: hus-on-simony-modern
+  chapter: '[F]'
+  anchor: chapter-4-h1
+  topics: [preaching, evangelism]
+  scripture: []
+  words: 24
+  status: candidate
+  featured: false
+  background: {dark: road-04.jpg, light: light-40.jpg, solid: evergreen}
+  added: '2026-12-19'
+  tone: solid
+- id: hus-but-apostles-laid-their-hands
+  text: But the apostles laid their hands on people not for money, but freely, for their salvation.
+  author: Jan Hus
+  book: hus-on-simony-modern
+  chapter: '[G]'
+  anchor: chapter-4-h1
+  topics: [freely-given]
+  scripture: ['Matthew 10:8']
+  words: 16
+  status: candidate
+  featured: false
+  background: {dark: road-05.jpg, light: light-41.jpg, solid: burgundy}
+  added: '2026-12-19'
+  tone: dark
+- id: hus-heirs-balaam-who-prophesied-for
+  text: The heirs of Balaam, who prophesied for a pagan king for money, are those who preach for money and to get money.
+  author: Jan Hus
+  book: hus-on-simony-modern
+  chapter: '[B]'
+  anchor: chapter-3-h1
+  topics: [preaching, freely-given]
+  scripture: ['2 Peter 2:15']
+  words: 22
+  status: candidate
+  featured: false
+  background: {dark: road-01.jpg, light: light-42.jpg, solid: navy}
+  added: '2026-12-19'
+  tone: solid
+- id: hus-let-us-keep-obedience-to
+  text: Let us keep obedience to our very first Father, Jesus Christ, and follow him in humility, in chastity, and in poverty; for so we shall by no means go astray.
+  author: Jan Hus
+  book: hus-on-simony-modern
+  chapter: '[G]'
+  anchor: chapter-6-h1
+  topics: [christ, humility, holiness]
+  scripture: []
+  words: 30
+  status: candidate
+  featured: false
+  background: {dark: sky-28.jpg, light: light-44.jpg, solid: violet}
+  added: '2026-12-19'
+  tone: light

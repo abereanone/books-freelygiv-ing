@@ -1027,22 +1027,6 @@
         "spine.jpg": "c5330352f259c586cd5ca4978e58e571fdfa1c78bc01bf528bac750c1ef3f08d"
       }
     },
-    "hus-on-simony": {
-      "book": "jan-hus/hus-on-simony",
-      "version": "v1",
-      "release": "2026.12.18",
-      "synced": "2026-12-19",
-      "files": {
-        "hus-on-simony.pdf": "31e8686ca27f8ae5a1038b0f5979fb97418febf16cfb0fbfac14f9b2451a60cb",
-        "hus-on-simony.epub": "6864f76abfb62cd41a3eab9a4b1b5f35581c8cdd04422506008dc98ad810f588",
-        "print-ready.zip": "1922614da12bfd46d30642aa33e32d75ff35124d07b643005db314a5673be7d1",
-        "hus-on-simony.html": "ec3d0f4dc16a75f6306de8ff5b38513d57f58505502e4497f095b69e69d78e71",
-        "hus-on-simony-whats-new.html": "2acbe1bcb9b38cca4e13bb5491851e3c64c42f426194664393e70cdcf097a0cd",
-        "cover.jpg": "bc7afa477917b44bd9a449c0149ba0452647d8c5cc6255e6f399aa0d96299ec2",
-        "back-cover.jpg": "16c8207229940662d69e5dea40a53988fc6d95a5f8b63395188f86e0c8b7602c",
-        "spine.jpg": "da602f6f627e40f838593dcd3385d4ef232036938aee7ad74fbd58f207453bb6"
-      }
-    },
     "hus-on-simony-modern": {
       "book": "jan-hus/hus-on-simony",
       "version": "v1",
@@ -1118,22 +1102,6 @@
         "cover.jpg": "fd1ee9a65af42c582dc82625fe8fe4337cfe88c966efa58b6065d0519c67cf0f",
         "back-cover.jpg": "783106fd1e8e6eaf8445ccf27373e212b9bc0a3e2e8c66c3588b2d0677a95c9f",
         "spine.jpg": "053c024dd541c8f458683d8f0cc1eda7520cae4cb9e6e46983596881e6e29dd5"
-      }
-    },
-    "wyclif-on-simony": {
-      "book": "john-wyclif/wyclif-on-simony",
-      "version": "v1",
-      "release": "2026.12.18",
-      "synced": "2026-12-19",
-      "files": {
-        "wyclif-on-simony.pdf": "5d5167e8b2bf3da050d34eee779e96a1c3bee21da0ca8438ee077f89dec56c83",
-        "wyclif-on-simony.epub": "d8db448d1bee51393eb595a05c44e59cd6051f30552f2e98ece021068ccefc20",
-        "print-ready.zip": "00b0a94c0fa14f9aa864fe445379af8324e04043848cbef46c41dea0f91fe4c7",
-        "wyclif-on-simony.html": "9197b331bd2d680c395f9b1a43091e22f548594da8a849f883f6f330c5dde52d",
-        "wyclif-on-simony-whats-new.html": "0ee7c36e498de8c693b416c653edce4f9d108a4b6d9cae9d812c0f1edff76b20",
-        "cover.jpg": "f14f35cfc3996a3b30b2bee41d0035f2a3d71b14cc9b663bfe3b15a06b16f00a",
-        "back-cover.jpg": "e97d0a5942d817991e544ec36c17368549974e6e48c42061851ef5d289ebd87d",
-        "spine.jpg": "13b32f22a1ec3e3e8a683280815125a112749c51dd58c1a1cb20d6a713867f5a"
       }
     },
     "wyclif-on-simony-modern": {

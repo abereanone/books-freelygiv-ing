@@ -1,0 +1,101 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: spurgeon-dishonor-not-thy-lord-master
+  text: Dishonor not thy Lord and Master by unworthy doubts and fears; but be strong in faith, giving glory to God.
+  author: charles-spurgeon
+  book: morning-by-morning
+  chapter: p. 249
+  anchor: ''
+  topics: [faith, fear]
+  scripture: []
+  words: 20
+  status: candidate
+  featured: false
+  background: {dark: sky-32.jpg, light: light-27.jpg, solid: teal}
+  added: '2026-12-19'
+  tone: light
+- id: spurgeon-thy-sins-trouble-thee-but
+  text: Thy sins trouble thee; but God has cast thy sins behind His back, and thou art accepted in the Righteous One.
+  author: charles-spurgeon
+  book: morning-by-morning
+  chapter: p. 272
+  anchor: ''
+  topics: [forgiveness, assurance]
+  scripture: []
+  words: 21
+  status: candidate
+  featured: false
+  background: {dark: road-03.jpg, light: light-39.jpg, solid: rust}
+  added: '2026-12-19'
+  tone: solid
+- id: spurgeon-cold-admiration-when-studying-works
+  text: Cold admiration, when studying the works of God, any one may have; but the warmth of love can only be kindled in the heart by God’s Spirit.
+  author: charles-spurgeon
+  book: morning-by-morning
+  chapter: p. 168
+  anchor: ''
+  topics: [love, holy-spirit]
+  scripture: []
+  words: 27
+  status: candidate
+  featured: false
+  background: {dark: forest-26.jpg, light: light-44.jpg, solid: evergreen}
+  added: '2026-12-19'
+  tone: dark
+- id: spurgeon-lord-jesus-deep-sea-joy
+  text: The Lord Jesus is a deep sea of joy; my soul shall dive therein, shall be swallowed up in the delights of His society.
+  author: charles-spurgeon
+  book: morning-by-morning
+  chapter: p. 172
+  anchor: ''
+  topics: [christ, joy]
+  scripture: []
+  words: 24
+  status: candidate
+  featured: false
+  background: {dark: sky-34.jpg, light: light-28.jpg, solid: burgundy}
+  added: '2026-12-19'
+  tone: light
+- id: spurgeon-wherever-christ-there-god-whatever
+  text: Wherever Christ is, there is God; and whatever Christ does is the act of the Most High.
+  author: charles-spurgeon
+  book: morning-by-morning
+  chapter: p. 237
+  anchor: ''
+  topics: [christ]
+  scripture: []
+  words: 17
+  status: candidate
+  featured: false
+  background: {dark: sky-40.jpg, light: light-36.jpg, solid: navy}
+  added: '2026-12-19'
+  tone: light
+- id: spurgeon-jesus-star-sea-though-there
+  text: Jesus is the star of the sea; and though there be sorrow upon the sea, when Jesus is on it there is joy too.
+  author: charles-spurgeon
+  book: morning-by-morning
+  chapter: p. 263
+  anchor: ''
+  topics: [christ, joy, affliction]
+  scripture: []
+  words: 24
+  status: candidate
+  featured: false
+  background: {dark: sky-35.jpg, light: light-47.jpg, solid: violet}
+  added: '2026-12-19'
+  tone: light
+- id: spurgeon-hidden-unfelt-unconfessed-iniquity-true
+  text: Hidden, unfelt, unconfessed iniquity is the true leprosy; but when sin is seen and felt, it has received its death-blow, and the Lord looks with eyes of mercy upon the soul afflicted with it.
+  author: charles-spurgeon
+  book: morning-by-morning
+  chapter: p. 278
+  anchor: ''
+  topics: [sin, repentance]
+  scripture: []
+  words: 34
+  status: candidate
+  featured: false
+  background: {dark: storm-15.jpg, light: light-38.jpg, solid: teal}
+  added: '2026-12-19'
+  tone: solid

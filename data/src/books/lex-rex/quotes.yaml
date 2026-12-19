@@ -1,0 +1,87 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: rutherford-truth-to-christ-cannot-be
+  text: Truth to Christ, cannot be treason to Caesar
+  author: Samuel Rutherford
+  book: lex-rex
+  chapter: The Preface
+  anchor: preface-h1
+  topics: [christ, conscience]
+  scripture: []
+  words: 8
+  status: candidate
+  featured: false
+  background: {dark: sky-42.jpg, light: light-45.jpg, solid: teal}
+  added: '2026-12-19'
+  tone: light
+- id: rutherford-we-must-be-subject-to
+  text: We must be subject to all powers that are of God, not only for wrath, but for conscience.
+  author: Samuel Rutherford
+  book: lex-rex
+  chapter: Question XX
+  anchor: question-20-h1
+  topics: [conscience]
+  scripture: ['Romans 13:5']
+  words: 18
+  status: candidate
+  featured: false
+  background: {dark: road-02.jpg, light: light-46.jpg, solid: rust}
+  added: '2026-12-19'
+  tone: dark
+- id: rutherford-god-hath-not-said-to
+  text: God hath not said to me in any moral law, Be thou killed, tortured, beheaded; but only, be thou patient, if God deliver thee to wicked men’s hands, to suffer these things.
+  author: Samuel Rutherford
+  book: lex-rex
+  chapter: Question XXVIII
+  anchor: question-28-h1
+  topics: [patience, affliction]
+  scripture: []
+  words: 32
+  status: candidate
+  featured: false
+  background: {dark: winter-03.jpg, light: light-48.jpg, solid: evergreen}
+  added: '2026-12-19'
+  tone: solid
+- id: rutherford-god-alloweth-security-to-no
+  text: God alloweth security to no man, nor that his angels shall guard them, but only when they are in their ways, and the service of God; else, There is no peace to the wicked.
+  author: Samuel Rutherford
+  book: lex-rex
+  chapter: Question XXXIV
+  anchor: question-34-h1
+  topics: [peace, providence]
+  scripture: ['Isaiah 48:22']
+  words: 34
+  status: candidate
+  featured: false
+  background: {dark: sky-29.jpg, light: light-49.jpg, solid: burgundy}
+  added: '2026-12-19'
+  tone: light
+- id: rutherford-god-no-less-creator-sovereignty
+  text: God is no less the Creator of Sovereignty, than of the soul of man.
+  author: Samuel Rutherford
+  book: lex-rex
+  chapter: Question XXXV
+  anchor: question-35-h1
+  topics: [providence]
+  scripture: []
+  words: 14
+  status: candidate
+  featured: false
+  background: {dark: sky-43.jpg, light: light-51.jpg, solid: navy}
+  added: '2026-12-19'
+  tone: dark
+- id: rutherford-sword-communicable-to-men-but
+  text: The sword is communicable to men; but the headship of Christ is communicable to no King, nor to any created shoulders.
+  author: Samuel Rutherford
+  book: lex-rex
+  chapter: Question XLII
+  anchor: question-42-h1
+  topics: [christ, church]
+  scripture: []
+  words: 21
+  status: candidate
+  featured: false
+  background: {dark: sky-30.jpg, light: light-52.jpg, solid: violet}
+  added: '2026-12-19'
+  tone: light

@@ -1,0 +1,87 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: shepard-if-sin-which-transgression-law
+  text: If sin (which is the transgression of the law) be the greatest evil, then holiness (which is our conformity to the law) is our greatest good.
+  author: Thomas Shepard
+  book: theses-sabbaticae
+  chapter: Thesis 81.
+  anchor: part-1-morality-h1
+  topics: [holiness, sin]
+  scripture: ['1 John 3:4']
+  words: 26
+  status: candidate
+  featured: false
+  background: {dark: forest-24.jpg, light: light-52.jpg, solid: rust}
+  added: '2026-12-19'
+  tone: solid
+- id: shepard-though-grace-abounds-where-sin
+  text: Though grace abounds where sin abounds, yet ‘tis not to all sinners (for then all should be saved) but to such as receive abundance of grace by faith
+  author: Thomas Shepard
+  book: theses-sabbaticae
+  chapter: Thesis 117.
+  anchor: part-1-morality-h1
+  topics: [grace, faith]
+  scripture: ['Romans 5:17']
+  words: 28
+  status: candidate
+  featured: false
+  background: {dark: sky-53.jpg, light: light-27.jpg, solid: evergreen}
+  added: '2026-12-19'
+  tone: light
+- id: shepard-free-grace-god-in-christ
+  text: The free-grace of God in Christ (not works) is the only sure foundation of justifying faith, or upon which faith is built
+  author: Thomas Shepard
+  book: theses-sabbaticae
+  chapter: Thesis 119.
+  anchor: part-1-morality-h1
+  topics: [grace, faith]
+  scripture: ['Romans 3:24']
+  words: 22
+  status: candidate
+  featured: false
+  background: {dark: sky-54.jpg, light: light-28.jpg, solid: burgundy}
+  added: '2026-12-19'
+  tone: light
+- id: shepard-whole-law-god-was-writ
+  text: 'The whole law of God was writ on tables of stone, to continue there: so the whole law of God is writ on stony hearts by nature to continue thereon.'
+  author: Thomas Shepard
+  book: theses-sabbaticae
+  chapter: Thesis 143.
+  anchor: part-1-morality-h1
+  topics: [heart, sin]
+  scripture: []
+  words: 30
+  status: candidate
+  featured: false
+  background: {dark: forest-30.jpg, light: light-51.jpg, solid: navy}
+  added: '2026-12-19'
+  tone: dark
+- id: shepard-word-sabbath-properly-signifies-not
+  text: The word Sabbath properly signifies, not common, but sacred or holy rest.
+  author: Thomas Shepard
+  book: theses-sabbaticae
+  chapter: Thesis 1.
+  anchor: part-4-sanctification-h1
+  topics: [worship]
+  scripture: []
+  words: 12
+  status: candidate
+  featured: false
+  background: {dark: forest-31.jpg, light: light-47.jpg, solid: violet}
+  added: '2026-12-19'
+  tone: solid
+- id: shepard-truth-hath-ever-spread-by
+  text: Truth hath ever spread by opposition and persecution; but error being a child of Satan hath fled by a zealous resisting of it.
+  author: Thomas Shepard
+  book: theses-sabbaticae
+  chapter: Thesis 20.
+  anchor: part-4-sanctification-h1
+  topics: [church, satan]
+  scripture: []
+  words: 23
+  status: candidate
+  featured: false
+  background: {dark: forest-32.jpg, light: light-29.jpg, solid: teal}
+  added: '2026-12-19'
+  tone: dark

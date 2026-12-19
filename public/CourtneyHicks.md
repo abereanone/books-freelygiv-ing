@@ -8,7 +8,7 @@ one, and the next sync picks it up.
 
 - Last sync: 2026-12-19
 - Release: 2026.12.18
-- Editions in the release: 82; on the site: 62; hidden: 20; not imported or not updated: 0
+- Editions in the release: 80; on the site: 80; hidden: 0; not imported or not updated: 0
 
 ## Editions
 
@@ -20,20 +20,19 @@ one, and the next sync picks it up.
 | the-gospel-ministers-maintenance-vindicated-modern | v1 | on the site | https://books.freely.giving/books/benjamin-keach/the-gospel-ministers-maintenance-vindicated-modern/ |
 | all-of-grace | v17 | on the site | https://books.freely.giving/books/charles-spurgeon/all-of-grace/ |
 | all-of-grace-modern | v2 | on the site | https://books.freely.giving/books/charles-spurgeon/all-of-grace-modern/ |
-| morning-by-morning | v1 | imported, hidden until the site owner finishes it |  |
-| evening-by-evening | v1 | imported, hidden until the site owner finishes it |  |
-| morning-by-morning-modern | v1.1 | imported, hidden until the site owner finishes it |  |
-| evening-by-evening-modern | v1.1 | imported, hidden until the site owner finishes it |  |
-| hus-on-simony | v1 | imported, hidden until the site owner finishes it |  |
-| hus-on-simony-modern | v1 | imported, hidden until the site owner finishes it |  |
+| morning-by-morning | v1 | on the site | https://books.freely.giving/books/charles-spurgeon/morning-by-morning/ |
+| evening-by-evening | v1 | on the site | https://books.freely.giving/books/charles-spurgeon/evening-by-evening/ |
+| morning-by-morning-modern | v1.1 | on the site | https://books.freely.giving/books/charles-spurgeon/morning-by-morning-modern/ |
+| evening-by-evening-modern | v1.1 | on the site | https://books.freely.giving/books/charles-spurgeon/evening-by-evening-modern/ |
+| hus-on-simony-modern | v1 | on the site | https://books.freely.giving/books/courtney-hicks/hus-on-simony-modern/ |
 | grace-abounding | v3.1 | on the site | https://books.freely.giving/books/john-bunyan/grace-abounding/ |
 | grace-abounding-modern | v2 | on the site | https://books.freely.giving/books/john-bunyan/grace-abounding-modern/ |
 | the-pilgrims-progress | v17 | on the site | https://books.freely.giving/books/john-bunyan/the-pilgrims-progress/ |
 | the-pilgrims-progress-modern | v1 | on the site | https://books.freely.giving/books/john-bunyan/the-pilgrims-progress-modern/ |
 | the-resurrection-of-the-dead | v1.1 | on the site | https://books.freely.giving/books/john-bunyan/the-resurrection-of-the-dead/ |
 | the-resurrection-of-the-dead-modern | v1 | on the site | https://books.freely.giving/books/john-bunyan/the-resurrection-of-the-dead-modern/ |
-| the-seventh-day-sabbath | v1 | imported, hidden until the site owner finishes it |  |
-| the-seventh-day-sabbath-modern | v1 | imported, hidden until the site owner finishes it |  |
+| the-seventh-day-sabbath | v1 | on the site | https://books.freely.giving/books/john-bunyan/the-seventh-day-sabbath/ |
+| the-seventh-day-sabbath-modern | v1 | on the site | https://books.freely.giving/books/john-bunyan/the-seventh-day-sabbath-modern/ |
 | institutes-of-the-christian-religion-volume-1 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-1/ |
 | institutes-of-the-christian-religion-volume-2 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-2/ |
 | institutes-of-the-christian-religion-volume-3 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-3/ |
@@ -46,8 +45,8 @@ one, and the next sync picks it up.
 | institutes-of-the-christian-religion-modern-volume-4 | v1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-4/ |
 | institutes-of-the-christian-religion-modern-volume-5 | v1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-5/ |
 | institutes-of-the-christian-religion-modern-volume-6 | v1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-6/ |
-| a-day-of-sacred-rest | v1 | imported, hidden until the site owner finishes it |  |
-| a-day-of-sacred-rest-modern | v1 | imported, hidden until the site owner finishes it |  |
+| a-day-of-sacred-rest | v1 | on the site | https://books.freely.giving/books/john-owen/a-day-of-sacred-rest/ |
+| a-day-of-sacred-rest-modern | v1 | on the site | https://books.freely.giving/books/john-owen/a-day-of-sacred-rest-modern/ |
 | indwelling-sin | v3.1 | on the site | https://books.freely.giving/books/john-owen/indwelling-sin/ |
 | indwelling-sin-modern | v1 | on the site | https://books.freely.giving/books/john-owen/indwelling-sin-modern/ |
 | of-temptation | v3.1 | on the site | https://books.freely.giving/books/john-owen/of-temptation/ |
@@ -56,8 +55,7 @@ one, and the next sync picks it up.
 | the-death-of-death-modern | v2 | on the site | https://books.freely.giving/books/john-owen/the-death-of-death-modern/ |
 | the-mortification-of-sin | v4.1 | on the site | https://books.freely.giving/books/john-owen/the-mortification-of-sin/ |
 | the-mortification-of-sin-modern | v1 | on the site | https://books.freely.giving/books/john-owen/the-mortification-of-sin-modern/ |
-| wyclif-on-simony | v1 | imported, hidden until the site owner finishes it |  |
-| wyclif-on-simony-modern | v1 | imported, hidden until the site owner finishes it |  |
+| wyclif-on-simony-modern | v1 | on the site | https://books.freely.giving/books/courtney-hicks/wyclif-on-simony-modern/ |
 | a-surprising-work-of-god | v1.1 | on the site | https://books.freely.giving/books/jonathan-edwards/a-surprising-work-of-god/ |
 | a-surprising-work-of-god-modern | v1 | on the site | https://books.freely.giving/books/jonathan-edwards/a-surprising-work-of-god-modern/ |
 | religious-affections | v1.1 | on the site | https://books.freely.giving/books/jonathan-edwards/religious-affections/ |
@@ -68,8 +66,8 @@ one, and the next sync picks it up.
 | the-bruised-reed-modern | v1 | on the site | https://books.freely.giving/books/richard-sibbes/the-bruised-reed-modern/ |
 | the-glorious-feast-of-the-gospel | v16.1 | on the site | https://books.freely.giving/books/richard-sibbes/the-glorious-feast-of-the-gospel/ |
 | the-glorious-feast-of-the-gospel-modern | v1 | on the site | https://books.freely.giving/books/richard-sibbes/the-glorious-feast-of-the-gospel-modern/ |
-| lex-rex | v1 | imported, hidden until the site owner finishes it |  |
-| lex-rex-modern | v1 | imported, hidden until the site owner finishes it |  |
+| lex-rex | v1 | on the site | https://books.freely.giving/books/courtney-hicks/lex-rex/ |
+| lex-rex-modern | v1 | on the site | https://books.freely.giving/books/courtney-hicks/lex-rex-modern/ |
 | the-crook-in-the-lot | v3 | on the site | https://books.freely.giving/books/thomas-boston/the-crook-in-the-lot/ |
 | the-crook-in-the-lot-modern | v2 | on the site | https://books.freely.giving/books/thomas-boston/the-crook-in-the-lot-modern/ |
 | precious-remedies-against-satans-devices | v3.1 | on the site | https://books.freely.giving/books/thomas-brooks/precious-remedies-against-satans-devices/ |
@@ -78,10 +76,10 @@ one, and the next sync picks it up.
 | the-secret-key-of-heaven-modern | v1 | on the site | https://books.freely.giving/books/thomas-brooks/the-secret-key-of-heaven-modern/ |
 | the-surest-way-of-thriving | v2.1 | on the site | https://books.freely.giving/books/thomas-gouge/the-surest-way-of-thriving/ |
 | the-surest-way-of-thriving-modern | v2 | on the site | https://books.freely.giving/books/thomas-gouge/the-surest-way-of-thriving-modern/ |
-| the-young-mans-guide | v1 | imported, hidden until the site owner finishes it |  |
-| the-young-mans-guide-modern | v1 | imported, hidden until the site owner finishes it |  |
-| theses-sabbaticae | v1 | imported, hidden until the site owner finishes it |  |
-| theses-sabbaticae-modern | v1 | imported, hidden until the site owner finishes it |  |
+| the-young-mans-guide | v1 | on the site | https://books.freely.giving/books/thomas-gouge/the-young-mans-guide/ |
+| the-young-mans-guide-modern | v1 | on the site | https://books.freely.giving/books/thomas-gouge/the-young-mans-guide-modern/ |
+| theses-sabbaticae | v1 | on the site | https://books.freely.giving/books/courtney-hicks/theses-sabbaticae/ |
+| theses-sabbaticae-modern | v1 | on the site | https://books.freely.giving/books/courtney-hicks/theses-sabbaticae-modern/ |
 | a-divine-cordial | v3 | on the site | https://books.freely.giving/books/thomas-watson/a-divine-cordial/ |
 | a-divine-cordial-modern | v2 | on the site | https://books.freely.giving/books/thomas-watson/a-divine-cordial-modern/ |
 | domestical-duties-volume-1 | v4.1 | on the site | https://books.freely.giving/books/william-gouge/domestical-duties-volume-1/ |
@@ -92,8 +90,8 @@ one, and the next sync picks it up.
 | domestical-duties-modern-volume-2 | v1 | on the site | https://books.freely.giving/books/william-gouge/domestical-duties-modern-volume-2/ |
 | domestical-duties-modern-volume-3 | v1 | on the site | https://books.freely.giving/books/william-gouge/domestical-duties-modern-volume-3/ |
 | domestical-duties-modern-volume-4 | v1 | on the site | https://books.freely.giving/books/william-gouge/domestical-duties-modern-volume-4/ |
-| the-sabbaths-sanctification | v1 | imported, hidden until the site owner finishes it |  |
-| the-sabbaths-sanctification-modern | v1 | imported, hidden until the site owner finishes it |  |
+| the-sabbaths-sanctification | v1 | on the site | https://books.freely.giving/books/william-gouge/the-sabbaths-sanctification/ |
+| the-sabbaths-sanctification-modern | v1 | on the site | https://books.freely.giving/books/william-gouge/the-sabbaths-sanctification-modern/ |
 | christian-economy | v5 | on the site | https://books.freely.giving/books/william-perkins/christian-economy/ |
 | christian-economy-modern | v1 | on the site | https://books.freely.giving/books/william-perkins/christian-economy-modern/ |
 

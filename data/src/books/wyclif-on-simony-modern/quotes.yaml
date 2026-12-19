@@ -1,0 +1,87 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: wyclif-anyone-who-sins-mortally-sells
+  text: Anyone who sins mortally sells his soul to the devil, and the dignity of mankind with it.
+  author: John Wyclif
+  book: wyclif-on-simony-modern
+  chapter: The definition requires “inordinate,” since such exchange may be lawful.
+  anchor: chapter-1-h1
+  topics: [sin]
+  scripture: []
+  words: 17
+  status: candidate
+  featured: false
+  background: {dark: storm-19.jpg, light: light-30.jpg, solid: rust}
+  added: '2026-12-19'
+  tone: solid
+- id: wyclif-christian-can-have-peace-salvation
+  text: A Christian can have peace and salvation only from good will toward the one mediator between God and men, Christ Jesus, as Luke 2 shows.
+  author: John Wyclif
+  book: wyclif-on-simony-modern
+  chapter: Goodwill among men can only come from goodwill to Christ.
+  anchor: chapter-1-h1
+  topics: [peace, christ]
+  scripture: ['1 Timothy 2:5']
+  words: 25
+  status: candidate
+  featured: false
+  background: {dark: sky-55.jpg, light: light-38.jpg, solid: evergreen}
+  added: '2026-12-19'
+  tone: light
+- id: wyclif-more-sin-shows-contempt-for
+  text: The more a sin shows contempt for God, the more it deserves punishment, and simony is such a sin.
+  author: John Wyclif
+  book: wyclif-on-simony-modern
+  chapter: Goodwill among men can only come from goodwill to Christ.
+  anchor: chapter-1-h1
+  topics: [sin]
+  scripture: []
+  words: 19
+  status: candidate
+  featured: false
+  background: {dark: storm-22.jpg, light: light-48.jpg, solid: burgundy}
+  added: '2026-12-19'
+  tone: dark
+- id: wyclif-christ-not-only-stands-in
+  text: Christ not only stands in the middle of the doorway; he makes himself the door, to shut out those who are unfit.
+  author: John Wyclif
+  book: wyclif-on-simony-modern
+  chapter: Simony most contrary to God’s law.
+  anchor: chapter-1-h1
+  topics: [christ, church]
+  scripture: ['John 10:9']
+  words: 22
+  status: candidate
+  featured: false
+  background: {dark: sky-16.jpg, light: light-31.jpg, solid: navy}
+  added: '2026-12-19'
+  tone: light
+- id: wyclif-papal-laws-that-have-taste
+  text: The papal laws that have the taste of gain, though they have no foundation and go against the faith of Scripture, are esteemed, kept, and put into practice more than the gospel.
+  author: John Wyclif
+  book: wyclif-on-simony-modern
+  chapter: Luxury and extravagance of prelates.
+  anchor: chapter-7-h1
+  topics: [scripture, church]
+  scripture: []
+  words: 32
+  status: candidate
+  featured: false
+  background: {dark: sky-14.jpg, light: light-45.jpg, solid: violet}
+  added: '2026-12-19'
+  tone: solid
+- id: wyclif-high-priests-themselves-worst-heretics
+  text: The high priests, themselves the worst of heretics, condemned our Lord Jesus Christ for heresy.
+  author: John Wyclif
+  book: wyclif-on-simony-modern
+  chapter: The people ought to know the law of God and maintain it.
+  anchor: chapter-8-h1
+  topics: [christ, truthfulness]
+  scripture: []
+  words: 15
+  status: candidate
+  featured: false
+  background: {dark: sky-42.jpg, light: light-32.jpg, solid: teal}
+  added: '2026-12-19'
+  tone: light

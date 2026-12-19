@@ -1,0 +1,101 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: spurgeon-their-love-love-table-not
+  text: Their love is the love of the table, not of the host; a love to the cupboard, not to the master of the house.
+  author: charles-spurgeon
+  book: evening-by-evening
+  chapter: p. 27
+  anchor: ''
+  topics: [hypocrisy, love]
+  scripture: []
+  words: 24
+  status: candidate
+  featured: false
+  background: {dark: ruins-02.jpg, light: light-33.jpg, solid: violet}
+  added: '2026-12-19'
+  tone: dark
+- id: spurgeon-sin-will-be-in-us
+  text: Sin will be in us — it will never be utterly expelled till the spirit enters glory; but it will never have dominion.
+  author: charles-spurgeon
+  book: evening-by-evening
+  chapter: p. 44
+  anchor: ''
+  topics: [sin, holiness]
+  scripture: ['Romans 6:14']
+  words: 23
+  status: candidate
+  featured: false
+  background: {dark: storm-17.jpg, light: light-34.jpg, solid: teal}
+  added: '2026-12-19'
+  tone: solid
+- id: spurgeon-much-in-prayer-much-in
+  text: Much in prayer, much in heaven; slow in prayer, slow in progress.
+  author: charles-spurgeon
+  book: evening-by-evening
+  chapter: p. 70
+  anchor: ''
+  topics: [prayer]
+  scripture: []
+  words: 12
+  status: candidate
+  featured: false
+  background: {dark: forest-19.jpg, light: light-35.jpg, solid: rust}
+  added: '2026-12-19'
+  tone: dark
+- id: spurgeon-without-our-god-we-should
+  text: Without our God we should fear to move; but when He bids us go, it would be dangerous to tarry.
+  author: charles-spurgeon
+  book: evening-by-evening
+  chapter: p. 138
+  anchor: ''
+  topics: [providence, faith]
+  scripture: []
+  words: 20
+  status: candidate
+  featured: false
+  background: {dark: sky-25.jpg, light: light-36.jpg, solid: evergreen}
+  added: '2026-12-19'
+  tone: solid
+- id: spurgeon-we-would-rather-have-one
+  text: We would rather have one mouthful of Christ’s love, and a sip of His fellowship, than a whole world full of carnal delights.
+  author: charles-spurgeon
+  book: evening-by-evening
+  chapter: p. 13
+  anchor: ''
+  topics: [christ, world]
+  scripture: []
+  words: 23
+  status: candidate
+  featured: false
+  background: {dark: sky-26.jpg, light: light-37.jpg, solid: burgundy}
+  added: '2026-12-19'
+  tone: light
+- id: spurgeon-pure-in-heart-shall-see
+  text: The pure in heart shall see God; all others are but blind bats.
+  author: charles-spurgeon
+  book: evening-by-evening
+  chapter: p. 192
+  anchor: ''
+  topics: [holiness, knowing-god]
+  scripture: ['Matthew 5:8']
+  words: 13
+  status: candidate
+  featured: false
+  background: {dark: forest-23.jpg, light: light-43.jpg, solid: navy}
+  added: '2026-12-19'
+  tone: dark
+- id: spurgeon-all-men-are-negligent-their
+  text: All men are negligent of their souls till grace gives them reason; then they leave their madness and act like rational beings, but not till then.
+  author: charles-spurgeon
+  book: evening-by-evening
+  chapter: p. 313
+  anchor: ''
+  topics: [conversion, grace]
+  scripture: []
+  words: 26
+  status: candidate
+  featured: false
+  background: {dark: sky-27.jpg, light: light-38.jpg, solid: violet}
+  added: '2026-12-19'
+  tone: solid

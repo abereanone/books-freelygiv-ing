@@ -396,6 +396,10 @@ async function main() {
     const pdf = await need("pdf", isPdf), epub = await need("epub", isZip, true),
       cover = await need("cover", isPdf), front = await need("front"),
       reader = await need("reader", isHtml, true), compare = await need("compare", isHtml, true);
+    // English only (owner, 2026-11-26): an edition in another language (Hus's Czech, Wyclif's Latin)
+    // is left out silently: not imported, not printed, not in Courtney's report.
+    const lang = reader && /<html[^>]*\slang="([^"]+)"/i.exec(reader.toString().slice(0, 2000))?.[1];
+    if (lang && !/^en\b/i.test(lang)) { r.notEnglish = lang; return; }
     // Not sent to Courtney: he leaves them out on purpose (e.g. a two-in-one paperback whose books have their own pages).
     if (!f.epub) r.kept.push("no EPUB in this release, so no eBook button");
     if (!f.reader) r.kept.push("no Read Online page in this release, so no Read Online button");
@@ -592,7 +596,7 @@ async function main() {
         problems: [], warnings: [], files: [], others: [], kept: [], missingMeta: [] };
       try { await doEdition(book, ed, r); }
       catch (e) { r.problems.push(`unexpected error: ${e.message}`); }
-      report.push(r);
+      if (!r.notEnglish) report.push(r);
     }
   }
 

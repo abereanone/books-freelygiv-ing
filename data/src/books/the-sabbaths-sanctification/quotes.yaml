@@ -1,0 +1,87 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: gouge-very-life-piety-preserved-by
+  text: The very life of piety is preserved by a due sanctification of the Lord’s day.
+  author: william-gouge
+  book: the-sabbaths-sanctification
+  chapter: To the Reader
+  anchor: to-the-reader-h1
+  topics: [worship, holiness]
+  scripture: []
+  words: 15
+  status: candidate
+  featured: false
+  background: {dark: forest-29.jpg, light: light-29.jpg, solid: rust}
+  added: '2026-12-19'
+  tone: dark
+- id: gouge-minister-mouth-god-in-whose
+  text: 'The minister is the mouth of God, in whose room he stands, to the people: and by reason thereof he declares out of God’s word, God’s will to the people.'
+  author: william-gouge
+  book: the-sabbaths-sanctification
+  chapter: Directions for Sanctifying the Sabbath
+  anchor: part-2-directions-h1
+  topics: [preaching]
+  scripture: []
+  words: 30
+  status: candidate
+  featured: false
+  background: {dark: road-03.jpg, light: light-37.jpg, solid: evergreen}
+  added: '2026-12-19'
+  tone: solid
+- id: gouge-by-duties-piety-to-god
+  text: By duties of piety to God, are our secular affairs sanctified and seasoned.
+  author: william-gouge
+  book: the-sabbaths-sanctification
+  chapter: Directions for Sanctifying the Sabbath
+  anchor: part-2-directions-h1
+  topics: [work, worship]
+  scripture: []
+  words: 13
+  status: candidate
+  featured: false
+  background: {dark: road-02.jpg, light: light-30.jpg, solid: burgundy}
+  added: '2026-12-19'
+  tone: dark
+- id: gouge-no-sabbath-ought-to-pass
+  text: No Sabbath ought to pass over our heads wherein some work of mercy (if at least we be able) is not done.
+  author: william-gouge
+  book: the-sabbaths-sanctification
+  chapter: Directions for Sanctifying the Sabbath
+  anchor: part-2-directions-h1
+  topics: [mercy]
+  scripture: []
+  words: 22
+  status: candidate
+  featured: false
+  background: {dark: sky-47.jpg, light: light-34.jpg, solid: navy}
+  added: '2026-12-19'
+  tone: light
+- id: gouge-to-work-on-lords-day
+  text: To work on the Lord’s day on fear that the next day will be foul, is to distrust the divine providence.
+  author: william-gouge
+  book: the-sabbaths-sanctification
+  chapter: Aberrations about the Sabbath
+  anchor: part-4-aberrations-h1
+  topics: [providence, work]
+  scripture: []
+  words: 21
+  status: candidate
+  featured: false
+  background: {dark: sky-37.jpg, light: light-31.jpg, solid: violet}
+  added: '2026-12-19'
+  tone: solid
+- id: gouge-especial-part-sanctifying-lords-day
+  text: An especial part of sanctifying the Lord’s day consists in reading God’s Word, in hearing it preached, in conferring about it, in meditating on it, and in calling upon God.
+  author: william-gouge
+  book: the-sabbaths-sanctification
+  chapter: Motives to Sanctify the Sabbath
+  anchor: part-5-motives-h1
+  topics: [scripture, worship, prayer]
+  scripture: []
+  words: 30
+  status: candidate
+  featured: false
+  background: {dark: sky-38.jpg, light: light-32.jpg, solid: teal}
+  added: '2026-12-19'
+  tone: dark

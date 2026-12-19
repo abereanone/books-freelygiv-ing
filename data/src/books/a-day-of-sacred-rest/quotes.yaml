@@ -1,0 +1,87 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: owen-nothing-i-confess-more-nauseous
+  text: Nothing I confess is more nauseous to me, than magisterial dictates in sacred things, without an evident deduction and confirmation of assertions from Scripture testimonies.
+  author: john-owen
+  book: a-day-of-sacred-rest
+  chapter: The First Exercitation
+  anchor: exercitation-1-h1
+  topics: [scripture]
+  scripture: []
+  words: 25
+  status: candidate
+  featured: false
+  background: {dark: sky-20.jpg, light: light-28.jpg, solid: violet}
+  added: '2026-12-19'
+  tone: solid
+- id: owen-neither-doth-god-bestow-any
+  text: Neither doth God bestow any grace upon men, but withal he requires the exercise of it at their hands.
+  author: john-owen
+  book: a-day-of-sacred-rest
+  chapter: 'The Third Exercitation: Causes of the Sabbath'
+  anchor: exercitation-3-h1
+  topics: [grace, holiness]
+  scripture: []
+  words: 19
+  status: candidate
+  featured: false
+  background: {dark: sky-45.jpg, light: light-29.jpg, solid: teal}
+  added: '2026-12-19'
+  tone: light
+- id: owen-authority-love-jesus-christ-are
+  text: The authority and love of Jesus Christ are the principal causes of our obedience.
+  author: john-owen
+  book: a-day-of-sacred-rest
+  chapter: 'The Sixth Exercitation: Of the Lord’s Day'
+  anchor: exercitation-6-h1
+  topics: [christ, love, holiness]
+  scripture: []
+  words: 14
+  status: candidate
+  featured: false
+  background: {dark: sky-22.jpg, light: light-30.jpg, solid: rust}
+  added: '2026-12-19'
+  tone: light
+- id: owen-god-now-rests-refreshed-in
+  text: God now rests, and is refreshed in Christ, in his person, in his works, in his law, in the covenant of grace in him; in all these things is his soul well pleased.
+  author: john-owen
+  book: a-day-of-sacred-rest
+  chapter: 'The Sixth Exercitation: Of the Lord’s Day'
+  anchor: exercitation-6-h1
+  topics: [christ, grace]
+  scripture: ['Matthew 3:17']
+  words: 33
+  status: candidate
+  featured: false
+  background: {dark: sky-31.jpg, light: light-47.jpg, solid: evergreen}
+  added: '2026-12-19'
+  tone: light
+- id: owen-we-do-at-best-in
+  text: We do at best in this world but enter into the rest of God; the full enjoyment of it is reserved for eternity.
+  author: john-owen
+  book: a-day-of-sacred-rest
+  chapter: 'The Sixth Exercitation: Of the Lord’s Day'
+  anchor: exercitation-6-h1
+  topics: [heaven, worship]
+  scripture: ['Hebrews 4:9']
+  words: 23
+  status: candidate
+  featured: false
+  background: {dark: sky-23.jpg, light: light-31.jpg, solid: burgundy}
+  added: '2026-12-19'
+  tone: light
+- id: owen-carnal-persons-had-rather-have
+  text: Carnal persons had rather have Mahomet’s Paradise, than Christ’s heaven.
+  author: john-owen
+  book: a-day-of-sacred-rest
+  chapter: 'The Sixth Exercitation: Of the Lord’s Day'
+  anchor: exercitation-6-h1
+  topics: [heaven, world]
+  scripture: []
+  words: 10
+  status: candidate
+  featured: false
+  background: {dark: sky-41.jpg, light: light-32.jpg, solid: navy}
+  added: '2026-12-19'
+  tone: light
