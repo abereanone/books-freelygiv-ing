@@ -19,6 +19,10 @@ Chapters Michael has listened to and approved. Add each one as he reports it. A 
 - 92: 2026-12-17
 - 93: 2026-12-17
 - 94: 2026-12-17
+- 95: 2026-12-18
+- 96: 2026-12-18
+- 99: 2026-12-20
+- 100: 2026-12-20
 
 ## Jude (BSB)
 - 1: 2026-12-10
