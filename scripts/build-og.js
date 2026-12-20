@@ -454,12 +454,26 @@ async function main() {
       .map((p) => join(PUBLIC, p))
       .filter(existsSync);
 
+  // The home card is a fixed set the owner picked (2026-12-19): one cover per colour and author,
+  // and no book count, so it doesn't change with every new book. Four covers fit across.
+  const HOME_FEATURED = [
+    "meditations-on-psalm-119",
+    "the-secret-key-of-heaven",
+    "evening-by-evening",
+    "keeping-the-heart",
+  ];
+  const homeCovers = HOME_FEATURED.map((slug) => {
+    const b = books.find((x) => x.path.split("/").pop() === slug);
+    if (!b) console.warn(`[build-og] home card: no visible book "${slug}"`);
+    return b && join(PUBLIC, b.path, b.cover);
+  }).filter((f) => f && existsSync(f));
+
   const montages = [
     {
       name: "home.jpg",
-      images: coversByDate.map((b) => join(PUBLIC, b.path, b.cover)),
+      images: homeCovers,
       title: "Freely Given Books",
-      subtitle: `${books.length} books to read, download and share`,
+      subtitle: "Free books to read, download and share",
     },
     {
       name: "library.jpg",
