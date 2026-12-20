@@ -3,6 +3,7 @@
 Chapters Michael has listened to and approved. Add each one as he reports it. A re-recorded chapter comes off this list. A Bible book with a YouTube video counts as approved in full.
 
 ## Psalms (BSB)
+- 1: 2026-12-20
 - 79: 2026-12-10
 - 80: 2026-12-10
 - 81: 2026-12-11

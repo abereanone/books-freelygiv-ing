@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32736.63,
+ "duration": 32733.58,
  "chapters": [
   {
    "n": 1,
@@ -51,9 +51,9 @@
    "n": 6,
    "title": "Psalm 2",
    "file": "psa-002.mp3",
-   "duration": 74.09,
-   "bytes": 593435,
-   "hash": "798e72fca1"
+   "duration": 71.04,
+   "bytes": 568984,
+   "hash": "78dac8fb50"
   },
   {
    "n": 7,

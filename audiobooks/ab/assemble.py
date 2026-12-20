@@ -58,6 +58,13 @@ def tidy(a: np.ndarray) -> np.ndarray:
     loud = np.nonzero(frames > 10 ** (-45 / 20))[0]
     if not len(loud):
         return a
+    # A click after a long silence is not speech: one in the last 10 ms of a v3 clip kept 3 s of
+    # silence after Psalm 2:9 (2026-12-20). Drop short loud runs (< 50 ms) that follow > 0.5 s of quiet.
+    while len(loud) > 1:
+        gaps = np.nonzero(np.diff(loud) > 50)[0]
+        if not len(gaps) or len(loud) - gaps[-1] - 1 >= 5:
+            break
+        loud = loud[:gaps[-1] + 1]
     a = a[max(0, loud[0] * win - int(0.04 * RATE)):min(len(a), (loud[-1] + 1) * win + int(0.04 * RATE))]
     speech = frames[loud[0]:loud[-1] + 1]
     speech = speech[speech > 10 ** (-40 / 20)]
