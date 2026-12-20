@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32733.58,
+ "duration": 32728.52,
  "chapters": [
   {
    "n": 1,
@@ -123,17 +123,17 @@
    "n": 15,
    "title": "Psalm 11",
    "file": "psa-011.mp3",
-   "duration": 62.05,
-   "bytes": 497097,
-   "hash": "0e7babe381"
+   "duration": 59.57,
+   "bytes": 477244,
+   "hash": "3752de0aed"
   },
   {
    "n": 16,
    "title": "Psalm 12",
    "file": "psa-012.mp3",
-   "duration": 64.8,
-   "bytes": 519040,
-   "hash": "9bf4ba9769"
+   "duration": 62.67,
+   "bytes": 502113,
+   "hash": "4928d88254"
   },
   {
    "n": 17,
@@ -147,9 +147,9 @@
    "n": 18,
    "title": "Psalm 14",
    "file": "psa-014.mp3",
-   "duration": 63.74,
-   "bytes": 510681,
-   "hash": "54dbd40732"
+   "duration": 63.29,
+   "bytes": 506919,
+   "hash": "3442717fc9"
   },
   {
    "n": 19,

@@ -6,7 +6,7 @@ books: [psa]
 # and any role with no voice yet, are read by the narrator. Fix one quotation: override: {jon-1-q3: narrator}
 cast:
   books: [jon, hos, amo, hag, rut]
-  chapters: {psa: [2, 3, 4]}   # only these Psalms (Michael 2026-12-06): crowd and God quotations
+  chapters: {psa: [2, 3, 4, 11, 12, 14]}   # only these Psalms (Michael 2026-12-06; 11, 12, 14 added 2026-12-20): crowd and God quotations
   voices:
     god: cast-god
     man-middle: cast-man-middle
@@ -24,6 +24,7 @@ cast:
     mordecai: cast-mordecai
     haman: cast-haman
   override:
+    psa-14-q1: mocker   # the fool: "There is no God." (Michael 2026-12-20)
     # Prophets: the narrator reads the oracles; character voices only in the scenes
     # (Hosea 1 and 3, Amos 7:1-8:3, Haggai 2:11-14). Michael 2026-12-04.
     hos-2-q1: narrator
