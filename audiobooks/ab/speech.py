@@ -75,8 +75,15 @@ def book_lexicon(entries: dict | None) -> None:
     global LEXICON
     if not entries:
         return
-    keep = [(pat, v) for pat, v in _lexicon() if re.sub(r"\\(.)", r"\1", pat.pattern[2:-2]) not in entries]
-    LEXICON = keep + [(re.compile(rf"\b{re.escape(k)}\b"), v) for k, v in entries.items() if k != v]
+    LEXICON = with_entries(_lexicon(), entries)
+
+
+def with_entries(base: list, entries: dict | None) -> list:
+    """base with these respellings replacing its own for the same words (also a chapter's own, `chapter_lexicon:`)."""
+    if not entries:
+        return base
+    keep = [(pat, v) for pat, v in base if re.sub(r"\\(.)", r"\1", pat.pattern[2:-2]) not in entries]
+    return keep + [(re.compile(rf"\b{re.escape(k)}\b"), v) for k, v in entries.items() if k != v]
 
 # Hebrew letter names (Psalm 119's stanzas), respelled from Merriam-Webster's first pronunciation (2026-12-03). Several are English words (He, Pe, Nun, Mem, Shin),
 # so they are respelled only as a stanza name: "Part 14. Nun." or "the Nun octet".

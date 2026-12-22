@@ -2,6 +2,10 @@
 # the Psalms already recorded are reused (audio is cached by text).
 books: [psa]
 
+# One chapter's own respellings, over lexicon.yaml's. Approved chapters keep the global ones.
+chapter_lexicon:
+  psa-30: {Sheol: Shay-ohl}   # Michael wants shay-OHL here; other psalms stay Shee-ole as approved (2026-12-22)
+
 # Character voices (ab/cast.py, bible-voices.html). Only `books` listed here get them; the rest,
 # and any role with no voice yet, are read by the narrator. Fix one quotation: override: {jon-1-q3: narrator}
 cast:

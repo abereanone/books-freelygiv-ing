@@ -74,6 +74,9 @@ def cast_segments(ci: int, bi: int, ch: dict, text: str, cfg: dict, lang: str) -
 cast_segments.report = []
 
 
+CHAPTER_LEXICON: dict = {}
+
+
 def segments_for(book: dict, chapters: set, prepared: dict | None = None, cast_cfg: dict | None = None) -> list:
     segs = []
     chs = book["chapters"]
@@ -90,6 +93,10 @@ def segments_for(book: dict, chapters: set, prepared: dict | None = None, cast_c
             blocks.insert(0, {"kind": "h", "text": opening})
         if ci == len(chs) - 1 and not bible:
             blocks.append({"kind": "h", "text": f"{WORDS.get(book['lang'], WORDS['en'])[1]} {book['title']}."})
+        # books/SLUG.yaml `chapter_lexicon: {psa-30: {Sheol: ...}}`: one chapter's own respellings (Psalm 30, 2026-12-22)
+        base_lex = speech.LEXICON
+        if bible:
+            speech.LEXICON = speech.with_entries(base_lex, CHAPTER_LEXICON.get(f"{ch['book']}-{ch['chapter']}"))
         for bi, b in enumerate(blocks):
             # cast `books:` voices a whole book; `chapters: {psa: [2]}` only those chapters (Psalm 2, 2026-12-06)
             if bible and cast_cfg and b["kind"] == "p" and (ch["book"] in (cast_cfg.get("books") or [])
@@ -104,6 +111,7 @@ def segments_for(book: dict, chapters: set, prepared: dict | None = None, cast_c
             for pi, piece in enumerate(pieces):
                 segs.append({"id": f"{ci + 1}.{bi + 1}.{pi + 1}", "chapter": ci, "kind": b["kind"],
                              "text": piece, "cont": pi < len(pieces) - 1})
+        speech.LEXICON = base_lex
     return segs
 
 
@@ -146,6 +154,7 @@ def main() -> None:
 
     book = sources.load(a.slug, a.source, bible_books)
     speech.book_lexicon(sources.overrides(a.slug).get("lexicon"))
+    CHAPTER_LEXICON.update(sources.overrides(a.slug).get("chapter_lexicon") or {})
     cast_cfg = sources.overrides(a.slug).get("cast") if book["source"] == "bsb" else None
     warn = sources.compare_sources(a.slug) if book["source"] != "bsb" else None
     if warn:
