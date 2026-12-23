@@ -4,13 +4,13 @@ books: [psa]
 
 # One chapter's own respellings, over lexicon.yaml's. Approved chapters keep the global ones.
 chapter_lexicon:
-  psa-30: {Sheol: Shay-ohl}   # Michael wants shay-OHL here; other psalms stay Shee-ole as approved (2026-12-22)
+  psa-30: {Sheol: Shay ole}   # Michael wants shay-OHL; "Shay-ohl" still came out she-ole, he picked "Shay ole" of 5 samples; other psalms stay Shee-ole as approved (2026-12-22)
 
 # Character voices (ab/cast.py, bible-voices.html). Only `books` listed here get them; the rest,
 # and any role with no voice yet, are read by the narrator. Fix one quotation: override: {jon-1-q3: narrator}
 cast:
   books: [jon, hos, amo, hag, rut]
-  chapters: {psa: [2, 3, 4, 11, 12, 13, 14]}   # only these Psalms (Michael 2026-12-06; 11-14 added 2026-12-20): crowd and God quotations
+  chapters: {psa: [2, 3, 4, 11, 12, 13, 14, 35, 40, 41, 42, 46, 50, 52, 53, 58, 59, 60, 64, 66, 68, 70, 71, 73, 74, 75, 78, 105, 106, 108, 110, 115, 118, 122, 126, 129, 132, 137]}   # only these Psalms (Michael 2026-12-06; 11-14 added 2026-12-20; 35, 40 and every unheard psalm with speakers on 2026-12-22): crowd and God quotations
   voices:
     god: cast-god
     man-middle: cast-man-middle
@@ -30,6 +30,28 @@ cast:
   override:
     psa-13-q1: mocker   # the enemy: "I have overcome him" (Michael 2026-12-20)
     psa-14-q1: mocker   # the fool: "There is no God." (Michael 2026-12-20)
+    psa-35-q3: mocker   # the enemies' scorn: "Aha, aha!" (35:21); God 35:3, crowd for the righteous 35:27 (2026-12-22)
+    psa-35-q4: mocker   # "Aha, just what we wanted!" (35:25)
+    psa-35-q5: mocker   # "We have swallowed him up!" (35:25)
+    psa-40-q2: mocker   # "Aha, aha!" (40:15); the psalmist 40:7-8 stays narrator, crowd for 40:16
+    # Unheard psalms voiced before Michael's listen (2026-12-22): enemies' taunts mocker, groups crowd, the psalmist narrator
+    psa-41-q2: mocker   # "When will he die and be forgotten?"
+    psa-41-q3: mocker   # "A vile disease has been poured into him"
+    psa-42-q1: mocker   # "Where is your God?"
+    psa-42-q2: narrator # the psalmist to God
+    psa-42-q3: mocker   # "Where is your God?"
+    psa-53-q1: mocker   # the fool: "There is no God." (as Psalm 14)
+    psa-64-q1: mocker   # "Who will see them?"
+    psa-64-q2: mocker   # "We have perfected a secret plan."
+    psa-70-q1: mocker   # "Aha, aha!" (as Psalm 40)
+    psa-71-q1: mocker   # "God has forsaken him"
+    psa-73-q1: mocker   # "How can God know?"
+    psa-73-q2: narrator # Asaph himself
+    psa-74-q1: mocker   # "We will crush them completely."
+    psa-115-q1: mocker  # the nations: "Where is their God?"
+    psa-118-q1: crowd   # Israel, like the house of Aaron after it
+    psa-137-q2: mocker  # Edom: "Destroy it,"
+    psa-137-q3: mocker  # "tear it down to its foundations!"
     # Prophets: the narrator reads the oracles; character voices only in the scenes
     # (Hosea 1 and 3, Amos 7:1-8:3, Haggai 2:11-14). Michael 2026-12-04.
     hos-2-q1: narrator
