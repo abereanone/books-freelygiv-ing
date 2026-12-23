@@ -5,6 +5,7 @@ books: [psa]
 # One chapter's own respellings, over lexicon.yaml's. Approved chapters keep the global ones.
 chapter_lexicon:
   psa-30: {Sheol: Shay ole}   # Michael wants shay-OHL; "Shay-ohl" still came out she-ole, he picked "Shay ole" of 5 samples; other psalms stay Shee-ole as approved (2026-12-22)
+  psa-106: {Canaan: Kay-nun}   # v38 came out "Came An" (2026-12-23)
 
 # Character voices (ab/cast.py, bible-voices.html). Only `books` listed here get them; the rest,
 # and any role with no voice yet, are read by the narrator. Fix one quotation: override: {jon-1-q3: narrator}

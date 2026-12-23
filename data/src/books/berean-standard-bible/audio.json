@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32664.32,
+ "duration": 32663.02,
  "chapters": [
   {
    "n": 1,
@@ -883,9 +883,9 @@
    "n": 110,
    "title": "Psalm 106",
    "file": "psa-106.mp3",
-   "duration": 289.07,
-   "bytes": 2313132,
-   "hash": "c40fd205ac"
+   "duration": 287.77,
+   "bytes": 2302892,
+   "hash": "a962369093"
   },
   {
    "n": 111,
