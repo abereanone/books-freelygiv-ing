@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32668.36,
+ "duration": 32665.54,
  "chapters": [
   {
    "n": 1,
@@ -899,9 +899,9 @@
    "n": 112,
    "title": "Psalm 108",
    "file": "psa-108.mp3",
-   "duration": 98.68,
-   "bytes": 790088,
-   "hash": "1134702a0b"
+   "duration": 95.86,
+   "bytes": 767519,
+   "hash": "72eb9f6e0b"
   },
   {
    "n": 113,
