@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32664.31,
+ "duration": 32664.36,
  "chapters": [
   {
    "n": 1,
@@ -451,9 +451,9 @@
    "n": 56,
    "title": "Psalm 52",
    "file": "psa-052.mp3",
-   "duration": 83.25,
-   "bytes": 666579,
-   "hash": "1a5f2efde1"
+   "duration": 83.3,
+   "bytes": 666997,
+   "hash": "17763ec9e1"
   },
   {
    "n": 57,
