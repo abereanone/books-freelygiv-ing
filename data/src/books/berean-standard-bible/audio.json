@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32664.36,
+ "duration": 32657.72,
  "chapters": [
   {
    "n": 1,
@@ -443,9 +443,9 @@
    "n": 55,
    "title": "Psalm 51",
    "file": "psa-051.mp3",
-   "duration": 148.95,
-   "bytes": 1192163,
-   "hash": "122d4d5bf4"
+   "duration": 142.56,
+   "bytes": 1141172,
+   "hash": "f6bb8bce35"
   },
   {
    "n": 56,
@@ -483,9 +483,9 @@
    "n": 60,
    "title": "Psalm 56",
    "file": "psa-056.mp3",
-   "duration": 104.78,
-   "bytes": 838988,
-   "hash": "599e6223b0"
+   "duration": 104.53,
+   "bytes": 836898,
+   "hash": "ed2dae4b97"
   },
   {
    "n": 61,
