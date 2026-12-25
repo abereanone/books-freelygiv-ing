@@ -40,6 +40,7 @@ Chapters Michael has listened to and approved. Add each one as he reports it. A 
 - 37: 2026-12-22
 - 38: 2026-12-22
 - 39: 2026-12-22
+- 60: 2026-12-25
 - 79: 2026-12-10
 - 80: 2026-12-10
 - 81: 2026-12-11
