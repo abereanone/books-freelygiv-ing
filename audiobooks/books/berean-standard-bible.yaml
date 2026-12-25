@@ -5,7 +5,6 @@ books: [psa]
 # One chapter's own respellings, over lexicon.yaml's. Approved chapters keep the global ones.
 chapter_lexicon:
   psa-30: {Sheol: Shay ole}   # Michael wants shay-OHL; "Shay-ohl" still came out she-ole, he picked "Shay ole" of 5 samples; other psalms stay Shee-ole as approved (2026-12-22)
-  psa-106: {Canaan: Kay-nun}   # v38 came out "Came An" (2026-12-23)
   psa-108: {rejected: ree-JEK-ted}   # v11 mispronounced (2026-12-24)
 
 # Character voices (ab/cast.py, bible-voices.html). Only `books` listed here get them; the rest,
@@ -30,6 +29,7 @@ cast:
     mordecai: cast-mordecai
     haman: cast-haman
   override:
+    psa-106-q1: narrator   # 106:48 "Amen!" is not a quotation to voice (Michael 2026-12-25)
     psa-13-q1: mocker   # the enemy: "I have overcome him" (Michael 2026-12-20)
     psa-14-q1: mocker   # the fool: "There is no God." (Michael 2026-12-20)
     psa-35-q3: mocker   # the enemies' scorn: "Aha, aha!" (35:21); God 35:3, crowd for the righteous 35:27 (2026-12-22)
