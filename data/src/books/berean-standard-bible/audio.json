@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32664.49,
+ "duration": 32664.93,
  "chapters": [
   {
    "n": 1,
@@ -1491,9 +1491,9 @@
    "n": 186,
    "title": "Obadiah",
    "file": "oba-001.mp3",
-   "duration": 228.83,
-   "bytes": 1831221,
-   "hash": "d655a92f01"
+   "duration": 229.23,
+   "bytes": 1834564,
+   "hash": "6d893654d0"
   },
   {
    "n": 187,
@@ -1659,17 +1659,17 @@
    "n": 207,
    "title": "Haggai 1",
    "file": "hag-001.mp3",
-   "duration": 163.25,
-   "bytes": 1306683,
-   "hash": "ee684cc529"
+   "duration": 162.78,
+   "bytes": 1302921,
+   "hash": "9cd0acf015"
   },
   {
    "n": 208,
    "title": "Haggai 2",
    "file": "hag-002.mp3",
-   "duration": 240.47,
-   "bytes": 1924427,
-   "hash": "73e833f655"
+   "duration": 241.12,
+   "bytes": 1929651,
+   "hash": "2a5d616b7d"
   },
   {
    "n": 209,
@@ -1677,23 +1677,23 @@
    "file": "mal-001.mp3",
    "duration": 198.11,
    "bytes": 1585463,
-   "hash": "dc9c61e8b6"
+   "hash": "c9cbadc8c7"
   },
   {
    "n": 210,
    "title": "Malachi 2",
    "file": "mal-002.mp3",
-   "duration": 210.67,
-   "bytes": 1685982,
-   "hash": "64712261b6"
+   "duration": 210.59,
+   "bytes": 1685355,
+   "hash": "a6fedc2f26"
   },
   {
    "n": 211,
    "title": "Malachi 3",
    "file": "mal-003.mp3",
-   "duration": 205.47,
-   "bytes": 1644395,
-   "hash": "296cf71f17"
+   "duration": 205.41,
+   "bytes": 1643977,
+   "hash": "1d709df602"
   },
   {
    "n": 212,
@@ -1701,7 +1701,7 @@
    "file": "mal-004.mp3",
    "duration": 62.66,
    "bytes": 501904,
-   "hash": "5e88aa3bbc"
+   "hash": "f027420266"
   },
   {
    "n": 213,

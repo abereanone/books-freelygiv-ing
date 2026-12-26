@@ -19,6 +19,7 @@ On BFG: https://books.freely.giving/audio/berean-standard-bible/ (pick the book)
 - [ ] Malachi (4, 11 min)
 - [ ] Hebrews (13, 45 min)
 - [ ] James (5, 16 min); Jude approved 2026-12-10
+- Obadiah, Haggai, Malachi: fixed 2026-12-26 from a listener's notes (Haggai is HAG-eye, Malachi titles MAL-uh-kye, Malachi 2:2 and 4:1 re-read). Some of these clips are spliced by hand in `work/`, so never delete that cache or use `--fix`. **Their video kits still have the old audio: rebuild before uploading.** He found nothing in Zephaniah.
 - [ ] Psalms: keep checking each psalm (approved ones in APPROVED.md). No YouTube video until all of them are right.
 
 ## YouTube uploads, all in one playlist set to Manual order (kits ready: video, thumbnail, description, captions)
