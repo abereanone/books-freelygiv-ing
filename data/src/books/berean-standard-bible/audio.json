@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32657.72,
+ "duration": 32664.66,
  "chapters": [
   {
    "n": 1,
@@ -627,9 +627,9 @@
    "n": 78,
    "title": "Psalm 74",
    "file": "psa-074.mp3",
-   "duration": 151.95,
-   "bytes": 1216196,
-   "hash": "aa4217f15f"
+   "duration": 158.89,
+   "bytes": 1271784,
+   "hash": "162d883096"
   },
   {
    "n": 79,
