@@ -1,6 +1,6 @@
 # Approved by ear
 
-Chapters Michael has listened to and approved. Add each one as he reports it. A re-recorded chapter comes off this list. A Bible book with a YouTube video counts as approved in full.
+Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review_sync.py`, with the reviewer's name; a line with no name is Michael's, added when he reports it in chat (then run `review_sync.py`). A re-recorded chapter comes off this list. A Bible book with a YouTube video counts as approved in full.
 
 ## Psalms (BSB)
 - 1: 2026-12-20

@@ -71,3 +71,10 @@ bills credits, not characters: each run measures credits per character (per mode
 `credits_per_char.json` and sizes the next night's budget by it. `nightly.py --budget N` spends N
 characters now instead of tonight's share. A lock (`work/_nightly.lock`) stops two runs
 overlapping. Finished books go to `READY.md` to be heard; failures to `PROBLEMS.md`.
+
+## Review by ear
+
+Michael, Josh and Nathaniel review Bible chapters at review.freelygiv.ing (repo `C:/code/audio-review`).
+`python audiobooks/review_sync.py` keeps it and `APPROVED.md` in step, and lists reported problems in
+`work/review-fixes.md`. `bible_add.py --upload` runs it, and so does the morning check. After uploading a fix
+any other way, run it by hand. `--resolve psa-077` closes a report that needs no fix. Tests: `test_review_sync.py`.

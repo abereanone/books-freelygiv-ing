@@ -61,6 +61,9 @@ def main() -> None:
             print("no MP3 changed: nothing to upload")
             return
         subprocess.run(["node", str(ROOT / "upload-audio.mjs"), SLUG, *changed], check=True, cwd=ROOT.parent)
+        # The review site (review.freelygiv.ing) lists the new recordings. The audio is up either way, so a failure only warns.
+        if subprocess.run([sys.executable, str(ROOT / "review_sync.py")]).returncode:
+            print("WARNING: the review site was not updated; run python audiobooks/review_sync.py")
 
 
 if __name__ == "__main__":
