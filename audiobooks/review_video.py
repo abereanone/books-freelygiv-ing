@@ -3,10 +3,10 @@
     python audiobooks/review_video.py jas                      # a Bible book, by code
     python audiobooks/review_video.py on-the-election-of-infants   # any other book, by slug
     python audiobooks/review_video.py --list
-    python audiobooks/review_video.py --remove jas             # once it is on YouTube: off the site and off R2
+    python audiobooks/review_video.py --remove jas             # once it is on YouTube: off the site; the file stays on R2 as a backup
 
-The file goes to R2 under review/<md5>/, an address nobody can guess. Sending a corrected video replaces the
-old one and needs a new approval. Refuses a video that is not a read-along or is older than its audio.
+The file goes to R2 under review/<md5>/, an address nobody can guess. Sending a corrected video deletes the
+faulty one and needs a new approval. Refuses a video that is not a read-along or is older than its audio.
 review_sync.py (and the morning check) reports what was approved and any problems.
 """
 from __future__ import annotations
@@ -71,8 +71,7 @@ def main() -> None:
         for r in gone:
             cid = q(r["id"])
             execute(where, [f"DELETE FROM {t} WHERE chapter = {cid};" for t in ("reviews", "claims", "listening")] + [f"DELETE FROM chapters WHERE id = {cid};"])
-            r2("delete", r["url"].removeprefix(R2))
-            print(f"removed {r['title']}")
+            print(f"{r['title']}: off the review site; backup stays on R2 at {r['url'].removeprefix(R2)}")
         if not gone:
             print(f"{a.name} is not on the review site")
         return
