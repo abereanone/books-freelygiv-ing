@@ -120,3 +120,8 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 
 ## Ruth (BSB)
 - 1-4: on YouTube
+
+## Zephaniah (BSB)
+- 1: 2026-12-26, Josh
+- 2: 2026-12-26, Josh
+- 3: 2026-12-26, Josh
