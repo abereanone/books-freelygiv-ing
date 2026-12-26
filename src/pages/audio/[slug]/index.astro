@@ -43,6 +43,7 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 // Listening apps that carry this book (the Audiobook button's outside sources in book.yaml).
 const APPS = ['Apple Podcasts', 'Spotify', 'Amazon Music', 'YouTube', "Let's Church"];
 const sources = (book.mediaTypes ?? []).filter((m: any) => m.type === 'audiobook').flatMap((m: any) => m.sources ?? []);
+const videoFiles = sources.filter((s: any) => s.name.startsWith('Download video'));
 const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filter(Boolean);
 ---
 
@@ -167,6 +168,7 @@ const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filte
 
     <p class="small">
       {audio.m4b && <><a href={audioUrl(audio, audio.m4b)} download>Download the whole book</a> (M4B with chapters, {Math.round(audio.m4b.bytes / 1e6)} MB) · </>}
+      {videoFiles.map((s: any) => (<><a href={s.url}>{s.name.replace('Download video', 'Download the video')}</a> (MP4) · </>))}
       <a href={bookUrl}>Book page</a>
     </p>
   </article>

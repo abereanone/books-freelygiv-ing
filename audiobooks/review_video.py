@@ -3,10 +3,13 @@
     python audiobooks/review_video.py jas                      # a Bible book, by code
     python audiobooks/review_video.py on-the-election-of-infants   # any other book, by slug
     python audiobooks/review_video.py --list
-    python audiobooks/review_video.py --remove jas             # once it is on YouTube: off the site; the file stays on R2 as a backup
+    python audiobooks/review_video.py --publish jas            # once it is on YouTube: the download link on BFG
+    python audiobooks/review_video.py --remove jas             # sent by mistake: off the site (the file stays on R2)
 
 The file goes to R2 under review/<md5>/, an address nobody can guess. Sending a corrected video deletes the
 faulty one and needs a new approval. Refuses a video that is not a read-along or is older than its audio.
+--publish keeps the latest version of the video on R2 at <book slug>/video/, adds its download link to book.yaml
+(commit it, and ask before pushing), and takes it off the review site.
 review_sync.py (and the morning check) reports what was approved and any problems.
 """
 from __future__ import annotations
@@ -18,6 +21,7 @@ import re
 import subprocess
 from pathlib import Path
 
+import channel_videos
 from review_sync import BOOKS, ROOT, SLUG, execute, q, query
 
 R2 = "https://files.books.freelygiv.ing/"
@@ -36,7 +40,7 @@ def seconds(mp4: Path) -> float:
 def find(name: str) -> list[tuple[str, str, Path]]:
     """[(id, title, file)]: one per part."""
     out = ROOT / "out" / (f"{SLUG}-{name}" if name in BOOKS else name)
-    mp4s = sorted((out / "youtube").glob("*Readalong*.mp4"))
+    mp4s = sorted((out / "youtube").glob("*Audiobook & Readalong*.mp4"))
     if not mp4s:
         raise SystemExit(f"{name}: no read-along video in {out / 'youtube'}; build it with youtube.py first")
     newest = max((p.stat().st_mtime for p in out.glob("*.mp3")), default=0)
@@ -52,10 +56,64 @@ def find(name: str) -> list[tuple[str, str, Path]]:
             for i, p in enumerate(mp4s, 1)]
 
 
+def link(name: str, label: str, url: str) -> None:
+    """The download link in book.yaml: with the Bible book's videos, or last on the book's Audiobook button."""
+    if name in BOOKS:
+        channel_videos.add_bible_video(name, label, url, set())
+        return
+    path = ROOT.parent / "data/src/books" / name / "book.yaml"
+    lines = path.read_text(encoding="utf-8").split("\n")
+    i = next(k for k, ln in enumerate(lines) if ln.strip() == "- type: audiobook")
+    last, indent = None, ""
+    for k in range(i + 1, len(lines)):
+        s = lines[k].strip()
+        if s.startswith("- type:") or (s and not lines[k].startswith("  ")):
+            break
+        if s == f"- name: {label}":   # a newer version: same link, new address
+            lines[k + 1] = f"{indent or lines[k][:len(lines[k]) - len(lines[k].lstrip())]}  url: {url}"
+            break
+        if s.startswith("- name:"):
+            indent = lines[k][:len(lines[k]) - len(lines[k].lstrip())]
+        if s.startswith("url:"):
+            last = k
+    else:
+        k = len(lines)
+    if f"url: {url}" not in "\n".join(lines):
+        lines[last + 1:last + 1] = [f"{indent}- name: {label}", f"{indent}  url: {url}"]
+    path.write_bytes("\n".join(lines).encode("utf-8"))
+
+
+def take_off(where: str, r: dict) -> None:
+    cid = q(r["id"])
+    execute(where, [f"DELETE FROM {t} WHERE chapter = {cid};" for t in ("reviews", "claims", "listening")] + [f"DELETE FROM chapters WHERE id = {cid};"])
+
+
+def publish(where: str, name: str, have: dict) -> None:
+    parts = find(name)
+    status = {}
+    for r in query(where, "SELECT r.chapter, r.kind FROM reviews r JOIN chapters c ON c.id = r.chapter AND c.hash = r.hash WHERE c.slug = 'video' AND r.resolved = 0"):
+        status.setdefault(r["chapter"], set()).add(r["kind"])
+    for i, (cid, title, mp4) in enumerate(parts, 1):
+        md5 = hashlib.md5(mp4.read_bytes()).hexdigest()
+        row = have.get(cid)
+        if row and (row["hash"] != md5[:10] or status.get(cid) != {"approve"}):
+            raise SystemExit(f"{title}: this version is not approved on the review site")
+        folder = SLUG if name in BOOKS else name
+        key = f"{folder}/video/{cid[6:]}.mp4"
+        r2("put", str(mp4), key)
+        base = "Download" if name in BOOKS else "Download video"
+        link(name, base + (f" (part {i})" if len(parts) > 1 else ""), f"{R2}{key}?v={md5[:10]}")
+        if row:
+            take_off(where, row)
+            r2("delete", row["url"].removeprefix(R2))
+        print(f"{title}: {R2}{key} ({mp4.stat().st_size / 1e6:.0f} MB)")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("name", nargs="?")
     ap.add_argument("--remove", action="store_true")
+    ap.add_argument("--publish", action="store_true")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--local", action="store_true")
     a = ap.parse_args()
@@ -69,11 +127,13 @@ def main() -> None:
     if a.remove:
         gone = [r for i, r in have.items() if re.fullmatch(rf"video/{a.name}(-\d)?", i)]
         for r in gone:
-            cid = q(r["id"])
-            execute(where, [f"DELETE FROM {t} WHERE chapter = {cid};" for t in ("reviews", "claims", "listening")] + [f"DELETE FROM chapters WHERE id = {cid};"])
+            take_off(where, r)
             print(f"{r['title']}: off the review site; backup stays on R2 at {r['url'].removeprefix(R2)}")
         if not gone:
             print(f"{a.name} is not on the review site")
+        return
+    if a.publish:
+        publish(where, a.name, have)
         return
     for cid, title, mp4 in find(a.name):
         md5 = hashlib.md5(mp4.read_bytes()).hexdigest()

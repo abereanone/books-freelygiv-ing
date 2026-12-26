@@ -176,7 +176,7 @@ def videos(db: list[dict], reviews: list[dict]) -> tuple[list[str], list[str]]:
         for r in problems:
             fixes.append(f"- Video: {v['title']} ({v['id']}) at {int(r['at'] // 60)}:{int(r['at'] % 60):02d}: {' '.join(r['note'].split())} ({r['name']})")
         if mine and not problems:
-            ready.append(f"Video ready for YouTube: {v['title']}, approved by {mine[0]['name']} (after posting: review_video.py --remove {v['id'][6:]})")
+            ready.append(f"Video ready for YouTube: {v['title']}, approved by {mine[0]['name']} (after posting: review_video.py --publish {v['id'][6:]})")
     return fixes, ready
 
 

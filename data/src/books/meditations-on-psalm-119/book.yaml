@@ -52,3 +52,7 @@
       sources:
         - name: Listen (MP3)
           url: /audio/meditations-on-psalm-119/
+        - name: YouTube
+          url: https://www.youtube.com/watch?v=J_ShuNqJ0vA
+        - name: Download video
+          url: https://files.books.freelygiv.ing/meditations-on-psalm-119/video/meditations-on-psalm-119.mp4?v=abd93d761b
