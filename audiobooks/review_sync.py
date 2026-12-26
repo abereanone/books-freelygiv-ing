@@ -2,12 +2,14 @@
 
     python audiobooks/review_sync.py                    # both ways
     python audiobooks/review_sync.py --resolve psa-077  # Michael says a reported problem needs no fix
+    python audiobooks/review_sync.py --resolve video/jas   # ... or this video
     python audiobooks/review_sync.py --local            # against the test database
 
 - New and re-recorded chapters go to the site, once R2 really has that recording.
 - A re-recorded chapter comes off APPROVED.md and goes back to "To hear".
 - Approvals made on the site are added to APPROVED.md with the reviewer's name.
 - Lines added to APPROVED.md by hand (Michael said so in chat, no name) are sent to the site.
+- Videos sent with review_video.py: says which are approved and ready for YouTube.
 - Open problems are listed in work/review-fixes.md: re-record those spots.
 bible_add.py --upload runs this. Commit APPROVED.md afterwards.
 """
@@ -165,6 +167,19 @@ def plan(manifest: list[dict], db: list[dict], reviews: list[dict], approved: Ap
     return sql, fixes, log
 
 
+def videos(db: list[dict], reviews: list[dict]) -> tuple[list[str], list[str]]:
+    """(fix-list lines, approved videos)."""
+    fixes, ready = [], []
+    for v in (c for c in db if c["slug"] == "video"):
+        mine = [r for r in reviews if r["chapter"] == v["id"] and r["hash"] == v["hash"]]
+        problems = [r for r in mine if r["kind"] == "problem"]
+        for r in problems:
+            fixes.append(f"- Video: {v['title']} ({v['id']}) at {int(r['at'] // 60)}:{int(r['at'] % 60):02d}: {' '.join(r['note'].split())} ({r['name']})")
+        if mine and not problems:
+            ready.append(f"Video ready for YouTube: {v['title']}, approved by {mine[0]['name']} (after posting: review_video.py --remove {v['id'][6:]})")
+    return fixes, ready
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--local", action="store_true")
@@ -172,9 +187,9 @@ def main() -> None:
     a = ap.parse_args()
     where = "--local" if a.local else "--remote"
     if a.resolve:
-        if not re.fullmatch(r"[a-z0-9]+-\d{3}", a.resolve):
-            raise SystemExit("give the chapter as psa-077")
-        cid = q(f"{SLUG}/{a.resolve}")
+        if not re.fullmatch(r"[a-z0-9]+-\d{3}|video/[a-z0-9-]+", a.resolve):
+            raise SystemExit("give the chapter as psa-077, or video/jas")
+        cid = q(a.resolve if a.resolve.startswith("video/") else f"{SLUG}/{a.resolve}")
         execute(where, [f"UPDATE reviews SET resolved = 1 WHERE kind = 'problem' AND chapter = {cid} AND hash = (SELECT hash FROM chapters WHERE id = {cid});"])
     manifest = json.loads((ROOT.parent / "data" / "src" / "books" / SLUG / "audio.json").read_text(encoding="utf-8"))["chapters"]
     for c in manifest:
@@ -182,15 +197,17 @@ def main() -> None:
         c.update(id=f"{SLUG}/{c['file'][:-4]}", code=code, number=int(n))
     approved = Approved(APPROVED.read_text(encoding="utf-8"))
     before = approved.text()
-    db = query(where, "SELECT id, hash, ord FROM chapters")
+    db = query(where, "SELECT id, slug, title, hash, ord FROM chapters")
     reviews = query(where, "SELECT chapter, hash, name, kind, at, note, created FROM reviews WHERE resolved = 0 ORDER BY id")
     sql, fixes, log = plan(manifest, db, reviews, approved, on_r2)
     execute(where, sql)
+    video_fixes, ready = videos(db, reviews)
+    fixes += video_fixes
     if approved.text() != before:
         APPROVED.write_text(approved.text(), encoding="utf-8", newline="\n")
     FIXES.parent.mkdir(exist_ok=True)
     FIXES.write_text("# Problems reported on the review site\n\n" + ("\n".join(fixes) or "None open.") + "\n", encoding="utf-8", newline="\n")
-    print("\n".join(log + fixes) or "nothing new")
+    print("\n".join(log + fixes + ready) or "nothing new")
     print(f"{len(sql)} changes sent to the site; {len(fixes)} open problems (audiobooks/work/review-fixes.md)")
 
 

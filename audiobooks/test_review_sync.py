@@ -1,7 +1,7 @@
 """python audiobooks/test_review_sync.py"""
 import unittest
 
-from review_sync import Approved, plan
+from review_sync import Approved, plan, videos
 
 DOC = "# Approved by ear\n\n## Psalms (BSB)\n- 1: 2026-12-20\n- 3: 2026-12-20, Josh\n\n## Jonah (BSB)\n- 1-4: on YouTube\n"
 
@@ -63,6 +63,14 @@ class Sync(unittest.TestCase):
         a, sql, fixes, _ = run([c], [(c, "new")], [rev(c["id"], "approve"), rev(c["id"], "problem", at=70.4, note="stray\nsound")])
         self.assertEqual(fixes, ["- psa 1 (psa-001.mp3) at 1:10: stray sound (Josh)"])
         self.assertNotIn("- 1: 2026", a.text())
+
+
+    def test_videos(self):
+        db = [{"id": f"video/{c}", "slug": "video", "title": c, "hash": "new"} for c in ("jas", "heb", "lam")]
+        fixes, ready = videos(db, [rev("video/jas", "approve"), rev("video/heb", "approve"), rev("video/heb", "problem", at=5, note="n"), rev("video/lam", "approve", h="old")])
+        self.assertEqual(fixes, ["- Video: heb (video/heb) at 0:05: n (Josh)"])
+        self.assertEqual(len(ready), 1)
+        self.assertIn("jas, approved by Josh", ready[0])
 
 
 unittest.main()

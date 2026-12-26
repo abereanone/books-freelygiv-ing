@@ -77,4 +77,7 @@ overlapping. Finished books go to `READY.md` to be heard; failures to `PROBLEMS.
 Michael, Josh and Nathaniel review Bible chapters at review.freelygiv.ing (repo `C:/code/audio-review`).
 `python audiobooks/review_sync.py` keeps it and `APPROVED.md` in step, and lists reported problems in
 `work/review-fixes.md`. `bible_add.py --upload` runs it, and so does the morning check. After uploading a fix
-any other way, run it by hand. `--resolve psa-077` closes a report that needs no fix. Tests: `test_review_sync.py`.
+any other way, run it by hand.
+
+Videos: once a book's audio is approved and its read-along video is built, `python audiobooks/review_video.py jas`
+sends it to the review site, playing from R2. Only an approved video goes to YouTube; then `--remove jas`. `--resolve psa-077` closes a report that needs no fix. Tests: `test_review_sync.py`.
