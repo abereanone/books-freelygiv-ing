@@ -53,6 +53,9 @@ def main() -> None:
         json.dump(live, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
     print(f"{len(new)} chapters added; the Bible now has {len(chapters)} chapters, {live['duration'] / 3600:.2f} h")
+    app = ROOT.parents[1] / "confession" / "scripts" / "sync-audio-hashes.mjs"   # the confession app plays these MP3s by hash too
+    if app.exists():
+        subprocess.run(["node", str(app)], check=True)
     if a.upload:
         if not changed:
             print("no MP3 changed: nothing to upload")
