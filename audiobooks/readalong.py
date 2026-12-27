@@ -333,7 +333,7 @@ def fit_panel(spec: dict, right: bool) -> None:
     A wide panel gets larger type, with lines kept to a readable length."""
     global PANEL, X, MAX_W, SIZE, LEAD
     src = Image.open(ROOT / "art" / "bible" / spec["pic"])
-    pic_w = min(H * src.width / src.height, W * (1 - MIN_PANEL)) + 2 * int(H * 0.04)
+    pic_w = min(H * src.width / src.height, W * (1 - MIN_PANEL) - int(H * 0.04)) + int(H * 0.04)
     PANEL = max(MIN_PANEL, 1 - pic_w / W)
     pw, margin = int(W * PANEL), 70
     SIZE, LEAD = (46, 68) if pw >= 900 else (40, 60)
@@ -342,16 +342,16 @@ def fit_panel(spec: dict, right: bool) -> None:
 
 
 def base(spec: dict, right: bool = False) -> Image.Image:
-    """The whole engraving, uncropped, on the right of the text panel, scaled to fit its area and centred on night where it doesn't fill it."""
+    """The whole engraving, uncropped, on the right of the text panel, scaled to fit its area and flush with
+    the right edge of the frame (Michael, 2026-12-27)."""
     src = Image.open(ROOT / "art" / "bible" / spec["pic"]).convert("L")
-    pad = int(H * 0.04)                               # side margin only: the picture runs the full height
-    aw, ah = W - int(W * PANEL) - pad * 2, H
+    pad = int(H * 0.04)                               # between text and picture: it runs the full height, to the edge
+    aw, ah = W - int(W * PANEL) - pad, H
     scale = min(aw / src.width, ah / src.height)
     pic = src.resize((int(src.width * scale), int(src.height * scale)), Image.LANCZOS)
     pic = ImageOps.colorize(ImageOps.autocontrast(pic, cutoff=1), black=art.NIGHT, white=art.CREAM, mid=(118, 102, 80))
     canvas = Image.new("RGB", (W, H), G["page"])
-    x0 = pad if right else int(W * PANEL) + pad
-    canvas.paste(pic, (x0 + (aw - pic.width) // 2, (ah - pic.height) // 2))
+    canvas.paste(pic, (0 if right else W - pic.width, (ah - pic.height) // 2))
     return canvas
 
 
@@ -666,6 +666,45 @@ def chapter_pad(mp3: Path, words: list) -> float:
 HOLD = "[0:v]fps=24,tpad=stop_mode=clone:stop_duration=60[v];"
 
 
+URLS = ("BOOKS.FREELY.GIVING", "CONFESS.CATECHIZE.ING")   # small, bottom right, on every video, by turns (Michael, 2026-12-27)
+URL_SECS, URL_FADE = 60, 0.6
+
+
+def url_loop(folder: Path) -> Path:
+    """The site addresses as a small see-through clip, each shown for a minute; ffmpeg repeats it over the video."""
+    from PIL import ImageFilter
+    f, gap, pad = ImageFont.truetype(art.SANS.replace("segoeui.ttf", "segoeuib.ttf"), 24), 3, 14
+    probe = ImageDraw.Draw(Image.new("L", (1, 1)))
+    wide = [sum(probe.textlength(c, font=f) + gap for c in u) - gap for u in URLS]
+    size = (int(max(wide)) + 2 * pad + 1) // 2 * 2, 60
+    ins, flt = [], ""
+    for k, (u, w) in enumerate(zip(URLS, wide)):
+        xy = (size[0] - pad - w, 12)
+        sh = Image.new("L", size, 0)
+        art._tracked(ImageDraw.Draw(sh), xy, u, f, 255, gap)
+        sh = sh.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(4))
+        img = Image.new("RGBA", size, (0, 0, 0, 0))
+        img.putalpha(sh)
+        art._tracked(ImageDraw.Draw(img), xy, u, f, art.CREAM + (255,), gap)
+        png = folder / f"url-{k}.png"
+        img.save(png)
+        ins += ["-loop", "1", "-framerate", "24", "-t", str(URL_SECS), "-i", str(png)]
+        flt += (f"[{k}:v]format=rgba,fade=t=in:d={URL_FADE}:alpha=1,"
+                f"fade=t=out:st={URL_SECS - URL_FADE}:d={URL_FADE}:alpha=1[u{k}];")
+    mov = folder / "urls.mov"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex",
+                    flt + "".join(f"[u{k}]" for k in range(len(URLS))) + f"concat=n={len(URLS)}:v=1:a=0[v]",
+                    "-map", "[v]", "-c:v", "png", "-pix_fmt", "rgba", str(mov)], check=True)
+    return mov
+
+
+def with_urls(k: int, until: float, right: int, bottom: int) -> str:
+    """HOLD, then the addresses from input k with this much room right and below, gone before the closing card."""
+    return (HOLD.replace("[v];", "[pics];")
+            + f"[{k}:v]fade=t=out:st={until - FADE:.3f}:d={FADE / 2}:alpha=1[urls];"
+            + f"[pics][urls]overlay=W-w-{right}:H-h-{bottom}:eof_action=pass:format=auto,format=yuv420p[v];")
+
+
 def frame_list(shots: list, fps: int = 24) -> str:
     """The concat list, each picture's time rounded on the running total to whole frames. Rounded one by
     one, the 0.075 s fade steps each lost a part-frame and the end card fell off (Our Sin, His Mercy: 5 s)."""
@@ -714,6 +753,7 @@ def main() -> None:
         ins += ["-i", str(mp3)]
         pads.append(chapter_pad(mp3, chapter_words(book, ch)[0]))
     ins += ["-i", str(END_LINE)]
+    urls = ["-stream_loop", "-1", "-t", f"{t:.3f}", "-i", str(url_loop(yt / "_readalong"))]
     n = len(chapters) + 2
     flt = "".join(f"[{i + 1}:a]aresample=44100,aformat=channel_layouts=mono"
                   + (f",adelay={int(pads[i - 1] * 1000)}:all=1" if 1 <= i <= len(chapters) and pads[i - 1] else "")
@@ -724,8 +764,8 @@ def main() -> None:
     for p in yt.glob("*.mp4"):
         if p != mp4 and not p.name.startswith("readalong-"):
             p.unlink()
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), *ins,
-                    "-filter_complex", HOLD + flt, "-map", "[v]", "-map", "[out]", "-t", f"{total:.3f}", "-r", "24",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), *ins, *urls,
+                    "-filter_complex", with_urls(n + 1, t, 14, 36) + flt, "-map", "[v]", "-map", "[out]", "-t", f"{total:.3f}", "-r", "24",
                     "-c:v", "libx264", "-tune", "stillimage", "-g", "1200", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(mp4)], check=True)
     (yt / "captions.srt").write_text("".join(f"{i}\n{stamp(a, True)} --> {stamp(b, True)}\n{txt}\n\n"

@@ -329,8 +329,9 @@ def build(slug: str, chs: list, mp4: Path, desc: Path = None, srt: Path = None, 
         parts.append(wav)
     alst.write_text("".join(f"file '{p.as_posix()}'\n" for p in parts), encoding="utf-8")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-                    "-f", "concat", "-safe", "0", "-i", str(alst), "-filter_complex",
-                    ra.HOLD + f"[1:a]adelay={int(ra.LEAD_IN * 1000)}:all=1,apad[a]",
+                    "-f", "concat", "-safe", "0", "-i", str(alst), "-stream_loop", "-1", "-t", f"{t:.3f}", "-i", str(ra.url_loop(work)),
+                    "-filter_complex",
+                    ra.with_urls(2, t, 76, 14) + f"[1:a]adelay={int(ra.LEAD_IN * 1000)}:all=1,apad[a]",
                     "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-r", "24",
                     "-c:v", "libx264", "-tune", "stillimage", "-g", "1200", "-preset", "medium", "-crf", "28",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(mp4)], check=True)

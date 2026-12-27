@@ -73,6 +73,8 @@ A generated `data/src/books/<slug>/audio.json` (chapter titles, files, durations
 - Stock footage only for Shorts/promos: a strong quote from the book over footage, built from the quote cards.
 - Description: book blurb, BFG link, chapter timestamps (YouTube chapters).
 - Captions: an SRT straight from the ElevenLabs timestamps, no Whisper pass needed.
+- Every video (Michael, 2026-12-27): BOOKS.FREELY.GIVING and CONFESS.CATECHIZE.ING small at the bottom right,
+  taking turns each minute. Bible videos: the picture runs flush to the right edge, with no strip beside it.
 - YouTube's limit is 12 hours a video, so anything longer is split (Morning and Evening, some Institutes volumes).
 - BSB: one video per Bible book (66; the longest, Psalms, is about 5 hours), chapter timestamps inside each, and three playlists: Whole Bible, Old Testament, New Testament, in canonical order. Not one 61-hour file (over the limit), not one video per chapter (1,189 manual uploads).
 - BSB long books (decided 2026-12-11): a Bible book over about 2 hours is split at its known divisions, whole
