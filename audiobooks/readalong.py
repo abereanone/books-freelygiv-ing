@@ -48,13 +48,19 @@ def chapter_words(book: str, ch: int) -> tuple:
     offs, pos = [], 0   # each word's place in the chapter text, as the cast reads it
     for v in data[ch - 1]:
         VERSES[len(words)] = v["verse"]
-        spans = list(re.finditer(r"\S+", v["text"]))
-        for off, kind, stanza in layout.get(f"{book} {ch}:{v['verse']}", []):
-            k = next((n for n, m in enumerate(spans) if m.start() >= off), None)
+        marks = layout.get(f"{book} {ch}:{v['verse']}", [])
+        # a line may break inside "Edom—We" (Obadiah 1): cut the word there, after a dash
+        cuts = {off for off, _, _ in marks if 0 < off < len(v["text"]) and v["text"][off - 1] == "—" and not v["text"][off].isspace()}
+        spans = []   # (start, word)
+        for m in re.finditer(r"\S+", v["text"]):
+            at = [m.start(), *sorted(c for c in cuts if m.start() < c < m.end()), m.end()]
+            spans += [(a, v["text"][a:b]) for a, b in zip(at, at[1:])]
+        for off, kind, stanza in marks:
+            k = next((n for n, (a, _) in enumerate(spans) if a >= off), None)
             if k is not None:
                 starts[len(words) + k] = (kind, stanza)
-        words += [m.group(0) for m in spans]
-        offs += [pos + m.start() for m in spans]
+        words += [w for _, w in spans]
+        offs += [pos + a for a, _ in spans]
         pos += len(v["text"]) + 1
     SPEAKER = speakers(book, ch, " ".join(v["text"] for v in data[ch - 1]), words, offs)
     return words, starts
