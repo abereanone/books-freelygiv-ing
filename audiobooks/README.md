@@ -79,6 +79,11 @@ Michael, Josh and Nathaniel review Bible chapters at review.freelygiv.ing (repo 
 `work/review-fixes.md`. `bible_add.py --upload` runs it, and so does the morning check. After uploading a fix
 any other way, run it by hand.
 
-Videos: once a book's audio is approved and its read-along video is built, `python audiobooks/review_video.py jas`
+Automatic (Michael, 2026-12-27): the Windows task "BFG Video Builder" runs `video_queue.py --build` every 4 hours. A
+Bible book whose chapters are all approved gets its video built and put on the review site. `video_queue.py --uploads`
+lists approved videos not yet on YouTube and Let's Church; the scheduled task `video-upload-list` sends Michael that
+list at 8 AM and 8 PM. Log: `work/video-queue.log`. Tests: `test_video_queue.py`. Books over 2 hours (Psalms) must be split by hand first.
+
+By hand: once a book's audio is approved and its read-along video is built, `python audiobooks/review_video.py jas`
 sends it to the review site, playing from R2. Only an approved video goes to YouTube; then
 `--publish jas` keeps that version on R2, puts a download link on BFG and takes it off the review site (Michael, 2026-12-26). `--resolve psa-077` closes a report that needs no fix. Tests: `test_review_sync.py`.
