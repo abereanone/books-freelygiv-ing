@@ -43,8 +43,8 @@ def chapter_words(book: str, ch: int) -> tuple:
     import json
     data = json.loads(BSB.read_text(encoding="utf-8"))[book]
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
-    global VERSES, SPEAKER
-    words, starts, VERSES = [], {0: ("p", 0)}, {}
+    global VERSES, SPEAKER, CUT
+    words, starts, VERSES, CUT = [], {0: ("p", 0)}, {}, set()
     offs, pos = [], 0   # each word's place in the chapter text, as the cast reads it
     for v in data[ch - 1]:
         VERSES[len(words)] = v["verse"]
@@ -59,6 +59,7 @@ def chapter_words(book: str, ch: int) -> tuple:
             k = next((n for n, (a, _) in enumerate(spans) if a >= off), None)
             if k is not None:
                 starts[len(words) + k] = (kind, stanza)
+        CUT |= {len(words) + n for n, (a, _) in enumerate(spans) if a in cuts}
         words += [w for _, w in spans]
         offs += [pos + a for a, _ in spans]
         pos += len(v["text"]) + 1
@@ -146,6 +147,13 @@ def speakers(book: str, ch: int, text: str, words: list, offs: list) -> dict:
             if a <= first < b:
                 out[i] = speaker_colour(r)
     return out
+
+
+CUT = set()   # words cut from the one before, after a dash: no space between them in the captions
+
+
+def caption(words: list, a: int, b: int) -> str:
+    return "".join(("" if i == a or i in CUT else " ") + words[i] for i in range(a, b))
 
 
 VERSES = {}   # word index -> verse number, for the chapter being drawn
@@ -609,9 +617,9 @@ def chapter(book: str, ch: int, yt: Path, single: bool = False) -> tuple:
         k = a
         while k < b:
             n = 1
-            while k + n < b and len(textwrap.wrap(" ".join(words[k:k + n + 1]), 42, break_on_hyphens=False)) <= 2:
+            while k + n < b and len(textwrap.wrap(caption(words, k, k + n + 1), 42, break_on_hyphens=False)) <= 2:
                 n += 1
-            cues.append([times[k], None, "\n".join(textwrap.wrap(" ".join(words[k:k + n]), 42, break_on_hyphens=False))])
+            cues.append([times[k], None, "\n".join(textwrap.wrap(caption(words, k, k + n), 42, break_on_hyphens=False))])
             k += n
         for c in range(len(cues) - 1):
             if cues[c][1] is None:
