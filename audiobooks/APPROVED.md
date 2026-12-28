@@ -141,3 +141,5 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 
 ## Hebrews (BSB)
 - 1: 2026-12-27, Josh
+- 2: 2026-12-27, Josh
+- 3: 2026-12-27, Josh
