@@ -111,6 +111,8 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 110: 2026-12-25
 - 111: 2026-12-26
 - 112: 2026-12-26
+- 113: 2026-12-27, Michael
+- 114: 2026-12-27, Michael
 
 ## Jude (BSB)
 - 1: 2026-12-10
@@ -128,3 +130,12 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 
 ## Obadiah (BSB)
 - 1: 2026-12-27, Michael
+
+## Haggai (BSB)
+- 1: 2026-12-27, Josh
+
+## Malachi (BSB)
+- 1: 2026-12-27, Josh
+- 2: 2026-12-27, Josh
+- 3: 2026-12-27, Josh
+- 4: 2026-12-27, Josh
