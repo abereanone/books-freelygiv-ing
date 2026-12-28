@@ -143,3 +143,6 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 1: 2026-12-27, Josh
 - 2: 2026-12-27, Josh
 - 3: 2026-12-27, Josh
+- 5: 2026-12-27, Josh
+- 6: 2026-12-27, Josh
+- 7: 2026-12-27, Josh
