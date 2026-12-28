@@ -1,0 +1,115 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: ramsey-there-does-not-exist-either
+  text: There does not exist, either on earth or in heaven, any love that is greater than the love between the three distinct Persons of God, the Holy Trinity.
+  author: logan-ramsey
+  book: the-will-of-him-who-sent-me
+  chapter: The Authority of the Son
+  anchor: the-authority-of-the-son
+  topics: [knowing-god, love]
+  scripture: ['John 5:20']
+  words: 28
+  status: candidate
+  featured: false
+  background: {dark: mountain-09.jpg, light: light-46.jpg, solid: rust}
+  added: '2026-12-27'
+  tone: dark
+- id: ramsey-you-may-listen-to-christian
+  text: You may listen to Christian music, but that does not mean you believe in Jesus. You may wear a cross around your neck, but that does not mean you believe in Jesus.
+  author: logan-ramsey
+  book: the-will-of-him-who-sent-me
+  chapter: To Believe in the One He Has Sent
+  anchor: that-you-believe-in-him-whom-he-has-sent
+  topics: [hypocrisy, faith]
+  scripture: ['John 6:29']
+  words: 32
+  status: candidate
+  featured: false
+  background: {dark: ruins-02.jpg, light: light-42.jpg, solid: evergreen}
+  added: '2026-12-27'
+  tone: solid
+- id: ramsey-jesus-not-steak-lobster-life
+  text: Jesus is not the steak and lobster of life; He’s not the caviar of life; He is the bread of life.
+  author: logan-ramsey
+  book: the-will-of-him-who-sent-me
+  chapter: I Am the Bread of Life
+  anchor: i-am-the-bread-of-life
+  topics: [christ]
+  scripture: ['John 6:35']
+  words: 21
+  status: candidate
+  featured: false
+  background: {dark: sky-33.jpg, light: light-33.jpg, solid: burgundy}
+  added: '2026-12-27'
+  tone: light
+- id: ramsey-before-you-start-feeling-proud
+  text: Before you start feeling proud of yourself remember, you’re only saved because before the foundation of the world the Lord has chosen to save you.
+  author: logan-ramsey
+  book: the-will-of-him-who-sent-me
+  chapter: Everyone the Father Gives Me
+  anchor: all-that-the-father-gives-me
+  topics: [humility, grace]
+  scripture: ['Ephesians 1:4']
+  words: 25
+  status: candidate
+  featured: false
+  background: {dark: road-05.jpg, light: light-34.jpg, solid: navy}
+  added: '2026-12-27'
+  tone: dark
+- id: ramsey-not-one-time-in-human
+  text: Not one time in human history has there been a person who was faithfully seeking Christ, who came to faith in Him, but God turned them away because they were not elect.
+  author: logan-ramsey
+  book: the-will-of-him-who-sent-me
+  chapter: Everyone the Father Gives Me
+  anchor: all-that-the-father-gives-me
+  topics: [assurance, conversion]
+  scripture: ['John 6:37']
+  words: 32
+  status: candidate
+  featured: false
+  background: {dark: sky-41.jpg, light: light-49.jpg, solid: violet}
+  added: '2026-12-27'
+  tone: light
+- id: ramsey-we-dont-deserve-it-we
+  text: We don’t deserve it, we didn’t earn it. Salvation is the gift of God.
+  author: logan-ramsey
+  book: the-will-of-him-who-sent-me
+  chapter: Everyone the Father Gives Me
+  anchor: all-that-the-father-gives-me
+  topics: [grace]
+  scripture: ['Ephesians 2:8']
+  words: 14
+  status: candidate
+  featured: false
+  background: {dark: sky-34.jpg, light: light-35.jpg, solid: teal}
+  added: '2026-12-27'
+  tone: light
+- id: ramsey-perfection-found-in-only-in
+  text: Perfection is found in, and only in, the single, once and for all offering of Jesus Christ upon the cross.
+  author: logan-ramsey
+  book: the-will-of-him-who-sent-me
+  chapter: Flesh Given for the Life of the World
+  anchor: flesh-given-for-the-life-of-the-world
+  topics: [cross, christ]
+  scripture: ['Hebrews 10:14']
+  words: 20
+  status: candidate
+  featured: false
+  background: {dark: mountain-10.jpg, light: light-36.jpg, solid: rust}
+  added: '2026-12-27'
+  tone: solid
+- id: ramsey-do-not-shy-away-from
+  text: Do not shy away from any divine truth but proclaim the whole counsel of God with boldness.
+  author: logan-ramsey
+  book: the-will-of-him-who-sent-me
+  chapter: The Spirit Gives Life
+  anchor: it-is-the-spirit-who-gives-life
+  topics: [preaching, scripture]
+  scripture: ['Acts 20:27']
+  words: 17
+  status: candidate
+  featured: false
+  background: {dark: road-04.jpg, light: light-37.jpg, solid: evergreen}
+  added: '2026-12-27'
+  tone: dark

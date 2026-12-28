@@ -1,0 +1,43 @@
+- title: "The Will of Him Who Sent Me: An Exposition of John 6"
+  sortTitle: Will of Him Who Sent Me
+  credits:
+    - person: logan-ramsey
+      role: author
+    - person: michael-coughlin
+      prepared: true
+  year: 2024
+  addedDate: 2026-12-27
+  pages: 115
+  tags:
+    - modern
+  description: |
+    John 6 is one of the most quoted chapters in the debate over salvation, and one of the most often pulled apart. Logan Ramsey walks through it verse by verse, from the feeding of the five thousand to Peter’s confession, to show the Father, the Son, and the Spirit working in harmony to save the people God has given to His Son.
+
+    Written for the pew rather than the academy, it began as Sunday School lessons.
+  license: CC0
+  audio: not-ready
+  path: /static/books/the-will-of-him-who-sent-me
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-will-of-him-who-sent-me/the-will-of-him-who-sent-me.html
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-will-of-him-who-sent-me/TheWillOfHimWhoSentMe.pdf
+    - type: eBook
+      label: EPUB
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-will-of-him-who-sent-me/TheWillOfHimWhoSentMe.epub
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-will-of-him-who-sent-me/print-ready.zip
