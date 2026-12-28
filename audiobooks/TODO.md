@@ -12,10 +12,10 @@ On BFG: https://books.freely.giving/audio/berean-standard-bible/ (pick the book)
 - [ ] Haggai (2, 7 min): Haggai and the priests in 2:11–14
 - [ ] Lamentations (5 chapters, 22 min)
 - [ ] Joel (3, 13 min)
-- [ ] Obadiah (1, 4 min)
+- [x] Obadiah (1, 4 min)
 - [ ] Micah (7, 19 min)
 - [ ] Nahum (3, 8 min)
-- [ ] Zephaniah (3, 10 min)
+- [x] Zephaniah (3, 10 min)
 - [ ] Malachi (4, 11 min)
 - [ ] Hebrews (13, 45 min)
 - [ ] James (5, 16 min); Jude approved 2026-12-10
@@ -25,8 +25,9 @@ On BFG: https://books.freely.giving/audio/berean-standard-bible/ (pick the book)
 ## YouTube uploads, all in one playlist set to Manual order (kits ready: video, thumbnail, description, captions)
 Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 - [x] Jonah (jon): YouTube and Let's Church 2026-12-04
-- [ ] Lamentations (lam), Hosea (hos), Joel (jol), Amos (amo), Obadiah (oba), Micah (mic), Nahum (nah), Habakkuk (hab), Zephaniah (zep), Haggai (hag), Malachi (mal)
+- [ ] Lamentations (lam), Hosea (hos), Joel (jol), Amos (amo), Micah (mic), Nahum (nah), Habakkuk (hab), Haggai (hag), Malachi (mal)
 - [ ] Hebrews (heb), James (jas)
+- [x] Obadiah (oba), Zephaniah (zep): YouTube and Let's Church 2026-12-27
 - [x] Jude (jud): YouTube and Let's Church 2026-12-10
 - [x] Ruth (rut): YouTube and Let's Church 2026-12-06
 
