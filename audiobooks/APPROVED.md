@@ -132,10 +132,12 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 1: 2026-12-27, Michael
 
 ## Haggai (BSB)
-- 1: 2026-12-27, Josh
 
 ## Malachi (BSB)
 - 1: 2026-12-27, Josh
 - 2: 2026-12-27, Josh
 - 3: 2026-12-27, Josh
 - 4: 2026-12-27, Josh
+
+## Hebrews (BSB)
+- 1: 2026-12-27, Josh

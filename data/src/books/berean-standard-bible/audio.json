@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 32664.93,
+ "duration": 32665.82,
  "chapters": [
   {
    "n": 1,
@@ -1659,9 +1659,9 @@
    "n": 207,
    "title": "Haggai 1",
    "file": "hag-001.mp3",
-   "duration": 162.78,
-   "bytes": 1302921,
-   "hash": "9cd0acf015"
+   "duration": 163.67,
+   "bytes": 1310027,
+   "hash": "1d2e8bdc0a"
   },
   {
    "n": 208,
