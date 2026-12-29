@@ -83,6 +83,11 @@ A generated `data/src/books/<slug>/audio.json` (chapter titles, files, durations
   chapters only, about 1 to 1.5 h a part; one playlist per split book. Each part keeps the book's section colour
   but gets its own picture (Abraham, Joseph...). Title: "Genesis 12–25: Abraham - Berean Standard Audio Bible".
   Only Bible books split this way; other books stay one video per book or volume.
+  Each part is built as soon as its own chapters are all approved; the rest of the book doesn't hold it up
+  (Michael, 2026-12-29). The parts are in `bible_parts.py`; a part's code is `psa-1-41`, and its upload title
+  "Psalms 1–41 - BSB Audiobook & Readalong".
+- Playlist order (Michael, 2026-12-29): every morning `playlist_audit.py`, run by the `video-upload-list` task,
+  checks the three BSB playlists on YouTube and Let's Church against Bible order and says what to move or add.
   - Genesis 1–11 Beginnings · 12–25 Abraham · 26–36 Isaac and Jacob · 37–50 Joseph
   - Exodus 1–15 Out of Egypt · 16–24 To Sinai and the Law · 25–40 The Tabernacle
   - Leviticus 1–16 Offerings and priests · 17–27 Be holy

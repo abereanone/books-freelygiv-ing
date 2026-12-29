@@ -21,8 +21,9 @@ import re
 import subprocess
 from pathlib import Path
 
+import bible_parts
 import channel_videos
-from review_sync import BOOKS, ROOT, SLUG, execute, q, query
+from review_sync import ROOT, SLUG, execute, q, query
 
 R2 = "https://files.books.freelygiv.ing/"
 
@@ -39,7 +40,7 @@ def seconds(mp4: Path) -> float:
 
 def find(name: str) -> list[tuple[str, str, Path]]:
     """[(id, title, file)]: one per part."""
-    out = ROOT / "out" / (f"{SLUG}-{name}" if name in BOOKS else name)
+    out = ROOT / "out" / (f"{SLUG}-{name}" if bible_parts.is_bible(name) else name)
     mp4s = sorted((out / "youtube").glob("*Audiobook & Readalong*.mp4"))
     if not mp4s:
         raise SystemExit(f"{name}: no read-along video in {out / 'youtube'}; build it with youtube.py first")
@@ -47,7 +48,7 @@ def find(name: str) -> list[tuple[str, str, Path]]:
     stale = [p.name for p in mp4s if p.stat().st_mtime < newest]
     if stale:
         raise SystemExit(f"{name}: the audio is newer than {', '.join(stale)}; rebuild the video first")
-    if name in BOOKS:   # a re-recorded chapter may be only in the published manifest
+    if bible_parts.is_bible(name):   # a re-recorded chapter may be only in the published manifest
         published = {c["file"]: c["hash"] for c in json.loads((ROOT.parent / "data/src/books" / SLUG / "audio.json").read_text(encoding="utf-8"))["chapters"]}
         off = [p.stem for p in out.glob("*.mp3") if p.name in published and hashlib.md5(p.read_bytes()).hexdigest()[:10] != published[p.name]]
         if off:
@@ -58,8 +59,9 @@ def find(name: str) -> list[tuple[str, str, Path]]:
 
 def link(name: str, label: str, url: str) -> None:
     """The download link in book.yaml: with the Bible book's videos, or last on the book's Audiobook button."""
-    if name in BOOKS:
-        channel_videos.add_bible_video(name, label, url, set())
+    if bible_parts.is_bible(name):
+        p = bible_parts.get(name)
+        channel_videos.add_bible_video(p.book, p.label(label), url, set())
         return
     path = ROOT.parent / "data/src/books" / name / "book.yaml"
     lines = path.read_text(encoding="utf-8").split("\n")
@@ -98,10 +100,10 @@ def publish(where: str, name: str, have: dict) -> None:
         row = have.get(cid)
         if row and (row["hash"] != md5[:10] or status.get(cid) != {"approve"}):
             raise SystemExit(f"{title}: this version is not approved on the review site")
-        folder = SLUG if name in BOOKS else name
+        folder = SLUG if bible_parts.is_bible(name) else name
         key = f"{folder}/video/{cid[6:]}.mp4"
         r2("put", str(mp4), key)
-        base = "Download" if name in BOOKS else "Download video"
+        base = "Download" if bible_parts.is_bible(name) else "Download video"
         link(name, base + (f" (part {i})" if len(parts) > 1 else ""), f"{R2}{key}?v={md5[:10]}")
         if row:
             take_off(where, row)

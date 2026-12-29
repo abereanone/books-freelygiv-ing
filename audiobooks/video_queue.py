@@ -6,8 +6,8 @@
 
 --build: every Bible book whose chapters are all approved gets its read-along video, sent to the review site. A book
 with any video link in book.yaml (posted before) is left alone. A video already on the review site is rebuilt only when the audio
-has changed since, so a video with reported problems waits for Claude to fix it. Books over 2 hours are split into
-parts (PLAN.md section 5), which this can't do: they are reported. Writes work/video-queue.json (last run, problems).
+has changed since, so a video with reported problems waits for Claude to fix it. A long book is split into parts
+(bible_parts.py), each built as soon as its own chapters are all approved; the other parts don't hold it up. Writes work/video-queue.json (last run, problems).
 --uploads: read only. Compares the approved videos with both channels; a video leaves the list once it is on both.
 """
 from __future__ import annotations
@@ -24,9 +24,10 @@ from pathlib import Path
 
 import yaml
 
+import bible_parts
 import channel_videos
 import review_video
-from review_sync import BOOKS, ROOT, SLUG, query
+from review_sync import ROOT, SLUG, query
 
 STATE = ROOT / "work" / "video-queue.json"
 LOCK = ROOT / "work" / "_video-queue.lock"
@@ -57,18 +58,30 @@ def rows() -> tuple[list[dict], dict]:
 
 
 def bible_links() -> dict:
-    return ((yaml.safe_load(channel_videos.BSB.read_text(encoding="utf-8"))[0]).get("videos")) or {}
+    """{code: sites linked}, a split book's parts each under their own code."""
+    videos = ((yaml.safe_load(channel_videos.BSB.read_text(encoding="utf-8"))[0]).get("videos")) or {}
+    out = {}
+    for book, links in videos.items():
+        for code in [book, *bible_parts.codes(book)]:
+            if sites := {s for s in ("YouTube", "Let's Church", "Download") if bible_parts.get(code).label(s) in links}:
+                out[code] = sites
+    return out
 
 
 def plan(manifest: list[dict], db: list[dict], kinds: dict, posted: set) -> tuple[list[str], list[str]]:
-    """(codes fully approved and never posted, long ones that need splitting). Every published chapter must be
+    """(codes, books or parts, fully approved and never posted; long ones that need splitting). Every published chapter must be
     on the site in its published recording, approved, with no open problem."""
     have = {r["id"]: r for r in db}
     books: dict[str, list] = {}
     for c in manifest:
         books.setdefault(c["file"].split("-")[0], []).append(c)
     ready, long = [], []
-    for code, chs in books.items():
+    units = [(code, [c for c in chs if bible_parts.get(code).has(c["file"])])
+             for book, chs in books.items() for code in (bible_parts.codes(book) or [book])]
+    for code, chs in units:
+        p = bible_parts.get(code)
+        if p.last and len(chs) != p.last - p.first + 1:      # not all of the part is recorded yet
+            continue
         ids = [(f"{SLUG}/{c['file'][:-4]}", c["hash"]) for c in chs]
         if code in posted or not all(have.get(i, {}).get("hash") == h and kinds.get(i) == {"approve"} for i, h in ids):
             continue
@@ -86,9 +99,9 @@ def current(code: str) -> bool:
 
 def audio_problem(code: str, manifest: list[dict]) -> str:
     """The local MP3s must be the approved recordings, or the video would carry the wrong audio."""
-    out = ROOT / "out" / f"{SLUG}-{code}"
-    want = {c["file"]: c["hash"] for c in manifest if c["file"].startswith(code + "-")}
-    here = {p.name: hashlib.md5(p.read_bytes()).hexdigest()[:10] for p in out.glob(f"{code}-*.mp3")}
+    out, part = ROOT / "out" / f"{SLUG}-{code}", bible_parts.get(code)
+    want = {c["file"]: c["hash"] for c in manifest if part.has(c["file"])}
+    here = {p.name: hashlib.md5(p.read_bytes()).hexdigest()[:10] for p in out.glob(f"{part.book}-*.mp3")}
     bad = sorted(f for f in want.keys() | here.keys() if want.get(f) != here.get(f))
     return f"local audio is not the approved recording: {', '.join(bad)}" if bad else ""
 
@@ -105,14 +118,16 @@ def build(dry: bool) -> int:
         db, kinds = rows()
         on_site = {r["id"] for r in db if r["slug"] == "video"}
         ready, long = plan(manifest, db, kinds, set(bible_links()))
-        problems += [f"{BOOKS[c]['name']}: approved, but over 2 hours, so it has to be split into parts first" for c in long]
+        problems += [f"{bible_parts.get(c).name}: approved, but over 2 hours, so it has to be split into parts first" for c in long]
         # a video made before the current look is rebuilt, except one already sent for review
         look = max((ROOT / f).stat().st_mtime for f in ("readalong.py", "youtube.py"))
         for code in ready:
-            name = BOOKS[code]["name"]
+            name = bible_parts.get(code).name
             if f"video/{code}" in on_site and current(code):
                 continue
-            if bad := audio_problem(code, manifest):
+            if not dry:
+                bible_parts.kit(code)
+            if not dry and (bad := audio_problem(code, manifest)):
                 problems.append(f"{name}: {bad}")
                 continue
             fresh = current(code) and min(p.stat().st_mtime for _, _, p in review_video.find(code)) > look
@@ -161,7 +176,7 @@ def waiting(approved: list[dict], links: list[dict], channels: dict) -> list[dic
 
 def published() -> list[dict]:
     """Videos approved, published on BFG (they have a download link) and off the review site."""
-    out = [{"title": BOOKS[c]["name"], "name": c, "sites": set(s)} for c, s in bible_links().items() if "Download" in s]
+    out = [{"title": bible_parts.get(c).name, "name": c, "sites": s} for c, s in bible_links().items() if "Download" in s]
     for p in sorted(channel_videos.BOOKS.glob("*/book.yaml")):
         b = (yaml.safe_load(p.read_text(encoding="utf-8")) or [{}])[0]
         names = {s["name"] for m in b.get("mediaTypes") or [] if m.get("type") == "audiobook" for s in m.get("sources") or []}
@@ -185,7 +200,7 @@ def uploads() -> None:
     print("UPLOAD:")
     for v in (v for v in todo if v["missing"]):
         print(f"- {v['title']}: {' and '.join(s + (' (not checked)' if channels[s] is None else '') for s in v['missing'])}")
-        folder = ROOT / "out" / (f"{SLUG}-{v['name']}" if v["name"] in BOOKS else v["name"]) / "youtube"
+        folder = ROOT / "out" / (f"{SLUG}-{v['name']}" if bible_parts.is_bible(v["name"]) else v["name"]) / "youtube"
         print(f"  folder: {folder}")
         if v.get("hash") and v["hash"] not in {hashlib.md5(p.read_bytes()).hexdigest()[:10] for p in folder.glob("*Audiobook & Readalong*.mp4")}:
             print("  WARNING: the file in this folder is not the approved version; don't upload it")
@@ -193,7 +208,7 @@ def uploads() -> None:
         print("- none")
     for v in todo:
         if v.get("site") and not v["missing"]:
-            print(f"POSTED ON BOTH, NOT LINKED YET: {v['title']}")
+            print(f"POSTED ON BOTH, NOT LINKED YET: {v['title']} (publish as {v['name']})")
     for r in videos:
         k = kinds.get(r["id"], set())
         if k != {"approve"}:

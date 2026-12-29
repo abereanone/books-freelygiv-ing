@@ -20,6 +20,8 @@ from pathlib import Path
 
 import yaml
 
+import bible_parts
+
 ROOT = Path(__file__).resolve().parent
 BOOKS = ROOT.parent / "data" / "src" / "books"
 STATUS = ROOT.parent / "public" / "audiobook-status.html"
@@ -150,17 +152,17 @@ def mark_status(title: str, name: str, url: str) -> bool:
 def main() -> None:
     write = "--write" in sys.argv
     books = book_titles()
-    names = {norm(v["name"]): k for k, v in BIBLE_BOOKS.items()}
     for site, get in SITES:
         videos = get()
         live = {u for _, u in videos}
         for title, url in videos:
             title = re.sub(r"\s+", " ", title).strip()   # "Jude -  BSB ..." (two spaces); "Zephaniah BSB ..." (no dash)
-            bible = re.fullmatch(r"(.+?)(?: -)? (?:Berean Standard Audio Bible|BSB Audio(?: Bible)?|BSB Audiobook(?: (?:&|and) Read-?along)?)", title, re.I)
-            if bible and norm(bible.group(1)) in names:
-                code, row = names[norm(bible.group(1))], bible.group(1)
+            code = bible_parts.from_title(title)   # a book, or a part of a long one ("Psalms 1-41 - BSB ...")
+            if code:
+                part = bible_parts.get(code)
+                row = None if part.last else part.name   # the status page has one row a book
                 where, path = f"BSB videos: {code}", BSB
-                changed = write and add_bible_video(code, site, url, live)
+                changed = write and add_bible_video(part.book, part.label(site), url, live)
             else:
                 key = norm(re.sub(r"\s*(?:-\s*)?\(?(audiobook|audiolibro)(?:\s*(?:&|and)\s*read-?along)?\)?\s*$", "", title, flags=re.I))
                 if key not in books:
@@ -170,7 +172,7 @@ def main() -> None:
                 where = f"{path.parent.name} Audiobook button"
                 changed = write and add_source(path, site, url, live)
             already = url in path.read_text(encoding="utf-8")
-            marked = write and mark_status(row, site, url)
+            marked = write and row and mark_status(row, site, url)
             state = "added" if changed else "already linked" if already else "would add"
             print(f"{site}: {title}\n  {url}\n  {where}: {state}" + ("; status.html marked Up" if marked else ""))
 

@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from ab import art, check  # noqa: E402
 import bible_art  # noqa: E402
+import bible_parts  # noqa: E402
 
 SLUG = "berean-standard-bible"
 from youtube import BIBLE_BOOKS  # noqa: E402
@@ -733,12 +734,13 @@ def frame_list(shots: list, fps: int = 24) -> str:
 
 
 def main() -> None:
-    """python readalong.py jon -> the book's YouTube video (read-along), captions.srt and description times."""
+    """python readalong.py jon (or a part: psa-1-41) -> the YouTube video (read-along), captions.srt and description times."""
     from youtube import stamp
     global G
-    book = sys.argv[1]
+    part = bible_parts.get(sys.argv[1])
+    book = part.book
     G = art.ground(book)
-    yt = ROOT / "out" / f"{SLUG}-{book}" / "youtube"
+    yt = ROOT / "out" / f"{SLUG}-{part.code}" / "youtube"
     chapters = sorted(int(p.stem.split("-")[1]) for p in yt.parent.glob(f"{book}-[0-9][0-9][0-9].mp3"))
     shots, cues, offsets, t = [], [], [], LEAD_IN
     for ch in chapters:
@@ -774,7 +776,7 @@ def main() -> None:
                   + f"[a{i}];" for i in range(n))   # input 0 is the pictures; chapters get their title-card quiet
     flt += f"[a{n - 1}]adelay={int(END_BEFORE * 1000)}:all=1,apad=pad_dur={END_AFTER}[e];"
     flt += "".join(f"[a{i}]" for i in range(n - 1)) + f"[e]concat=n={n}:v=0:a=1[out]"
-    mp4 = yt / f"{NAMES[book]} - BSB Audiobook & Readalong.mp4"   # named as the YouTube title
+    mp4 = yt / f"{part.name} - BSB Audiobook & Readalong.mp4"   # named as the YouTube title
     for p in yt.glob("*.mp4"):
         if p != mp4 and not p.name.startswith("readalong-"):
             p.unlink()

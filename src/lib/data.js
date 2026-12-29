@@ -208,7 +208,7 @@ function getBookDirs() {
  * The Video button. book.yaml keeps a book's video links on its Audiobook button, where
  * audiobooks/channel_videos.py and review_video.py write them; here they are split off into a
  * button of their own. `watch` lists our own MP4 copies, for "Watch here" on the book page: one,
- * one per part, or for the Bible one per book (`videos:`; its playlists are a `video` entry).
+ * one per part, or for the Bible one per book or part of a book (`videos:`; its playlists are a `video` entry).
  */
 const VIDEO_SOURCE = /^(YouTube|Let's Church|Download video)/;
 
@@ -226,9 +226,12 @@ function withVideo(book) {
     ...links
       .filter((s) => s.name.startsWith("Download video"))
       .map((s) => ({ title: s.name.match(/part (\d+)/) ? `${es ? "Parte" : "Part"} ${s.name.match(/part (\d+)/)[1]}` : book.title, url: s.url })),
-    ...Object.keys(names)
-      .filter((code) => book.videos[code]?.Download)
-      .map((code) => ({ title: names[code].name, url: book.videos[code].Download })),
+    // "Download", or for a book split into parts "Download 1–41", "Download 42–72"...
+    ...Object.keys(names).flatMap((code) =>
+      Object.entries(book.videos[code] || {})
+        .filter(([name]) => name.startsWith("Download"))
+        .sort(([a], [b]) => parseInt(a.slice(9) || 0) - parseInt(b.slice(9) || 0))
+        .map(([name, url]) => ({ title: names[code].name + name.slice(8), url }))),
   ];
   const video = { type: "video", label: es ? "Vídeo" : "Video", ...own, sources, watch };
   return types.flatMap((m) => {

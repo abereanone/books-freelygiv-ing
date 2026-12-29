@@ -2,6 +2,7 @@
 
     python audiobooks/youtube.py SLUG
     python audiobooks/youtube.py berean-standard-bible --books jon   # one Bible book (out/berean-standard-bible-jon/)
+    python audiobooks/youtube.py berean-standard-bible --books psa-1-41   # one part of a long one (bible_parts.py)
 
 Writes out/SLUG/youtube/:
   <Title>.mp4        the book as a read-along video (readalong_book.py: the text lit sentence by sentence
@@ -26,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from ab import art, sources  # noqa: E402
+import bible_parts  # noqa: E402
 
 MAX_PART = 11.5 * 3600
 DISCLOSURE = {"en": "Narrated by an AI voice.", "es": "Narrado por una voz de IA."}
@@ -153,6 +155,10 @@ def main() -> None:
     slug = sys.argv[1]
     books = sys.argv[sys.argv.index("--books") + 1] if "--books" in sys.argv else None
     out = ROOT / "out" / (f"{slug}-{books.replace(',', '-')}" if books else slug)
+    part = bible_parts.get(books) if books and "," not in books else None
+    if part:
+        bible_parts.kit(books)
+    book = part.book if part else books and books.split(",")[0]
     yt = out / "youtube"
     yt.mkdir(parents=True, exist_ok=True)
     m = json.loads((out / "audio.json").read_text(encoding="utf-8"))
@@ -165,19 +171,21 @@ def main() -> None:
     pictures = pdf_pictures(slug, m["chapters"], yt)
 
     # One Bible book: its own video in the BSB series (PLAN.md section 5), titled by the book.
-    name = " and ".join(BIBLE_BOOKS[b]["name"] for b in books.split(",")) if books else m["title"]
+    name = part.name if part else " and ".join(BIBLE_BOOKS[b]["name"] for b in books.split(",")) if books else m["title"]
     card_title, card_by = (name, m["title"]) if books else (m["title"], m["author"])
     yt_cfg = sources.overrides(slug).get("youtube") or {}
     import bible_art   # art/bible/picks.json, with books/SLUG.yaml `youtube: art:` taking precedence
-    bart = bible_art.book_art().get(books.split(",")[0], {}) if books else {}
+    bart = bible_art.book_art().get(book, {}) if books else {}
     credit = bart.get("credit", yt_cfg.get("credit", ""))
 
-    g = art.ground(books.split(",")[0]) if books else None   # Bible: the section's colour (art.SECTIONS)
+    g = art.ground(book) if books else None   # Bible: the section's colour (art.SECTIONS)
 
     def engraving_card(spec: dict, png: Path, line: str, size: tuple, big: bool = False) -> Path:
         return art.engraving(ROOT / "art" / "bible" / spec["pic"], png, card_title, card_by, line,
                              focus=tuple(spec.get("focus", (0.5, 0.5))), zoom=spec.get("zoom", 1.0),
                              credit=credit, size=size, g=g, big=big)
+    from readalong import PHOTO_BOOKS
+    photos = book in PHOTO_BOOKS                  # Psalms: nature photos, not the engraving
     readalong = not books and "--plain" not in sys.argv   # books: the read-along video (readalong_book.py), made below
     for pi, chs in enumerate(parts, 1):
         title = (f"{name} - BSB Audiobook & Readalong" if books else
@@ -189,7 +197,7 @@ def main() -> None:
             num = int(num) if num.isdigit() else None                 # one-chapter books: "Jude"
             spec = ((bart.get("chapters") or {}).get(num) or bart.get("thumb")) if bart else None
             if spec:   # the title already names the book
-                engraving_card(spec, png, c["title"] if books == "psa" else f"Chapter {num}" if num else "Audio Bible",
+                engraving_card(spec, png, c["title"] if book == "psa" else f"Chapter {num}" if num else "Audio Bible",
                                (1920, 1080))
             else:
                 art.frame(pictures.get(c["n"], cover), png, card_title, card_by, c["title"])
@@ -208,8 +216,10 @@ def main() -> None:
                            check=True)
         suffix = f"-part{pi}" if len(parts) > 1 else ""
 
-        lines = ([f"The Book of {name} from the {m['title']} (BSB), read by a narrator"
-                  + (" with a voice for each speaker." if cast_book(books) else "."), "",
+        lines = ([(name + (f" ({part.about})" if part.about else "") if part and part.last else f"The Book of {name}")
+                  + f" from the {m['title']} (BSB), read by a narrator"
+                  + (" with a voice for each speaker." if cast_book(book if part else books) else
+                     " with voices for God, crowds and other speakers." if cast_chapters(part) else "."), "",
                   "Freely given: free to watch, listen, download, copy and share. "
                   "“Freely you+ have received; freely give.” (Matthew 10:8)", "",
                   f"Listen free, by book and chapter: {SITE}/audio/{slug}/",
@@ -221,7 +231,8 @@ def main() -> None:
                  f"{DISCLOSURE.get(lang, DISCLOSURE['en'])} {m['title']} is {meta.get('license', 'public domain')}."]) + [
                  *([f"{PREPARED.get(lang, PREPARED['en'])} {prep}."] if (prep := sources.author_name(meta, "audioPrepared")) else []),
                  *([f"{'Pictures' if len(pics) > 1 else 'Picture'}: {'; '.join(pics)}. {credit} (public domain)."]
-                   if (pics := picture_titles(bart)) else []),
+                   if not photos and (pics := picture_titles(bart)) else []),
+                 *(["Pictures: nature photos from US national parks and wildlife refuges, named on screen (public domain)."] if photos else []),
                  "",
                  "Chapters" if lang == "en" else "Capítulos"]
         t = 0.0
@@ -246,7 +257,12 @@ def main() -> None:
             encoding="utf-8")
         print(f"{mp4.name}  ({t / 3600:.2f} h, {mp4.stat().st_size / 1e6:.0f} MB)")
 
-    if bart.get("thumb"):
+    if part and part.last and photos:   # a split book's parts each open with their own picture
+        import readalong as ra
+        p = ra.photos(book, part.first)[0]
+        art.engraving(ROOT / "art" / p["pic"], yt / "thumbnail.png", name, card_by, part.about or "Audio Bible",
+                      focus=tuple(p.get("focus", (0.5, 0.5))), credit=p["caption"], size=(1280, 720), g=g, big=True, colour=True)
+    elif bart.get("thumb"):
         engraving_card(bart["thumb"], yt / "thumbnail.png", "Audio Bible", (1280, 720), big=True)
     else:
         art.frame(cover, yt / "thumbnail.png", card_title, card_by,
@@ -261,6 +277,12 @@ def cast_book(books: str) -> bool:
     """True when every book in --books has character voices (books/berean-standard-bible.yaml cast.books)."""
     cfg = (yaml.safe_load((ROOT / "books" / "berean-standard-bible.yaml").read_text(encoding="utf-8")) or {}).get("cast") or {}
     return all(b in (cfg.get("books") or []) for b in books.split(","))
+
+
+def cast_chapters(part) -> bool:
+    """True when some chapters of this book or part have character voices (cast.chapters: Psalms)."""
+    cfg = (yaml.safe_load((ROOT / "books" / "berean-standard-bible.yaml").read_text(encoding="utf-8")) or {}).get("cast") or {}
+    return bool(part) and any(not part.last or part.first <= c <= part.last for c in (cfg.get("chapters") or {}).get(part.book) or [])
 
 
 def plain(text: str) -> str:
