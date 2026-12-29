@@ -1,4 +1,4 @@
-# Esther: delivery notes (proposed)
+# Esther: delivery notes (approved by Michael 2026-12-29)
 
 Only where the feeling is plain from the text. Longer speeches get one note per sentence.
 Everything not listed is read with no note.
