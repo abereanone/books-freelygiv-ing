@@ -16,7 +16,7 @@ On BFG: https://books.freely.giving/audio/berean-standard-bible/ (pick the book)
 - [ ] Micah (7, 19 min)
 - [ ] Nahum (3, 8 min)
 - [x] Zephaniah (3, 10 min)
-- [ ] Malachi (4, 11 min)
+- [x] Malachi (4, 11 min)
 - [ ] Hebrews (13, 45 min)
 - [ ] James (5, 16 min); Jude approved 2026-12-10
 - Obadiah, Haggai, Malachi: fixed 2026-12-26 from a listener's notes (Haggai is HAG-eye, Malachi titles MAL-uh-kye, Malachi 2:2 and 4:1 re-read). Some of these clips are spliced by hand in `work/`, so never delete that cache or use `--fix`. **Their video kits still have the old audio: rebuild before uploading.** He found nothing in Zephaniah.
@@ -25,9 +25,9 @@ On BFG: https://books.freely.giving/audio/berean-standard-bible/ (pick the book)
 ## YouTube uploads, all in one playlist set to Manual order (kits ready: video, thumbnail, description, captions)
 Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 - [x] Jonah (jon): YouTube and Let's Church 2026-12-04
-- [ ] Lamentations (lam), Hosea (hos), Joel (jol), Amos (amo), Micah (mic), Nahum (nah), Habakkuk (hab), Haggai (hag), Malachi (mal)
+- [ ] Lamentations (lam), Hosea (hos), Joel (jol), Amos (amo), Micah (mic), Nahum (nah), Habakkuk (hab), Haggai (hag)
 - [ ] Hebrews (heb), James (jas)
-- [x] Obadiah (oba), Zephaniah (zep): YouTube and Let's Church 2026-12-27
+- [x] Obadiah (oba), Zephaniah (zep): YouTube and Let's Church 2026-12-27; Malachi (mal) 2026-12-29
 - [x] Jude (jud): YouTube and Let's Church 2026-12-10
 - [x] Ruth (rut): YouTube and Let's Church 2026-12-06
 
