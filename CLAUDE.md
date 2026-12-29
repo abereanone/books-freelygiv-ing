@@ -324,7 +324,8 @@ work.
 
 - **Commit straight to `main`.** Don't create a branch for routine work — adding a book,
   a person, a fix. The owner found the branch-then-merge dance more friction than it was
-  worth. Still ask before `git push`; the owner says when it goes out.
+  worth. Pushing follows the shared rule in `C:\code\AGENTS.md` ("Pushing", 2026-12-29): a change
+  the owner asked for is pushed without asking; new books still wait for the owner's OK.
 - Tell the user when a change requires restarting the Astro dev server — new covers and
   photos only appear after `sync-assets` reruns, which happens at dev/build startup.
 - `_downloads/` is an intentionally untracked working folder; don't let `git add -A` sweep it in.
