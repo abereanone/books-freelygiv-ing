@@ -43,6 +43,8 @@ Voice: chosen by ear on book 1, same Election passage in each candidate.
 - Michael's books: option of a Professional Voice Clone from his sermon audio (Pro includes it; he verifies it himself).
 - Joe Conkle's books (and the Spanish editions): option of a Professional Voice Clone of Joe, with Joe's consent, ~30+ min of clean audio of Joe, and Joe reading ElevenLabs' verification phrase. Otherwise a designed voice.
 
+**Bible delivery notes (Michael, 2026-12-29).** Every Bible book not yet recorded gets v3 delivery notes ("[grieving]", "[pleading]") on its character lines before recording: only where the emotion is plain from the text, sparingly, one note per sentence in a long speech. Never on the narrator. Draft them as a table in `<code>-notes.md` (like `ruth-notes.md`), show Michael, and record only after his OK; they go in `cast: notes:` in `books/berean-standard-bible.yaml`. Recorded books get notes only where he reports a flat line.
+
 ## 3. R2 storage
 
 Same bucket and domain as the book files: `https://files.books.freelygiv.ing/<slug>/audio/`.

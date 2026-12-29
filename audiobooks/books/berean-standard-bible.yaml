@@ -134,6 +134,7 @@ cast:
     rut-4-q11: crowd-women
     rut-4-q12: crowd-women
   # Delivery notes (eleven_v3 audio tags) for one quotation; character voices only, never the narrator.
+  # Every book not yet recorded gets them, sparingly, OK'd by Michael first (PLAN.md section 2, 2026-12-29).
   # Jonah 1-3 were kept without notes ("FANTASTIC already", Michael 2026-12-03); chapter 4 got these.
   notes:
     jon-4-q1: ["[full of rage, shouting]", "[yelling furiously]", "[bitter rage, shouting]", "[screaming]"]   # one per sentence
