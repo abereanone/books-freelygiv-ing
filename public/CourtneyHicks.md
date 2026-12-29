@@ -6,9 +6,9 @@ publishing a release to see what the site took, and anything to fix in the next 
 Nothing in it needs a change on the site's side: fix things in the release and publish a new
 one, and the next sync picks it up.
 
-- Last sync: 2026-12-19
-- Release: 2026.12.18
-- Editions in the release: 80; on the site: 80; hidden: 0; not imported or not updated: 0
+- Last sync: 2026-12-29
+- Release: 2026.12.26
+- Editions in the release: 86; on the site: 80; hidden: 0; not imported or not updated: 6
 
 ## Editions
 
@@ -66,6 +66,12 @@ one, and the next sync picks it up.
 | the-bruised-reed-modern | v1 | on the site | https://books.freely.giving/books/richard-sibbes/the-bruised-reed-modern/ |
 | the-glorious-feast-of-the-gospel | v16.1 | on the site | https://books.freely.giving/books/richard-sibbes/the-glorious-feast-of-the-gospel/ |
 | the-glorious-feast-of-the-gospel-modern | v1 | on the site | https://books.freely.giving/books/richard-sibbes/the-glorious-feast-of-the-gospel-modern/ |
+| letters | v1 | not imported (see below) |  |
+| letters-volume-1 | v1 | not imported (see below) |  |
+| letters-volume-2 | v1 | not imported (see below) |  |
+| letters-modern | v1 | not imported (see below) |  |
+| letters-modern-volume-1 | v1 | not imported (see below) |  |
+| letters-modern-volume-2 | v1 | not imported (see below) |  |
 | lex-rex | v1 | on the site | https://books.freely.giving/books/courtney-hicks/lex-rex/ |
 | lex-rex-modern | v1 | on the site | https://books.freely.giving/books/courtney-hicks/lex-rex-modern/ |
 | the-crook-in-the-lot | v3 | on the site | https://books.freely.giving/books/thomas-boston/the-crook-in-the-lot/ |
@@ -97,7 +103,36 @@ one, and the next sync picks it up.
 
 ## Not imported (fix and re-release)
 
-None.
+### letters (Letters, v1)
+- site.json lists no "pdf" file for this edition
+- site.json lists no "cover" file for this edition
+
+### letters-volume-1 (Letters, v1)
+- site.json lists no "front" file for this edition
+
+### letters-volume-2 (Letters, v1)
+- site.json lists no "front" file for this edition
+
+### letters-modern (Letters, v1)
+- site.json lists no "pdf" file for this edition
+- site.json lists no "cover" file for this edition
+
+### letters-modern-volume-1 (Letters, v1)
+- site.json lists no "front" file for this edition
+
+### letters-modern-volume-2 (Letters, v1)
+- site.json lists no "front" file for this edition
+
+### Works in volumes: each volume needs its own files
+
+This applies to: `letters`, `letters-modern`. The release has one EPUB and one reader page for the whole
+work, and a PDF and Lulu cover for each volume. The site gives each volume its own page, as with
+Of Domestical Duties, so in the next release please:
+
+- give each volume edition its own `front` (front cover PNG), `epub` and `reader`, and `compare` where
+  there is one, beside the `pdf` and `cover` it already has
+- leave out the whole-work edition (`"volume": null`), which has no PDF or print cover
+
 
 ## Imported, but please check
 

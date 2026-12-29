@@ -266,6 +266,17 @@ function editorReport(tag, report, general = [], { publish = false } = {}) {
   L.push("", "## Not imported (fix and re-release)", "");
   if (bad.length) for (const r of bad) L.push(head(r), ...r.problems.map((p) => `- ${p}`), "");
   else L.push("None.");
+  // A work listed as one whole-book edition (EPUB, reader) plus print-only volumes: the site has one page per
+  // volume, so ask for each volume complete (owner, 2026-12-29, for Rutherford's Letters).
+  const split = bad.filter((r) => bad.some((o) => o.slug.startsWith(`${r.slug}-volume-`)));
+  if (split.length)
+    L.push("### Works in volumes: each volume needs its own files", "",
+      `This applies to: ${split.map((r) => `\`${r.slug}\``).join(", ")}. The release has one EPUB and one reader page for the whole`,
+      "work, and a PDF and Lulu cover for each volume. The site gives each volume its own page, as with",
+      "Of Domestical Duties, so in the next release please:", "",
+      "- give each volume edition its own `front` (front cover PNG), `epub` and `reader`, and `compare` where",
+      "  there is one, beside the `pdf` and `cover` it already has",
+      "- leave out the whole-work edition (`\"volume\": null`), which has no PDF or print cover", "");
   L.push("", "## Imported, but please check", "");
   if (warned.length) for (const r of warned) L.push(head(r), ...r.warnings.map((p) => `- ${p}`), "");
   else L.push("None.");
