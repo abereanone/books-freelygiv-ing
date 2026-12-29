@@ -204,6 +204,41 @@ function getBookDirs() {
  * its own page, every listing, and the sitemap — while leaving the YAML in place. This
  * is the only place that filter lives, so nothing can accidentally leak a hidden book.
  */
+/**
+ * The Video button. book.yaml keeps a book's video links on its Audiobook button, where
+ * audiobooks/channel_videos.py and review_video.py write them; here they are split off into a
+ * button of their own. `watch` lists our own MP4 copies, for "Watch here" on the book page: one,
+ * one per part, or for the Bible one per book (`videos:`; its playlists are a `video` entry).
+ */
+const VIDEO_SOURCE = /^(YouTube|Let's Church|Download video)/;
+
+function withVideo(book) {
+  const types = book.mediaTypes || [];
+  const audio = types.find((m) => m.type === "audiobook");
+  const own = types.find((m) => m.type === "video");
+  const links = (audio?.sources || []).filter((s) => VIDEO_SOURCE.test(s.name));
+  const sources = [...(own?.sources || []), ...links];
+  if (!sources.length) return book.mediaTypes;
+
+  const es = book.lang === "es";
+  const names = book.videos ? JSON.parse(readFileSync(join(process.cwd(), "audiobooks/ab/bible_books.json"), "utf8")) : {};
+  const watch = [
+    ...links
+      .filter((s) => s.name.startsWith("Download video"))
+      .map((s) => ({ title: s.name.match(/part (\d+)/) ? `${es ? "Parte" : "Part"} ${s.name.match(/part (\d+)/)[1]}` : book.title, url: s.url })),
+    ...Object.keys(names)
+      .filter((code) => book.videos[code]?.Download)
+      .map((code) => ({ title: names[code].name, url: book.videos[code].Download })),
+  ];
+  const video = { type: "video", label: es ? "Vídeo" : "Video", ...own, sources, watch };
+  return types.flatMap((m) => {
+    if (m === own) return audio ? [] : [video];
+    if (m !== audio) return [m];
+    const listen = m.sources.filter((s) => !VIDEO_SOURCE.test(s.name));
+    return listen.length ? [{ ...m, sources: listen }, video] : [video];
+  });
+}
+
 export function getBooks() {
   const peopleBySlug = personBySlug(readPeople());
 
@@ -222,6 +257,7 @@ export function getBooks() {
               ...book,
               lang,
               path: book.path ?? `/static/books/${bookSlug}`,
+              mediaTypes: withVideo(book),
               credits,
               // Derived, for everything that only wants the byline. The first author is the
               // primary one and supplies the book URL's [authorSlug].

@@ -47,6 +47,13 @@
       sources:
         - name: Listen (MP3)
           url: /audio/berean-standard-bible/
+    - type: video   # the playlists; "Watch here" lists the books under `videos:`
+      label: Video
+      sources:
+        - name: YouTube
+          url: https://www.youtube.com/playlist?list=PLWjJSCt-7wV0
+        - name: Let's Church
+          url: https://lets.church/playlist/u1eWrG7xERJZBEdg3BYkPA
   videos:   # each Bible book's videos, shown on the Bible's audio page (channel_videos.py)
     jon:
       YouTube: https://www.youtube.com/watch?v=PseaKWMve8A

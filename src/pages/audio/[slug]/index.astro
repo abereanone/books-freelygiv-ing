@@ -42,7 +42,7 @@ const bibleArt: Record<string, { title: string; credit: string }> =
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 // Listening apps that carry this book (the Audiobook button's outside sources in book.yaml).
 const APPS = ['Apple Podcasts', 'Spotify', 'Amazon Music', 'YouTube', "Let's Church"];
-const sources = (book.mediaTypes ?? []).filter((m: any) => m.type === 'audiobook').flatMap((m: any) => m.sources ?? []);
+const sources = (book.mediaTypes ?? []).filter((m: any) => m.type === 'audiobook' || m.type === 'video').flatMap((m: any) => m.sources ?? []);
 const videoFiles = sources.filter((s: any) => s.name.startsWith('Download video'));
 const apps = APPS.map((name) => sources.find((s: any) => s.name === name)).filter(Boolean);
 ---

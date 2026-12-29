@@ -86,6 +86,19 @@
   --bs-btn-focus-shadow-rgb: 111, 66, 193;
 }
 
+.btn-video {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #0f766e;
+  --bs-btn-border-color: #0f766e;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #0c5f59;
+  --bs-btn-hover-border-color: #0c5f59;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #0a504b;
+  --bs-btn-active-border-color: #0a504b;
+  --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
 .btn-whats-new {
   --bs-btn-color: #fff;
   --bs-btn-bg: #c02a6f;
@@ -111,6 +124,13 @@
   --bs-btn-border-color: #d6457f;
   --bs-btn-hover-bg: #de5c8f;
   --bs-btn-hover-border-color: #de5c8f;
+}
+
+[data-bs-theme="dark"] .btn-video {
+  --bs-btn-bg: #12857c;
+  --bs-btn-border-color: #12857c;
+  --bs-btn-hover-bg: #15968c;
+  --bs-btn-hover-border-color: #15968c;
 }
 
 [data-bs-theme="dark"] .btn-audiobook {

@@ -55,7 +55,12 @@ const btnClass: Record<string, string> = {
   printReady: 'btn-secondary',
   wordDoc:    'btn-word',
   audiobook:  'btn-audiobook',
+  video:      'btn-video',
 };
+// Our own copies of the book's videos (data.js withVideo); nothing loads until one is picked.
+const watch = (book.mediaTypes || []).find((m: any) => m.type === 'video')?.watch ?? [];
+const watchLabel = book.lang === 'es' ? 'Ver aquí' : 'Watch here';
+const watchOn = book.lang === 'es' ? 'Ver en' : 'Watch on';
 // Optional extra cover images (book.yaml: backCover, spine), shown in a viewer when the cover is clicked.
 // In the order you turn a book over (front, spine, back), which is also the swipe order.
 const views = [
@@ -152,7 +157,7 @@ const views = [
             const label   = item.label ?? item.type;
             const sources = item.sources || [];
 
-            if (sources.length === 1) {
+            if (sources.length === 1 && !item.watch?.length) {
               return (
                 <a class={`btn ${cls}`} href={sources[0].url} target="_blank" rel="noopener noreferrer">
                   <FormatIcon type={item.type} />{label}
@@ -166,9 +171,12 @@ const views = [
                   <FormatIcon type={item.type} />{label}
                 </button>
                 <ul class="dropdown-menu">
+                  {item.watch?.length > 0 && (
+                    <li><button type="button" class="dropdown-item" id="watch-open">{watchLabel}</button></li>
+                  )}
                   {sources.map((source: any) => (
                     <li>
-                      <a class="dropdown-item" href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>
+                      <a class="dropdown-item" href={source.url} target="_blank" rel="noopener noreferrer">{item.type === 'video' && !source.name.startsWith('Download') ? `${watchOn} ${source.name}` : source.name}</a>
                     </li>
                   ))}
                 </ul>
@@ -177,6 +185,16 @@ const views = [
           })}
           <ShareButton title={shareTitle} iconSize={20} />
         </div>
+        {watch.length > 0 && (
+          <div class="mt-3" id="watch" hidden>
+            {watch.length > 1 && (
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                {watch.map((v: any) => <button type="button" class="btn btn-sm btn-outline-secondary" data-video={v.url}>{v.title}</button>)}
+              </div>
+            )}
+            <video controls playsinline preload="none" data-video={watch.length === 1 ? watch[0].url : undefined} hidden={watch.length > 1} aria-label={book.title}></video>
+          </div>
+        )}
       </div>
     </div>
 
@@ -223,6 +241,9 @@ const views = [
     --bs-dropdown-link-active-bg: var(--bs-btn-hover-bg);
   }
 
+  #watch video { display: block; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; background: #000; border-radius: .375rem; }
+  #watch video[hidden] { display: none; }
+
   .book-set { display: flex; flex-direction: column; gap: .4rem; }
   .book-set-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
   .book-set-label { min-width: 4.5rem; font-size: .9rem; }
@@ -268,6 +289,26 @@ const views = [
   .cover-close { margin-left: auto; }
 </style>
 <script>
+  const box = document.getElementById('watch');
+  const player = box?.querySelector('video');
+  if (box && player) {
+    const picks = [...box.querySelectorAll<HTMLButtonElement>('button[data-video]')];
+    const play = (url: string) => {
+      player.hidden = false;
+      if (player.getAttribute('src') !== url) player.src = url;
+      player.play().catch(() => {});
+    };
+    picks.forEach((b) => b.addEventListener('click', () => {
+      picks.forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      play(b.dataset.video!);
+    }));
+    document.getElementById('watch-open')?.addEventListener('click', () => {
+      box.hidden = false;
+      if (player.dataset.video) play(player.dataset.video);
+      box.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
   const dlg = document.getElementById('cover-dialog') as HTMLDialogElement | null;
   const view = document.getElementById('cover-view') as HTMLImageElement | null;
   if (dlg && view) {

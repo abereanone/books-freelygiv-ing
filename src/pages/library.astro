@@ -18,6 +18,7 @@ const typeConfig: Record<string, { label: string; cls: string }> = {
   printReady: { label: 'Print Ready', cls: 'btn-secondary'},
   wordDoc:    { label: 'Word',        cls: 'btn-word'     },
   audiobook:  { label: 'Audiobook',   cls: 'btn-audiobook'},
+  video:      { label: 'Video',       cls: 'btn-video'    },
 };
 
 const allTypes = [...new Set(books.flatMap(b => (b.mediaTypes || []).map((m: any) => m.type)))]

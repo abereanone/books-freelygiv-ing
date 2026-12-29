@@ -157,7 +157,7 @@ choice. Courtney's `"audioReady"` in site.json moves his books between not-ready
 
 `mediaTypes` entries are `{ type, label, sources: [{ name, url }] }`. The `type` values in
 actual use are `htmlBook`, `pdfBook`, `eBook` (epub), `mobi`, `printBook`, `printReady`,
-`audiobook`, `wordDoc`, `htmlBookEs` (a Spanish read-online link on an English book; a full
+`audiobook`, `video`, `wordDoc`, `htmlBookEs` (a Spanish read-online link on an English book; a full
 translation gets its own page instead, see "Other languages").
 
 `type` is what selects the button colour and icon, so a new type must be added in three places
@@ -167,6 +167,12 @@ or it silently falls back to a plain blue button with no icon:
 Also add a row to the Formats legend on `src/pages/about.astro`, which is hand-written and
 drifts otherwise. Colours Bootstrap lacks (`btn-word`, `btn-audiobook`) live in
 `public/css/custom.css` with dark-theme overrides.
+
+**Video button (Michael, 2026-12-29).** A book's YouTube, Let's Church and "Download video" links stay on
+its `audiobook` entry in book.yaml, where the audiobook scripts write them; `withVideo()` in
+`src/lib/data.js` splits them off into a separate Video button. "Watch here" plays our own MP4 (the
+Download link) on the book page, loaded only when picked. The Bible has a `video` entry of its own with
+its playlists, and "Watch here" lists the books under `videos:`.
 
 **One entry per button group, and sources decide the shape.** A `mediaTypes` entry with a
 single source renders as a plain button labelled with `label`; an entry with two or more
