@@ -126,6 +126,7 @@ const topicLabels = Object.fromEntries(Object.entries(topics).map(([k, v]) => [k
 </style>
 
 <script>
+  import { norm, matcher } from '../lib/search';
   type Q = { id: string; text: string; a: string; an: string; b: string; bt: string; t: string[]; e: string | null;
              w: number; tone: string; f: boolean; d: string; dark: string; light: string; solid: string };
   const { quotes, topics } = JSON.parse(document.getElementById('qgData')!.textContent!) as { quotes: Q[]; topics: Record<string, string> };
@@ -143,7 +144,6 @@ const topicLabels = Object.fromEntries(Object.entries(topics).map(([k, v]) => [k
   // A fresh mix each visit (seeded per page load), so the same cards aren't always on top.
   const seed = Math.floor(Math.random() * 1e9);
   const rank = (id: string) => { let h = seed; for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 2654435761) >>> 0; return h; };
-  const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, "'");
 
   function readUrl() {
     const p = new URLSearchParams(location.search);
@@ -176,14 +176,14 @@ const topicLabels = Object.fromEntries(Object.entries(topics).map(([k, v]) => [k
     for (const o of bookSel.options) if (o.value) o.hidden = !!authorSel.value && !o.dataset.author!.split(' ').includes(authorSel.value);
     if (bookSel.selectedOptions[0]?.hidden) bookSel.value = '';
 
-    const words = norm(search.value).split(/\s+/).filter(Boolean);
+    const matches = matcher(search.value);
     list = quotes.filter((q) =>
       (!topicSel.value || q.t.includes(topicSel.value)) &&
       (!authorSel.value || q.a === authorSel.value) &&
       (!bookSel.value || q.b === bookSel.value) &&
       (!eraSel?.value || q.e === eraSel.value) &&
       (!shortChk.checked || q.w <= 20) &&
-      (!words.length || words.every((w) => norm(`${q.text} ${q.an} ${q.bt} ${q.t.map((t) => topics[t]).join(' ')}`).includes(w))));
+      matches(norm(`${q.text} ${q.an} ${q.bt} ${q.t.map((t) => topics[t]).join(' ')}`)));
     if (sortSel.value === 'new') list.sort((x, y) => y.d.localeCompare(x.d) || rank(x.id) - rank(y.id));
     else if (sortSel.value === 'author') list.sort((x, y) => x.as.localeCompare(y.as) || x.bs.localeCompare(y.bs));
     else list.sort((x, y) => rank(x.id) - rank(y.id));

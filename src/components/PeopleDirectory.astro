@@ -23,6 +23,9 @@ const filters = ROLES.filter(role => people.some((person: any) => person.roles.i
 const eras = ERAS.filter(era => people.some((person: any) => erasOf(person.slug).includes(era.key)));
 ---
 
+<label class="visually-hidden" for="peopleSearch">Search names</label>
+<input type="search" id="peopleSearch" class="form-control mb-3" placeholder="Search names…" autocomplete="off" />
+
 <div class="d-flex flex-wrap gap-2 mb-2" id="peopleFilter">
   <button type="button" class="btn btn-sm btn-outline-secondary active" aria-pressed="true"
     data-role="all" data-description={EVERYONE_DESCRIPTION}>Everyone</button>
@@ -38,6 +41,8 @@ const eras = ERAS.filter(era => people.some((person: any) => erasOf(person.slug)
 </div>
 <!-- Clicking or tapping a filter shows its description here; hovering on desktop also shows it as a tooltip. -->
 <p class="text-body-secondary small mb-4" id="peopleFilterHelp" aria-live="polite">{EVERYONE_DESCRIPTION}</p>
+
+<p id="peopleEmpty" hidden>No one matches.</p>
 
 <div class="row row-cols-2 row-cols-md-4 g-3" id="peopleGrid">
   {people.map((person: any) => {
@@ -63,7 +68,12 @@ const eras = ERAS.filter(era => people.some((person: any) => erasOf(person.slug)
 </div>
 
 <script>
-  const cards = document.querySelectorAll<HTMLElement>('#peopleGrid [data-roles]');
+  import { norm, matcher } from '../lib/search';
+
+  const cards = [...document.querySelectorAll<HTMLElement>('#peopleGrid [data-roles]')];
+  const names = cards.map(card => norm(card.textContent ?? ''));
+  const search = document.getElementById('peopleSearch') as HTMLInputElement;
+  const empty = document.getElementById('peopleEmpty')!;
   const buttons = document.querySelectorAll<HTMLButtonElement>('#peopleFilter button[data-role]');
   const roles = [...buttons].map(btn => btn.dataset.role!);
   const eraButtons = document.querySelectorAll<HTMLButtonElement>('#peopleFilter button[data-era]');
@@ -107,16 +117,22 @@ const eras = ERAS.filter(era => people.some((person: any) => erasOf(person.slug)
       if (on) text += ` ${btn.dataset.description ?? ''}`;
     });
     help.textContent = text;
-    cards.forEach(card => {
-      card.hidden = (role !== 'all' && !card.dataset.roles!.split(' ').includes(role))
+    const matches = matcher(search.value);
+    cards.forEach((card, i) => {
+      card.hidden = !matches(names[i])
+        || (role !== 'all' && !card.dataset.roles!.split(' ').includes(role))
         || (era !== null && !card.dataset.eras!.split(' ').includes(era));
     });
+    empty.hidden = cards.some(card => !card.hidden);
     if (updateUrl) {
       const url = new URL(location.href);
       if (role === 'all') url.searchParams.delete('filter');
       else url.searchParams.set('filter', `${role}s`);
       if (era) url.searchParams.set('era', era);
       else url.searchParams.delete('era');
+      const q = search.value.trim();
+      if (q) url.searchParams.set('q', q);
+      else url.searchParams.delete('q');
       history.replaceState(null, '', url);
     }
   }
@@ -127,7 +143,10 @@ const eras = ERAS.filter(era => people.some((person: any) => erasOf(person.slug)
     era = era === btn.dataset.era ? null : btn.dataset.era!;
     show(true);
   }));
+  let timer: number | undefined;
+  search.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => show(true), 150); });
   const params = new URLSearchParams(location.search);
+  search.value = params.get('q') ?? '';
   role = toRole(params.get('filter'));
   era = toEra(params.get('era'));
   show(false);
