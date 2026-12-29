@@ -253,6 +253,10 @@ book's other axes, so Vol. III's Version button stays on Vol. III. The logic is 
 volume still has its own card on /library. Courtney's 2026.11.22.2 release brought the first
 modern/classic pairs (19, hidden until the owner releases them, 2026-11-24).
 
+The homepage shelf and /recently-added (and its share card) show only the modern version of a
+book that has both (owner, 2026-12-29): `hasModern`, set on the classic in `withSets()`. The
+library's Recently Added tab still lists every book.
+
 Courtney's releases: `npm run sync:fgb` fills in `set`, `volume`/`volumeLabel` (from an edition's
 `volume`) and `version` (from a book's `"wording"` or `"edition"`: `"modern"|"classic"`, with the
 set from `"set"` or else the last part of its `"book"` key), only where book.yaml has none. A new

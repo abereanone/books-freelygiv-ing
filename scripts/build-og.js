@@ -483,7 +483,7 @@ async function main() {
     },
     {
       name: "recently-added.jpg",
-      images: coversByDate.map((b) => join(PUBLIC, b.path, b.cover)),
+      images: coversByDate.filter((b) => !b.hasModern).map((b) => join(PUBLIC, b.path, b.cover)),
       title: "Recently Added",
       subtitle: "The newest additions",
     },

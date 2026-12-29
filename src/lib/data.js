@@ -328,7 +328,11 @@ function withSets(books) {
       });
       setAxes.push({ key: axis.key, label: axis.label, options });
     }
-    return { ...book, setAxes };
+    // A classic whose modern version (same volume, same language) is on the site too: the
+    // recent-books lists leave it out, so one work doesn't look like a duplicate.
+    const hasModern = book.version === "classic" &&
+      members.some((m) => m.version === "modern" && m.volume === book.volume && m.lang === book.lang);
+    return { ...book, setAxes, hasModern };
   });
 }
 

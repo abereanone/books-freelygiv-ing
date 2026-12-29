@@ -40,7 +40,8 @@ for (const book of books) {
 }
 const wallPool = JSON.stringify([...wallSets.values()]);
 
-const recent = books.slice(0, 12);
+// Only the modern version of a book that has both.
+const recent = books.filter((book: any) => !book.hasModern).slice(0, 12);
 
 // Authors with a photo, most books first.
 const bookCount = new Map<string, number>();

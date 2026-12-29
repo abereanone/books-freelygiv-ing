@@ -10,7 +10,7 @@ function dateValue(date: any): number {
 }
 
 const books = getBooks()
-  .filter((book: any) => book.addedDate)
+  .filter((book: any) => book.addedDate && !book.hasModern) // only the modern version of a book that has both
   .sort((a: any, b: any) => dateValue(b.addedDate) - dateValue(a.addedDate))
   .slice(0, 15);
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
