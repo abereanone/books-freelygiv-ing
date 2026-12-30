@@ -80,7 +80,8 @@ Michael, Josh and Nathaniel review Bible chapters at review.freelygiv.ing (repo 
 any other way, run it by hand.
 
 `bible_add.py --upload` then commits and pushes `audio.json` and `APPROVED.md`, and nothing else (Michael,
-2026-12-30), because the review site takes the chapter text from the live site. If it prints NOT PUSHED, another
+2026-12-30), because the review site takes the chapter text from the live site. It also pushes the confession site's
+`audioHashes.json`, which decides chapter by chapter whether that site plays our recording. If it prints NOT PUSHED, another
 session's work is in the way: settle that with Michael and run the same command again. Test: `test_bible_add.py`.
 
 Automatic (Michael, 2026-12-27): the Windows task "BFG Video Builder" runs `video_queue.py --build` every 4 hours. A

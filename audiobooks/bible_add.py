@@ -8,9 +8,9 @@ so the published set is never overwritten. This copies its chapter MP3s into out
 and merges their chapters into data/src/books/berean-standard-bible/audio.json in canonical order (the
 site's Bible player picks book, then chapter). The M4B is left as it is.
 --upload also commits audio.json and APPROVED.md, nothing else, and pushes them (Michael, 2026-12-30): the review
-site takes each chapter's text from the live site. It stops, says NOT PUSHED and exits 1 when another session's
+site takes each chapter's text from the live site. It does the same with the confession site's audioHashes.json, which
+is all that site needs to play a new chapter or book. It stops, says NOT PUSHED and exits 1 when another session's
 unpushed commits are in the way; once that is settled, run the same command again.
-Then add the book to the confession site's list (apps/web/src/lib/bible/audio.ts, FREELY_GIVEN_BOOKS).
 """
 from __future__ import annotations
 
@@ -33,10 +33,22 @@ ORDER = list(json.loads((ROOT / "ab" / "bible_books.json").read_text(encoding="u
 
 
 PUSHED = [f"data/src/books/{SLUG}/audio.json", "audiobooks/APPROVED.md"]
+CONFESSION = ROOT.parents[1] / "confession"   # its Bible pages play these MP3s, by hash
+CONFESSION_PUSHED = ["apps/web/src/lib/bible/audioHashes.json"]
 
 
-def publish(repo: Path, message: str, on_r2=review_sync.on_r2) -> str | None:
-    """Commit and push PUSHED only. Returns why it stopped, or None."""
+def recordings(text: str) -> dict[str, str]:
+    """{"ezk-001.mp3": hash} from audio.json, or from the confession site's {"ezk": [hash, ...]}."""
+    data = json.loads(text)
+    if "chapters" in data:
+        return {c["file"]: c["hash"] for c in data["chapters"]}
+    return {f"{book}-{n:03d}.mp3": h for book, hashes in data.items() for n, h in enumerate(hashes, 1) if h}
+
+
+def publish(repo: Path, paths: list[str], message: str, on_r2=review_sync.on_r2) -> str | None:
+    """Commit and push `paths` only; the first is the list of recordings. Returns why it stopped, or None."""
+    name = Path(paths[0]).name
+
     def git(*args: str) -> str:
         r = subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, encoding="utf-8",
                            env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
@@ -52,26 +64,26 @@ def publish(repo: Path, message: str, on_r2=review_sync.on_r2) -> str | None:
         if git("rev-list", "HEAD..origin/main").strip():
             return "GitHub has commits this folder does not have"
         others = [c for c in git("rev-list", "origin/main..HEAD").split()
-                  if set(git("show", "--first-parent", "--format=", "--name-only", c).split("\n")) - {"", *PUSHED}]
+                  if set(git("show", "--first-parent", "--format=", "--name-only", c).split("\n")) - {"", *paths}]
         if others:
             return "another session's unpushed commits would go too:\n" + "\n".join(
                 "  " + git("log", "-1", "--format=%h %s", c).strip() for c in others)
-        # audio.json may also hold chapters an earlier run left uncommitted: fine, if none is lost and all are on R2
-        live = {c["file"]: c["hash"] for c in json.loads(git("show", f"origin/main:{PUSHED[0]}"))["chapters"]}
-        now = {c["file"]: c for c in json.loads((repo / PUSHED[0]).read_text(encoding="utf-8"))["chapters"]}
+        # The list may also hold chapters an earlier run left uncommitted: fine, if none is lost and all are on R2
+        live = recordings(git("show", f"origin/main:{paths[0]}"))
+        now = recordings((repo / paths[0]).read_text(encoding="utf-8"))
         if lost := sorted(live.keys() - now.keys()):
-            return f"audio.json would drop published chapters: {', '.join(lost)}"
-        if missing := [f for f, c in now.items() if live.get(f) != c["hash"] and not on_r2(c)]:
+            return f"{name} would drop published chapters: {', '.join(lost)}"
+        if missing := [f for f, h in now.items() if live.get(f) != h and not on_r2({"file": f, "hash": h})]:
             return f"these recordings are not on R2: {', '.join(missing)}\nsend them first: node audiobooks/upload-audio.mjs {SLUG} {' '.join(missing)}"
-        if git("status", "--porcelain", "--", *PUSHED).strip():
-            git("commit", "--quiet", "-m", message, "--", *PUSHED)   # by path: anything else staged stays staged
+        if git("status", "--porcelain", "--", *paths).strip():
+            git("commit", "--quiet", "-m", message, "--", *paths)   # by path: anything else staged stays staged
         if not git("rev-list", "origin/main..HEAD").strip():
-            print("audio.json is already on GitHub: nothing to push")
+            print(f"{name} is already on GitHub: nothing to push")
             return None
         git("push", "--quiet", "origin", "main")
     except RuntimeError as e:
         return str(e)
-    print("audio.json pushed: the chapter text is live once Cloudflare has built the site")
+    print(f"{name} pushed: live once Cloudflare has built the site")
     return None
 
 
@@ -101,7 +113,7 @@ def main() -> None:
         json.dump(live, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
     print(f"{len(new)} chapters added; the Bible now has {len(chapters)} chapters, {live['duration'] / 3600:.2f} h")
-    app = ROOT.parents[1] / "confession" / "scripts" / "sync-audio-hashes.mjs"   # the confession app plays these MP3s by hash too
+    app = CONFESSION / "scripts" / "sync-audio-hashes.mjs"
     if app.exists():
         subprocess.run(["node", str(app)], check=True)
     if a.upload:
@@ -113,8 +125,13 @@ def main() -> None:
         if subprocess.run([sys.executable, str(ROOT / "review_sync.py")]).returncode:
             print("WARNING: the review site was not updated; run python audiobooks/review_sync.py")
         names = ", ".join(review_sync.BOOKS[b]["name"] for b in dict.fromkeys(c["file"].split("-")[0] for c in new))
-        if why := publish(ROOT.parent, f"BSB audio: {names}"):
-            sys.exit(f"NOT PUSHED, so the review site has no text for new chapters: {why}")
+        stopped = []
+        if why := publish(ROOT.parent, PUSHED, f"BSB audio: {names}"):
+            stopped.append(f"NOT PUSHED, so the review site has no text for new chapters: {why}")
+        if app.exists() and (why := publish(CONFESSION, CONFESSION_PUSHED, f"Bible audio: {names}")):
+            stopped.append(f"NOT PUSHED, so the confession site does not have the new recordings: {why}")
+        if stopped:
+            sys.exit("\n".join(stopped))
 
 
 if __name__ == "__main__":

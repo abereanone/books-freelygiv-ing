@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from bible_add import PUSHED, publish
+from bible_add import PUSHED, publish, recordings
 
 
 def git(cwd, *args):
@@ -18,6 +18,9 @@ def write(repo, files):
 def yes(c):
     return True
 
+
+# both lists read the same; a gap in the confession site's list is a chapter not recorded
+assert recordings('{"chapters": [{"file": "ezk-002.mp3", "hash": "b"}]}') == recordings('{"ezk": [null, "b"]}') == {"ezk-002.mp3": "b"}
 
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
     d = Path(d)
@@ -43,33 +46,33 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
     (repo / "other.txt").write_text("2")
     git(repo, "add", "other.txt")
     write(repo, {"a": "1", "b": "1"})
-    assert publish(repo, "m", yes) is None
+    assert publish(repo, PUSHED, "m", yes) is None
     assert git(d / "origin.git", "show", "--format=", "--name-only", "main").split() == [PUSHED[0]]
     assert git(repo, "status", "--porcelain") == "M  other.txt\n"
     before = origin()
-    assert publish(repo, "m", yes) is None and origin() == before   # nothing new
+    assert publish(repo, PUSHED, "m", yes) is None and origin() == before   # nothing new
 
     # refused, with nothing committed: a dropped chapter, a recording missing from R2
     write(repo, {"b": "1"})
-    assert "drop" in publish(repo, "m", yes)
+    assert "drop" in publish(repo, PUSHED, "m", yes)
     write(repo, {"a": "1", "b": "2"})
-    assert "not on R2: b" in publish(repo, "m", lambda c: False)
+    assert "not on R2: b" in publish(repo, PUSHED, "m", lambda c: False)
     assert origin() == before == git(repo, "rev-parse", "HEAD")
 
     # an audio-only commit whose push failed earlier goes up on the next run
     git(repo, "commit", "--quiet", "-m", "audio", "--", PUSHED[0])
-    assert publish(repo, "m", yes) is None and origin() == git(repo, "rev-parse", "HEAD")
+    assert publish(repo, PUSHED, "m", yes) is None and origin() == git(repo, "rev-parse", "HEAD")
 
     # another session's commit stops it
     before = origin()
     git(repo, "commit", "--quiet", "-m", "their work")
     write(repo, {"a": "1", "b": "3"})
-    assert "their work" in publish(repo, "m", yes) and origin() == before
+    assert "their work" in publish(repo, PUSHED, "m", yes) and origin() == before
 
     # so does being behind GitHub, or on another branch
     git(repo, "push", "--quiet")
     git(repo, "reset", "--quiet", "--soft", "HEAD~1")
-    assert "GitHub has" in publish(repo, "m", yes)
+    assert "GitHub has" in publish(repo, PUSHED, "m", yes)
     git(repo, "checkout", "--quiet", "-b", "side")
-    assert "side" in publish(repo, "m", yes)
+    assert "side" in publish(repo, PUSHED, "m", yes)
 print("ok")
