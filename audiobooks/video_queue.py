@@ -80,7 +80,7 @@ def plan(manifest: list[dict], db: list[dict], kinds: dict, posted: set) -> tupl
              for book, chs in books.items() for code in (bible_parts.codes(book) or [book])]
     for code, chs in units:
         p = bible_parts.get(code)
-        if p.last and len(chs) != p.last - p.first + 1:      # not all of the part is recorded yet
+        if len(chs) != (p.last - p.first + 1 if p.last else bible_parts.chapter_count(p.book)):   # not all of it is recorded yet
             continue
         ids = [(f"{SLUG}/{c['file'][:-4]}", c["hash"]) for c in chs]
         if code in posted or not all(have.get(i, {}).get("hash") == h and kinds.get(i) == {"approve"} for i, h in ids):

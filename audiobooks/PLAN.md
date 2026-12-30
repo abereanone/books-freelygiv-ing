@@ -86,6 +86,9 @@ A generated `data/src/books/<slug>/audio.json` (chapter titles, files, durations
   Each part is built as soon as its own chapters are all approved; the rest of the book doesn't hold it up
   (Michael, 2026-12-29). The parts are in `bible_parts.py`; a part's code is `psa-1-41`, and its upload title
   "Psalms 1–41 - BSB Audiobook & Readalong".
+- Review (Michael, 2026-12-30): every recorded chapter goes on the review site at once, even from an unfinished
+  book, and its audio.json is pushed at the same time (the review site takes its text from the live site). Only the video
+  waits: until every chapter of the book, or of its part, is recorded and approved.
 - Playlist order (Michael, 2026-12-29): every morning `playlist_audit.py`, run by the `video-upload-list` task,
   checks the three BSB playlists on YouTube and Let's Church against Bible order and says what to move or add.
   - Genesis 1–11 Beginnings · 12–25 Abraham · 26–36 Isaac and Jacob · 37–50 Joseph

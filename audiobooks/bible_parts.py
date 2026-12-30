@@ -89,6 +89,12 @@ def from_title(title: str) -> str | None:
     return next((c for b in BOOKS for c in [b, *codes(b)] if norm(get(c).name) == norm(m.group(1))), None) if m else None
 
 
+def chapter_count(book: str) -> int:
+    """How many chapters the whole book has, recorded or not."""
+    verses = json.loads((ROOT.parent / "public/bible/bible-tooltips-verses.json").read_text(encoding="utf-8"))["verses"]
+    return len({k.split(":")[0] for k in verses if k.startswith(f"{book} ")})
+
+
 def manifest() -> list[dict]:
     return json.loads((ROOT.parent / "data/src/books" / SLUG / "audio.json").read_text(encoding="utf-8"))["chapters"]
 

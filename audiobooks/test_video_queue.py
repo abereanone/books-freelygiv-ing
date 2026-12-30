@@ -8,6 +8,7 @@ ok = lambda *f: {f"{v.SLUG}/{x}": {"approve"} for x in f}
 M = [ch("oba-001"), ch("zep-001"), ch("zep-002")]
 D = [row("oba-001"), row("zep-001"), row("zep-002")]
 assert v.plan(M, D, ok("oba-001", "zep-001"), set()) == (["oba"], [])                       # zep half approved
+assert v.plan(M, D, ok("zep-001", "zep-002"), set()) == ([], [])                            # all approved, but Zephaniah 3 isn't recorded
 assert v.plan(M, D, ok("oba-001"), {"oba"}) == ([], [])                                     # posted already
 assert v.plan([ch("oba-001", "new")], D, ok("oba-001"), set()) == ([], [])                  # re-recorded, not on the site yet
 assert v.plan(M, D, {f"{v.SLUG}/oba-001": {"approve", "problem"}}, set()) == ([], [])       # open problem
