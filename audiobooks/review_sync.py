@@ -11,7 +11,7 @@
 - Lines added to APPROVED.md by hand (Michael said so in chat, no name) are sent to the site.
 - Videos sent with review_video.py: says which are approved and ready for YouTube.
 - Open problems are listed in work/review-fixes.md: re-record those spots.
-bible_add.py --upload runs this. Commit APPROVED.md afterwards.
+bible_add.py --upload runs this and pushes APPROVED.md. Run by hand, commit APPROVED.md afterwards.
 """
 from __future__ import annotations
 
