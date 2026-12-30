@@ -119,7 +119,9 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 114: 2026-12-27, Michael
 - 115: 2026-12-28, Michael
 - 116: 2026-12-28, Michael
+- 117: 2026-12-29, Michael
 - 118: 2026-12-29, Michael
+- 119: 2026-12-29, Michael
 - 120: 2026-12-29, Michael
 - 121: 2026-12-29, Michael
 - 122: 2026-12-29, Michael
@@ -130,6 +132,7 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 129: 2026-12-29, Michael
 - 130: 2026-12-29, Michael
 - 132: 2026-12-29, Michael
+- 133: 2026-12-29, Michael
 - 134: 2026-12-29, Michael
 - 135: 2026-12-29, Michael
 - 136: 2026-12-29, Michael
@@ -139,6 +142,7 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 141: 2026-12-29, Michael
 - 143: 2026-12-29, Michael
 - 144: 2026-12-29, Michael
+- 145: 2026-12-29, Michael
 - 146: 2026-12-29, Michael
 - 147: 2026-12-28, Michael
 - 148: 2026-12-28, Michael
@@ -182,7 +186,9 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 11: 2026-12-27, Josh
 
 ## Joel (BSB)
+- 1: 2026-12-29, Michael
 - 2: 2026-12-28, Michael
+- 3: 2026-12-29, Michael
 
 ## Habakkuk (BSB)
 - 1: 2026-12-29, Michael
