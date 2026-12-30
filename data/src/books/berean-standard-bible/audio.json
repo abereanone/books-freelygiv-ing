@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 45046.46,
+ "duration": 46790.88,
  "chapters": [
   {
    "n": 1,
@@ -1705,6 +1705,70 @@
   },
   {
    "n": 213,
+   "title": "Ezekiel 1",
+   "file": "ezk-001.mp3",
+   "duration": 289.06,
+   "bytes": 2313130,
+   "hash": "87d0ad3836"
+  },
+  {
+   "n": 214,
+   "title": "Ezekiel 2",
+   "file": "ezk-002.mp3",
+   "duration": 104.6,
+   "bytes": 837525,
+   "hash": "eddc254bd9"
+  },
+  {
+   "n": 215,
+   "title": "Ezekiel 3",
+   "file": "ezk-003.mp3",
+   "duration": 286.19,
+   "bytes": 2290142,
+   "hash": "1d90be69d5"
+  },
+  {
+   "n": 216,
+   "title": "Ezekiel 4",
+   "file": "ezk-004.mp3",
+   "duration": 175.37,
+   "bytes": 1403650,
+   "hash": "ef57ff81ca"
+  },
+  {
+   "n": 217,
+   "title": "Ezekiel 5",
+   "file": "ezk-005.mp3",
+   "duration": 214.2,
+   "bytes": 1714194,
+   "hash": "2e3e387e11"
+  },
+  {
+   "n": 218,
+   "title": "Ezekiel 6",
+   "file": "ezk-006.mp3",
+   "duration": 168.19,
+   "bytes": 1346181,
+   "hash": "82b14a7c17"
+  },
+  {
+   "n": 219,
+   "title": "Ezekiel 7",
+   "file": "ezk-007.mp3",
+   "duration": 290.31,
+   "bytes": 2323161,
+   "hash": "2c96af47c8"
+  },
+  {
+   "n": 220,
+   "title": "Ezekiel 8",
+   "file": "ezk-008.mp3",
+   "duration": 216.5,
+   "bytes": 1732584,
+   "hash": "c0dcca24bc"
+  },
+  {
+   "n": 221,
    "title": "Hosea 1",
    "file": "hos-001.mp3",
    "duration": 114.32,
@@ -1712,7 +1776,7 @@
    "hash": "004ee874a4"
   },
   {
-   "n": 214,
+   "n": 222,
    "title": "Hosea 2",
    "file": "hos-002.mp3",
    "duration": 240.44,
@@ -1720,7 +1784,7 @@
    "hash": "d49341cfea"
   },
   {
-   "n": 215,
+   "n": 223,
    "title": "Hosea 3",
    "file": "hos-003.mp3",
    "duration": 54.77,
@@ -1728,7 +1792,7 @@
    "hash": "781bae4de7"
   },
   {
-   "n": 216,
+   "n": 224,
    "title": "Hosea 4",
    "file": "hos-004.mp3",
    "duration": 184.4,
@@ -1736,7 +1800,7 @@
    "hash": "5396408ad9"
   },
   {
-   "n": 217,
+   "n": 225,
    "title": "Hosea 5",
    "file": "hos-005.mp3",
    "duration": 145.64,
@@ -1744,7 +1808,7 @@
    "hash": "7caf5b699e"
   },
   {
-   "n": 218,
+   "n": 226,
    "title": "Hosea 6",
    "file": "hos-006.mp3",
    "duration": 100.0,
@@ -1752,7 +1816,7 @@
    "hash": "2ddeb5952d"
   },
   {
-   "n": 219,
+   "n": 227,
    "title": "Hosea 7",
    "file": "hos-007.mp3",
    "duration": 150.96,
@@ -1760,7 +1824,7 @@
    "hash": "2b15f6cb3b"
   },
   {
-   "n": 220,
+   "n": 228,
    "title": "Hosea 8",
    "file": "hos-008.mp3",
    "duration": 126.78,
@@ -1768,7 +1832,7 @@
    "hash": "dde9388759"
   },
   {
-   "n": 221,
+   "n": 229,
    "title": "Hosea 9",
    "file": "hos-009.mp3",
    "duration": 186.28,
@@ -1776,7 +1840,7 @@
    "hash": "96101701c3"
   },
   {
-   "n": 222,
+   "n": 230,
    "title": "Hosea 10",
    "file": "hos-010.mp3",
    "duration": 176.16,
@@ -1784,7 +1848,7 @@
    "hash": "b6d8e03b12"
   },
   {
-   "n": 223,
+   "n": 231,
    "title": "Hosea 11",
    "file": "hos-011.mp3",
    "duration": 126.69,
@@ -1792,7 +1856,7 @@
    "hash": "b2db2b706e"
   },
   {
-   "n": 224,
+   "n": 232,
    "title": "Hosea 12",
    "file": "hos-012.mp3",
    "duration": 122.71,
@@ -1800,7 +1864,7 @@
    "hash": "46bcb875f2"
   },
   {
-   "n": 225,
+   "n": 233,
    "title": "Hosea 13",
    "file": "hos-013.mp3",
    "duration": 167.15,
@@ -1808,7 +1872,7 @@
    "hash": "91a91a655d"
   },
   {
-   "n": 226,
+   "n": 234,
    "title": "Hosea 14",
    "file": "hos-014.mp3",
    "duration": 97.02,
@@ -1816,7 +1880,7 @@
    "hash": "fc1ea89aad"
   },
   {
-   "n": 227,
+   "n": 235,
    "title": "Joel 1",
    "file": "jol-001.mp3",
    "duration": 214.88,
@@ -1824,7 +1888,7 @@
    "hash": "8f4552ed3e"
   },
   {
-   "n": 228,
+   "n": 236,
    "title": "Joel 2",
    "file": "jol-002.mp3",
    "duration": 359.8,
@@ -1832,7 +1896,7 @@
    "hash": "4b81b9c008"
   },
   {
-   "n": 229,
+   "n": 237,
    "title": "Joel 3",
    "file": "jol-003.mp3",
    "duration": 211.63,
@@ -1840,7 +1904,7 @@
    "hash": "73449ff5d6"
   },
   {
-   "n": 230,
+   "n": 238,
    "title": "Amos 1",
    "file": "amo-001.mp3",
    "duration": 170.5,
@@ -1848,7 +1912,7 @@
    "hash": "38da5f89a8"
   },
   {
-   "n": 231,
+   "n": 239,
    "title": "Amos 2",
    "file": "amo-002.mp3",
    "duration": 164.96,
@@ -1856,7 +1920,7 @@
    "hash": "fcea298900"
   },
   {
-   "n": 232,
+   "n": 240,
    "title": "Amos 3",
    "file": "amo-003.mp3",
    "duration": 135.42,
@@ -1864,7 +1928,7 @@
    "hash": "91d0da0e80"
   },
   {
-   "n": 233,
+   "n": 241,
    "title": "Amos 4",
    "file": "amo-004.mp3",
    "duration": 158.11,
@@ -1872,7 +1936,7 @@
    "hash": "621fc46509"
   },
   {
-   "n": 234,
+   "n": 242,
    "title": "Amos 5",
    "file": "amo-005.mp3",
    "duration": 248.93,
@@ -1880,7 +1944,7 @@
    "hash": "2619e91db9"
   },
   {
-   "n": 235,
+   "n": 243,
    "title": "Amos 6",
    "file": "amo-006.mp3",
    "duration": 135.5,
@@ -1888,7 +1952,7 @@
    "hash": "b824c721e9"
   },
   {
-   "n": 236,
+   "n": 244,
    "title": "Amos 7",
    "file": "amo-007.mp3",
    "duration": 174.79,
@@ -1896,7 +1960,7 @@
    "hash": "49f2ce792d"
   },
   {
-   "n": 237,
+   "n": 245,
    "title": "Amos 8",
    "file": "amo-008.mp3",
    "duration": 145.98,
@@ -1904,7 +1968,7 @@
    "hash": "b92179a8a4"
   },
   {
-   "n": 238,
+   "n": 246,
    "title": "Amos 9",
    "file": "amo-009.mp3",
    "duration": 186.35,
@@ -1912,7 +1976,7 @@
    "hash": "a1ac5f84f7"
   },
   {
-   "n": 239,
+   "n": 247,
    "title": "Obadiah",
    "file": "oba-001.mp3",
    "duration": 229.23,
@@ -1920,7 +1984,7 @@
    "hash": "6d893654d0"
   },
   {
-   "n": 240,
+   "n": 248,
    "title": "Jonah 1",
    "file": "jon-001.mp3",
    "duration": 166.27,
@@ -1928,7 +1992,7 @@
    "hash": "0a143e499d"
   },
   {
-   "n": 241,
+   "n": 249,
    "title": "Jonah 2",
    "file": "jon-002.mp3",
    "duration": 88.2,
@@ -1936,7 +2000,7 @@
    "hash": "b849802298"
   },
   {
-   "n": 242,
+   "n": 250,
    "title": "Jonah 3",
    "file": "jon-003.mp3",
    "duration": 87.16,
@@ -1944,7 +2008,7 @@
    "hash": "f68b1763d2"
   },
   {
-   "n": 243,
+   "n": 251,
    "title": "Jonah 4",
    "file": "jon-004.mp3",
    "duration": 112.27,
@@ -1952,7 +2016,7 @@
    "hash": "99c2b53037"
   },
   {
-   "n": 244,
+   "n": 252,
    "title": "Micah 1",
    "file": "mic-001.mp3",
    "duration": 175.47,
@@ -1960,7 +2024,7 @@
    "hash": "4474303484"
   },
   {
-   "n": 245,
+   "n": 253,
    "title": "Micah 2",
    "file": "mic-002.mp3",
    "duration": 148.11,
@@ -1968,7 +2032,7 @@
    "hash": "8c4dd8ffef"
   },
   {
-   "n": 246,
+   "n": 254,
    "title": "Micah 3",
    "file": "mic-003.mp3",
    "duration": 139.14,
@@ -1976,7 +2040,7 @@
    "hash": "90216ff096"
   },
   {
-   "n": 247,
+   "n": 255,
    "title": "Micah 4",
    "file": "mic-004.mp3",
    "duration": 161.95,
@@ -1984,7 +2048,7 @@
    "hash": "45ab67eaa1"
   },
   {
-   "n": 248,
+   "n": 256,
    "title": "Micah 5",
    "file": "mic-005.mp3",
    "duration": 144.59,
@@ -1992,7 +2056,7 @@
    "hash": "c645254475"
   },
   {
-   "n": 249,
+   "n": 257,
    "title": "Micah 6",
    "file": "mic-006.mp3",
    "duration": 171.55,
@@ -2000,7 +2064,7 @@
    "hash": "14eab7a879"
   },
   {
-   "n": 250,
+   "n": 258,
    "title": "Micah 7",
    "file": "mic-007.mp3",
    "duration": 215.63,
@@ -2008,7 +2072,7 @@
    "hash": "33ecfb40e4"
   },
   {
-   "n": 251,
+   "n": 259,
    "title": "Nahum 1",
    "file": "nah-001.mp3",
    "duration": 164.35,
@@ -2016,7 +2080,7 @@
    "hash": "daf04f90c1"
   },
   {
-   "n": 252,
+   "n": 260,
    "title": "Nahum 2",
    "file": "nah-002.mp3",
    "duration": 143.47,
@@ -2024,7 +2088,7 @@
    "hash": "a4fcb4b2b7"
   },
   {
-   "n": 253,
+   "n": 261,
    "title": "Nahum 3",
    "file": "nah-003.mp3",
    "duration": 190.11,
@@ -2032,7 +2096,7 @@
    "hash": "07d806dfa3"
   },
   {
-   "n": 254,
+   "n": 262,
    "title": "Habakkuk 1",
    "file": "hab-001.mp3",
    "duration": 171.47,
@@ -2040,7 +2104,7 @@
    "hash": "d87190e500"
   },
   {
-   "n": 255,
+   "n": 263,
    "title": "Habakkuk 2",
    "file": "hab-002.mp3",
    "duration": 211.31,
@@ -2048,7 +2112,7 @@
    "hash": "719e9fda70"
   },
   {
-   "n": 256,
+   "n": 264,
    "title": "Habakkuk 3",
    "file": "hab-003.mp3",
    "duration": 180.27,
@@ -2056,7 +2120,7 @@
    "hash": "fd64fec34f"
   },
   {
-   "n": 257,
+   "n": 265,
    "title": "Zephaniah 1",
    "file": "zep-001.mp3",
    "duration": 196.27,
@@ -2064,7 +2128,7 @@
    "hash": "16af1ae3e5"
   },
   {
-   "n": 258,
+   "n": 266,
    "title": "Zephaniah 2",
    "file": "zep-002.mp3",
    "duration": 182.19,
@@ -2072,7 +2136,7 @@
    "hash": "d53587d9aa"
   },
   {
-   "n": 259,
+   "n": 267,
    "title": "Zephaniah 3",
    "file": "zep-003.mp3",
    "duration": 235.23,
@@ -2080,7 +2144,7 @@
    "hash": "2fbcb6c792"
   },
   {
-   "n": 260,
+   "n": 268,
    "title": "Haggai 1",
    "file": "hag-001.mp3",
    "duration": 163.67,
@@ -2088,7 +2152,7 @@
    "hash": "1d2e8bdc0a"
   },
   {
-   "n": 261,
+   "n": 269,
    "title": "Haggai 2",
    "file": "hag-002.mp3",
    "duration": 241.12,
@@ -2096,7 +2160,7 @@
    "hash": "2a5d616b7d"
   },
   {
-   "n": 262,
+   "n": 270,
    "title": "Zechariah 1",
    "file": "zec-001.mp3",
    "duration": 216.77,
@@ -2104,7 +2168,7 @@
    "hash": "ac00ce0484"
   },
   {
-   "n": 263,
+   "n": 271,
    "title": "Zechariah 2",
    "file": "zec-002.mp3",
    "duration": 111.02,
@@ -2112,7 +2176,7 @@
    "hash": "b54302020a"
   },
   {
-   "n": 264,
+   "n": 272,
    "title": "Zechariah 3",
    "file": "zec-003.mp3",
    "duration": 118.28,
@@ -2120,7 +2184,7 @@
    "hash": "78320280c2"
   },
   {
-   "n": 265,
+   "n": 273,
    "title": "Zechariah 4",
    "file": "zec-004.mp3",
    "duration": 123.03,
@@ -2128,7 +2192,7 @@
    "hash": "13115ef9f7"
   },
   {
-   "n": 266,
+   "n": 274,
    "title": "Zechariah 5",
    "file": "zec-005.mp3",
    "duration": 115.44,
@@ -2136,7 +2200,7 @@
    "hash": "6264087f80"
   },
   {
-   "n": 267,
+   "n": 275,
    "title": "Zechariah 6",
    "file": "zec-006.mp3",
    "duration": 151.24,
@@ -2144,7 +2208,7 @@
    "hash": "0cacee79c3"
   },
   {
-   "n": 268,
+   "n": 276,
    "title": "Zechariah 7",
    "file": "zec-007.mp3",
    "duration": 123.24,
@@ -2152,7 +2216,7 @@
    "hash": "c02470c432"
   },
   {
-   "n": 269,
+   "n": 277,
    "title": "Zechariah 8",
    "file": "zec-008.mp3",
    "duration": 243.98,
@@ -2160,7 +2224,7 @@
    "hash": "be327a6984"
   },
   {
-   "n": 270,
+   "n": 278,
    "title": "Zechariah 9",
    "file": "zec-009.mp3",
    "duration": 189.87,
@@ -2168,7 +2232,7 @@
    "hash": "150d9bb55e"
   },
   {
-   "n": 271,
+   "n": 279,
    "title": "Zechariah 10",
    "file": "zec-010.mp3",
    "duration": 127.34,
@@ -2176,7 +2240,7 @@
    "hash": "a5e25616ef"
   },
   {
-   "n": 272,
+   "n": 280,
    "title": "Zechariah 11",
    "file": "zec-011.mp3",
    "duration": 196.72,
@@ -2184,7 +2248,7 @@
    "hash": "71b8902b9a"
   },
   {
-   "n": 273,
+   "n": 281,
    "title": "Zechariah 12",
    "file": "zec-012.mp3",
    "duration": 159.5,
@@ -2192,7 +2256,7 @@
    "hash": "b6c470c756"
   },
   {
-   "n": 274,
+   "n": 282,
    "title": "Zechariah 13",
    "file": "zec-013.mp3",
    "duration": 112.58,
@@ -2200,7 +2264,7 @@
    "hash": "acbaf3cc2e"
   },
   {
-   "n": 275,
+   "n": 283,
    "title": "Zechariah 14",
    "file": "zec-014.mp3",
    "duration": 236.69,
@@ -2208,7 +2272,7 @@
    "hash": "206e06b715"
   },
   {
-   "n": 276,
+   "n": 284,
    "title": "Malachi 1",
    "file": "mal-001.mp3",
    "duration": 198.11,
@@ -2216,7 +2280,7 @@
    "hash": "c9cbadc8c7"
   },
   {
-   "n": 277,
+   "n": 285,
    "title": "Malachi 2",
    "file": "mal-002.mp3",
    "duration": 210.59,
@@ -2224,7 +2288,7 @@
    "hash": "a6fedc2f26"
   },
   {
-   "n": 278,
+   "n": 286,
    "title": "Malachi 3",
    "file": "mal-003.mp3",
    "duration": 205.41,
@@ -2232,7 +2296,7 @@
    "hash": "1d709df602"
   },
   {
-   "n": 279,
+   "n": 287,
    "title": "Malachi 4",
    "file": "mal-004.mp3",
    "duration": 62.66,
@@ -2240,7 +2304,7 @@
    "hash": "f027420266"
   },
   {
-   "n": 280,
+   "n": 288,
    "title": "Hebrews 1",
    "file": "heb-001.mp3",
    "duration": 149.22,
@@ -2248,7 +2312,7 @@
    "hash": "776f5f7ad9"
   },
   {
-   "n": 281,
+   "n": 289,
    "title": "Hebrews 2",
    "file": "heb-002.mp3",
    "duration": 168.83,
@@ -2256,7 +2320,7 @@
    "hash": "28ee346349"
   },
   {
-   "n": 282,
+   "n": 290,
    "title": "Hebrews 3",
    "file": "heb-003.mp3",
    "duration": 149.95,
@@ -2264,7 +2328,7 @@
    "hash": "34500d1f0d"
   },
   {
-   "n": 283,
+   "n": 291,
    "title": "Hebrews 4",
    "file": "heb-004.mp3",
    "duration": 167.4,
@@ -2272,7 +2336,7 @@
    "hash": "5e725f8f74"
   },
   {
-   "n": 284,
+   "n": 292,
    "title": "Hebrews 5",
    "file": "heb-005.mp3",
    "duration": 120.9,
@@ -2280,7 +2344,7 @@
    "hash": "a2a5cc869c"
   },
   {
-   "n": 285,
+   "n": 293,
    "title": "Hebrews 6",
    "file": "heb-006.mp3",
    "duration": 163.47,
@@ -2288,7 +2352,7 @@
    "hash": "703d3628fe"
   },
   {
-   "n": 286,
+   "n": 294,
    "title": "Hebrews 7",
    "file": "heb-007.mp3",
    "duration": 240.35,
@@ -2296,7 +2360,7 @@
    "hash": "4e0daf1f87"
   },
   {
-   "n": 287,
+   "n": 295,
    "title": "Hebrews 8",
    "file": "heb-008.mp3",
    "duration": 131.47,
@@ -2304,7 +2368,7 @@
    "hash": "7025a06025"
   },
   {
-   "n": 288,
+   "n": 296,
    "title": "Hebrews 9",
    "file": "heb-009.mp3",
    "duration": 277.24,
@@ -2312,7 +2376,7 @@
    "hash": "c6a2f0b781"
   },
   {
-   "n": 289,
+   "n": 297,
    "title": "Hebrews 10",
    "file": "heb-010.mp3",
    "duration": 313.8,
@@ -2320,7 +2384,7 @@
    "hash": "62d66d053e"
   },
   {
-   "n": 290,
+   "n": 298,
    "title": "Hebrews 11",
    "file": "heb-011.mp3",
    "duration": 352.84,
@@ -2328,7 +2392,7 @@
    "hash": "bbfb7a4713"
   },
   {
-   "n": 291,
+   "n": 299,
    "title": "Hebrews 12",
    "file": "heb-012.mp3",
    "duration": 270.6,
@@ -2336,7 +2400,7 @@
    "hash": "70c9d8dfe5"
   },
   {
-   "n": 292,
+   "n": 300,
    "title": "Hebrews 13",
    "file": "heb-013.mp3",
    "duration": 204.67,
@@ -2344,7 +2408,7 @@
    "hash": "9294edf5bb"
   },
   {
-   "n": 293,
+   "n": 301,
    "title": "James 1",
    "file": "jas-001.mp3",
    "duration": 220.19,
@@ -2352,7 +2416,7 @@
    "hash": "1a4c07f776"
   },
   {
-   "n": 294,
+   "n": 302,
    "title": "James 2",
    "file": "jas-002.mp3",
    "duration": 214.67,
@@ -2360,7 +2424,7 @@
    "hash": "1891d4f98c"
   },
   {
-   "n": 295,
+   "n": 303,
    "title": "James 3",
    "file": "jas-003.mp3",
    "duration": 162.59,
@@ -2368,7 +2432,7 @@
    "hash": "832327a4d7"
   },
   {
-   "n": 296,
+   "n": 304,
    "title": "James 4",
    "file": "jas-004.mp3",
    "duration": 151.39,
@@ -2376,7 +2440,7 @@
    "hash": "f6802ade71"
   },
   {
-   "n": 297,
+   "n": 305,
    "title": "James 5",
    "file": "jas-005.mp3",
    "duration": 179.15,
@@ -2384,7 +2448,7 @@
    "hash": "e850b6c9cc"
   },
   {
-   "n": 298,
+   "n": 306,
    "title": "Jude",
    "file": "jud-001.mp3",
    "duration": 263.23,
