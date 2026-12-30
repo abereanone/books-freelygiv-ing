@@ -121,7 +121,6 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 116: 2026-12-28, Michael
 - 117: 2026-12-29, Michael
 - 118: 2026-12-29, Michael
-- 119: 2026-12-29, Michael
 - 120: 2026-12-29, Michael
 - 121: 2026-12-29, Michael
 - 122: 2026-12-29, Michael
