@@ -44,6 +44,20 @@ const listLink = person.roles.includes('author')
 const quoteCount = getQuotes().filter((q: any) => q.authorKey === person.slug).length;
 
 const fullName = personName(person);
+
+// donateUrl in person.yaml is one address or a list of them; the button names the service.
+const SERVICES = [
+  { host: 'zeffy.com', name: 'Zeffy' },
+  { host: 'paypal.com', name: 'PayPal' },
+  { host: 'paypal.me', name: 'PayPal' },
+  { host: 'venmo.com', name: 'Venmo' },
+  { host: 'cash.app', name: 'Cash App' },
+  { host: 'patreon.com', name: 'Patreon' },
+];
+const donations = [person.donateUrl ?? []].flat().filter(Boolean).map((url: string) => {
+  const host = new URL(url).hostname;
+  return { url, ...SERVICES.find(s => host === s.host || host.endsWith(`.${s.host}`)) };
+});
 const roleLabel = personRoleLabel(person);
 const descHtml = newlineToBr(linkify(person.description ?? ''));
 const photos = personPhotos(person);
@@ -79,9 +93,9 @@ const ogImage = `${siteUrl}/static/og/person-${person.slug}.jpg`;
     {roleLabel && <p class="text-body-secondary mb-3">{roleLabel}</p>}
     {person.description && <div class="entry-content" set:html={descHtml} />}
     <div class="d-flex flex-wrap gap-2 mt-2">
-      {person.donateUrl && (
-        <a href={person.donateUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Donate</a>
-      )}
+      {donations.map((d: any) => (
+        <a href={d.url} class="btn btn-primary" target="_blank" rel="noopener noreferrer">{d.name ? `Donate via ${d.name}` : 'Donate'}</a>
+      ))}
       {quoteCount > 0 && (
         <a href={`/quotes/?author=${person.slug}`} class="btn btn-quotes">Quotes ({quoteCount})</a>
       )}
