@@ -85,13 +85,15 @@ def with_entries(base: list, entries: dict | None) -> list:
     keep = [(pat, v) for pat, v in base if re.sub(r"\\(.)", r"\1", pat.pattern[2:-2]) not in entries]
     return keep + [(re.compile(rf"\b{re.escape(k)}\b"), v) for k, v in entries.items() if k != v]
 
-# Hebrew letter names (Psalm 119's stanzas), respelled from Merriam-Webster's first pronunciation (2026-12-03). Several are English words (He, Pe, Nun, Mem, Shin),
+# Hebrew letter names (Psalm 119's stanzas), all in one system: the Sephardic pronunciation Aleph with Beth uses
+# (freehebrew.online/pronunciation; Michael, 2026-12-31). Merriam-Webster's first pronunciations, used before, mixed systems
+# ("Dah-leth" but "Tayt", "Eye-in" but "Zah-yin"). Several are English words (He, Pe, Nun, Mem, Shin),
 # so they are respelled only as a stanza name: "Part 14. Nun." or "the Nun octet".
-HEBREW_LETTERS = {"Aleph": "Ah-lef", "Beth": "Bayth", "Gimel": "Ghim-uhl", "Daleth": "Dah-leth", "He": "Hay",
-                  "Waw": "Vahv", "Zayin": "Zah-yin", "Heth": "Khayt", "Teth": "Tayt", "Yodh": "Yawd",
+HEBREW_LETTERS = {"Aleph": "Ah-lef", "Beth": "Bet", "Gimel": "Ghee-mel", "Daleth": "Dah-let", "He": "Hay",
+                  "Waw": "Vahv", "Zayin": "Zah-yin", "Heth": "Khet", "Teth": "Tet", "Yodh": "Yohd",
                   "Kaph": "Kahf", "Lamedh": "Lah-med", "Mem": "Mem", "Nun": "Noon", "Samekh": "Sah-mek",
-                  "Ayin": "Eye-in", "Pe": "Pay", "Tsadhe": "Tsah-duh", "Qoph": "Kofe", "Resh": "Raysh",
-                  "Shin": "Sheen", "Taw": "Tahf"}
+                  "Ayin": "Ah-yin", "Pe": "Pay", "Tsadhe": "Tsah-dee", "Qoph": "Kohf", "Resh": "Resh",
+                  "Shin": "Sheen", "Taw": "Tahv"}
 _HEB = "|".join(HEBREW_LETTERS)
 HEBREW_RE = re.compile(rf"(?<=Part \d\. )({_HEB})(?=\.)|(?<=Part \d\d\. )({_HEB})(?=\.)"
                        rf"|\b({_HEB})(?= (?:octet|octave|stanza|section)\b)")

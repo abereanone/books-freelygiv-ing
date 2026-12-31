@@ -38,7 +38,7 @@ Each is in `audiobooks/out/berean-standard-bible-<code>/youtube/`.
 - [ ] The order after Ruth (you don't think Mark is next)
 - [ ] Proverbs and Ecclesiastes: narrator or Solomon; Zechariah: narrator or an angel voice
 - [ ] Song of Songs picture: Doré's "The Meeting of Isaac and Rebekah", or keep looking
-- [ ] Psalm 119's Hebrew letters, once they're settled (all 22 sent to Michael 2026-12-31; pops and pauses are fixed in `work/_psa119/`, held so Psalm 119 is re-uploaded once, with the letters)
+- [x] Psalm 119's Hebrew letters: Sephardic, as Aleph with Beth uses (Michael 2026-12-31)
 
 <!-- BOOKS -->
 ## All 66 books
