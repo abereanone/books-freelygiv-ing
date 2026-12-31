@@ -22,13 +22,16 @@ const s3 = new S3Client({ region: "auto", endpoint: `https://${R2_ACCOUNT_ID}.r2
   credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_KEY } });
 
 let up = 0, skip = 0;
-for (const f of readdirSync(DIR).filter((f) => f.endsWith(".jpg"))) {
+async function one(f) {
   const Key = `quotes/${f}`, body = readFileSync(join(DIR, f));
   if (!FORCE) {
-    try { const h = await s3.send(new HeadObjectCommand({ Bucket: R2_BUCKET, Key })); if (h.ContentLength === body.length) { skip++; continue; } } catch {}
+    try { const h = await s3.send(new HeadObjectCommand({ Bucket: R2_BUCKET, Key })); if (h.ContentLength === body.length) { skip++; return; } } catch {}
   }
   await s3.send(new PutObjectCommand({ Bucket: R2_BUCKET, Key, Body: body, ContentType: "image/jpeg",
     CacheControl: "public, max-age=86400" }));
   up++;
 }
+// 16 at a time: one by one, thousands of cards took minutes
+const files = readdirSync(DIR).filter((f) => f.endsWith(".jpg"));
+await Promise.all(Array.from({ length: 16 }, async () => { while (files.length) await one(files.shift()); }));
 console.log(`${up} uploaded, ${skip} already there`);

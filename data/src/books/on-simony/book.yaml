@@ -1,0 +1,48 @@
+- title: On Simony
+  sortTitle: On Simony
+  hidden: true
+  credits:
+    - name: Gregory the Great
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1908
+  addedDate: 2026-12-31
+  pages: 114
+  tags:
+    - classic
+  description: "What Gregory the Great preached and wrote, between 590 and 603, against the buying and selling of holy orders: his homily to the bishops in the English of Patrick Boyle, 1908, and thirty-seven of his letters to bishops, kings and queens in the English of James Barmby, 1895 and 1898."
+  license: CC0
+  path: /static/books/on-simony
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: on-simony
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/on-simony/on-simony.html
+    - type: whatsNew
+      label: What's New?
+      sources:
+        - name: Compare
+          url: /static/books/on-simony/on-simony-whats-new.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/on-simony/on-simony.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/on-simony/on-simony.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/on-simony/print-ready.zip

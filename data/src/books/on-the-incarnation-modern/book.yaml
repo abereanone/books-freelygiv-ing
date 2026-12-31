@@ -1,0 +1,43 @@
+- title: Against the Heathen and On the Incarnation (Modern English)
+  sortTitle: Against the Heathen and On the Incarnation (Modern English)
+  hidden: true
+  credits:
+    - name: Athanasius
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1892
+  addedDate: 2026-12-31
+  pages: 188
+  tags:
+    - modernized
+  description: "Why did the Word of God become man? Athanasius's two early books answer the Greeks and their idols, in plain modern English: Against the Heathen, on where evil and idols came from and how the soul and the creation show the one God, and On the Incarnation, on why the Word took a body, died on the cross and rose. Archibald Robertson's translation of 1892, modernized and corrected from the Greek."
+  license: CC0
+  path: /static/books/on-the-incarnation-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: on-the-incarnation
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/on-the-incarnation-modern/on-the-incarnation-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/on-the-incarnation-modern/on-the-incarnation-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/on-the-incarnation-modern/on-the-incarnation-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/on-the-incarnation-modern/print-ready.zip

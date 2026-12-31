@@ -6,16 +6,22 @@ publishing a release to see what the site took, and anything to fix in the next 
 Nothing in it needs a change on the site's side: fix things in the release and publish a new
 one, and the next sync picks it up.
 
-- Last sync: 2026-12-29
-- Release: 2026.12.26
-- Editions in the release: 86; on the site: 80; hidden: 0; not imported or not updated: 6
+- Last sync: 2026-12-31
+- Release: 2026.12.29
+- Editions in the release: 98; on the site: 82; hidden: 10; not imported or not updated: 6
 
 ## Editions
 
 | Edition | Version | Status | Page |
 | --- | --- | --- | --- |
 | the-1689-baptist-confession-of-faith | v2 | on the site | https://books.freely.giving/books/courtney-hicks/the-1689-baptist-confession-of-faith/ |
-| the-anatomy-of-simon-magus | v7 | on the site | https://books.freely.giving/books/anonymous/the-anatomy-of-simon-magus/ |
+| the-anatomy-of-simon-magus | v7.1 | on the site | https://books.freely.giving/books/anonymous/the-anatomy-of-simon-magus/ |
+| the-apostolic-fathers | v1 | imported, hidden until the site owner finishes it |  |
+| the-apostolic-fathers-modern | v1 | imported, hidden until the site owner finishes it |  |
+| on-the-incarnation | v1 | imported, hidden until the site owner finishes it |  |
+| on-the-incarnation-modern | v1 | imported, hidden until the site owner finishes it |  |
+| homilies-on-first-john-modern | v1 | imported, hidden until the site owner finishes it |  |
+| homilies-on-the-songs-of-ascents-modern | v1 | imported, hidden until the site owner finishes it |  |
 | the-gospel-ministers-maintenance-vindicated | v1 | on the site | https://books.freely.giving/books/benjamin-keach/the-gospel-ministers-maintenance-vindicated/ |
 | the-gospel-ministers-maintenance-vindicated-modern | v1 | on the site | https://books.freely.giving/books/benjamin-keach/the-gospel-ministers-maintenance-vindicated-modern/ |
 | all-of-grace | v17 | on the site | https://books.freely.giving/books/charles-spurgeon/all-of-grace/ |
@@ -24,6 +30,10 @@ one, and the next sync picks it up.
 | evening-by-evening | v1 | on the site | https://books.freely.giving/books/charles-spurgeon/evening-by-evening/ |
 | morning-by-morning-modern | v1.1 | on the site | https://books.freely.giving/books/charles-spurgeon/morning-by-morning-modern/ |
 | evening-by-evening-modern | v1.1 | on the site | https://books.freely.giving/books/charles-spurgeon/evening-by-evening-modern/ |
+| on-simony | v1 | imported, hidden until the site owner finishes it |  |
+| on-simony-modern | v1 | imported, hidden until the site owner finishes it |  |
+| the-pastoral-rule | v1 | imported, hidden until the site owner finishes it |  |
+| the-pastoral-rule-modern | v1 | imported, hidden until the site owner finishes it |  |
 | hus-on-simony-modern | v1 | on the site | https://books.freely.giving/books/courtney-hicks/hus-on-simony-modern/ |
 | grace-abounding | v3.1 | on the site | https://books.freely.giving/books/john-bunyan/grace-abounding/ |
 | grace-abounding-modern | v2 | on the site | https://books.freely.giving/books/john-bunyan/grace-abounding-modern/ |
@@ -33,20 +43,22 @@ one, and the next sync picks it up.
 | the-resurrection-of-the-dead-modern | v1 | on the site | https://books.freely.giving/books/john-bunyan/the-resurrection-of-the-dead-modern/ |
 | the-seventh-day-sabbath | v1 | on the site | https://books.freely.giving/books/john-bunyan/the-seventh-day-sabbath/ |
 | the-seventh-day-sabbath-modern | v1 | on the site | https://books.freely.giving/books/john-bunyan/the-seventh-day-sabbath-modern/ |
-| institutes-of-the-christian-religion-volume-1 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-1/ |
-| institutes-of-the-christian-religion-volume-2 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-2/ |
-| institutes-of-the-christian-religion-volume-3 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-3/ |
-| institutes-of-the-christian-religion-volume-4 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-4/ |
-| institutes-of-the-christian-religion-volume-5 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-5/ |
-| institutes-of-the-christian-religion-volume-6 | v1.2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-6/ |
-| institutes-of-the-christian-religion-modern-volume-1 | v1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-1/ |
-| institutes-of-the-christian-religion-modern-volume-2 | v1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-2/ |
-| institutes-of-the-christian-religion-modern-volume-3 | v1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-3/ |
-| institutes-of-the-christian-religion-modern-volume-4 | v1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-4/ |
-| institutes-of-the-christian-religion-modern-volume-5 | v1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-5/ |
-| institutes-of-the-christian-religion-modern-volume-6 | v1 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-6/ |
+| institutes-of-the-christian-religion-volume-1 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-1/ |
+| institutes-of-the-christian-religion-volume-2 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-2/ |
+| institutes-of-the-christian-religion-volume-3 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-3/ |
+| institutes-of-the-christian-religion-volume-4 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-4/ |
+| institutes-of-the-christian-religion-volume-5 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-5/ |
+| institutes-of-the-christian-religion-volume-6 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-volume-6/ |
+| institutes-of-the-christian-religion-modern-volume-1 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-1/ |
+| institutes-of-the-christian-religion-modern-volume-2 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-2/ |
+| institutes-of-the-christian-religion-modern-volume-3 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-3/ |
+| institutes-of-the-christian-religion-modern-volume-4 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-4/ |
+| institutes-of-the-christian-religion-modern-volume-5 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-5/ |
+| institutes-of-the-christian-religion-modern-volume-6 | v2 | on the site | https://books.freely.giving/books/john-calvin/institutes-of-the-christian-religion-modern-volume-6/ |
 | a-day-of-sacred-rest | v1 | on the site | https://books.freely.giving/books/john-owen/a-day-of-sacred-rest/ |
 | a-day-of-sacred-rest-modern | v1 | on the site | https://books.freely.giving/books/john-owen/a-day-of-sacred-rest-modern/ |
+| communion-with-god | v1 | on the site | https://books.freely.giving/books/john-owen/communion-with-god/ |
+| communion-with-god-modern | v1 | on the site | https://books.freely.giving/books/john-owen/communion-with-god-modern/ |
 | indwelling-sin | v3.1 | on the site | https://books.freely.giving/books/john-owen/indwelling-sin/ |
 | indwelling-sin-modern | v1 | on the site | https://books.freely.giving/books/john-owen/indwelling-sin-modern/ |
 | of-temptation | v3.1 | on the site | https://books.freely.giving/books/john-owen/of-temptation/ |

@@ -352,6 +352,8 @@ async function main() {
   const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : { editions: {} };
   const today = new Date().toLocaleDateString("en-CA"); // local date, YYYY-MM-DD
   const report = [], upload = [], seen = new Set(), titles = existingTitles();
+  // pages the release itself fills: the same title there is another book (On Simony: Gregory, Wyclif, Hus)
+  const inRelease = new Set(site.books.flatMap((b) => (b.editions ?? []).map((e) => e.slug)));
   console.log(`Freely Given Books release ${site.release}${dryRun ? " (dry run)" : ""}`);
 
   /** One site page. Problems (r.problems) mean nothing is written for it;
@@ -379,7 +381,7 @@ async function main() {
     if (!Number.isInteger(ed.pages) || ed.pages < 1) r.warnings.push('"pages" is missing or not a whole number');
     if (isNew && title) {
       const hit = titles.get(norm(title));
-      if (hit && hit !== slug)
+      if (hit && hit !== slug && !inRelease.has(hit))
         r.problems.push(`the site already has this book as "${hit}", but site.json gives the slug "${slug}". ` +
           `If it is the same book, set slug = "${hit}" in its publishing.toml. Not imported, so no duplicate page is made.`);
     }

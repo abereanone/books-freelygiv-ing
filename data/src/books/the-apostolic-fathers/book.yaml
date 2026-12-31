@@ -1,0 +1,48 @@
+- title: The Apostolic Fathers
+  sortTitle: Apostolic Fathers
+  hidden: true
+  credits:
+    - name: Clement, Ignatius, Polycarp, and Others
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1891
+  addedDate: 2026-12-31
+  pages: 211
+  tags:
+    - classic
+  description: "The Apostolic Fathers in the English of J. B. Lightfoot, with his introductions, as printed in 1891: the letters of Clement, the seven letters of Ignatius, the letter of Polycarp and the account of his martyrdom, the Teaching of the Apostles, the Epistle of Barnabas and the Epistle to Diognetus."
+  license: CC0
+  path: /static/books/the-apostolic-fathers
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-apostolic-fathers
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-apostolic-fathers/the-apostolic-fathers.html
+    - type: whatsNew
+      label: What's New?
+      sources:
+        - name: Compare
+          url: /static/books/the-apostolic-fathers/the-apostolic-fathers-whats-new.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-apostolic-fathers/the-apostolic-fathers.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-apostolic-fathers/the-apostolic-fathers.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-apostolic-fathers/print-ready.zip

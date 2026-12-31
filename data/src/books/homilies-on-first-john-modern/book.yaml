@@ -1,0 +1,43 @@
+- title: Homilies on First John (Modern English)
+  sortTitle: Homilies on First John (Modern English)
+  hidden: true
+  credits:
+    - person: augustine
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 407
+  addedDate: 2026-12-31
+  pages: 188
+  tags:
+    - modernized
+  description: "Ten homilies on the First Epistle of John, preached at Hippo in and after Easter week and newly translated from Augustine's Latin: what it is to love God and one's brother, how love is tested, and why he could say, \"Love, and do what you will.\""
+  license: CC0
+  path: /static/books/homilies-on-first-john-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: homilies-on-first-john
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/homilies-on-first-john-modern/homilies-on-first-john-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/homilies-on-first-john-modern/homilies-on-first-john-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/homilies-on-first-john-modern/homilies-on-first-john-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/homilies-on-first-john-modern/print-ready.zip

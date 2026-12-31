@@ -1,0 +1,43 @@
+- title: The Apostolic Fathers (Modern English)
+  sortTitle: Apostolic Fathers (Modern English)
+  hidden: true
+  credits:
+    - name: Clement, Ignatius, Polycarp, and Others
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1891
+  addedDate: 2026-12-31
+  pages: 258
+  tags:
+    - modernized
+  description: "The earliest Christian writings after the New Testament, newly translated from the Greek into plain modern English: two letters under the name of Clement, the seven letters Ignatius wrote on his way to die at Rome, Polycarp's letter and the account of his martyrdom, the Didache, the Letter of Barnabas and the letter to Diognetus. With notes, and with J. B. Lightfoot's introductions of 1891."
+  license: CC0
+  path: /static/books/the-apostolic-fathers-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-apostolic-fathers
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-apostolic-fathers-modern/the-apostolic-fathers-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-apostolic-fathers-modern/the-apostolic-fathers-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-apostolic-fathers-modern/the-apostolic-fathers-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-apostolic-fathers-modern/print-ready.zip

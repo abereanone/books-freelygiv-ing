@@ -1,0 +1,48 @@
+- title: The Pastoral Rule
+  sortTitle: Pastoral Rule
+  hidden: true
+  credits:
+    - name: Gregory the Great
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1895
+  addedDate: 2026-12-31
+  pages: 218
+  tags:
+    - classic
+  description: "Gregory the Great's book on the care of souls, written about 591, in the English of James Barmby as printed in 1895, with his preface: who should come to the office of a pastor, how he should live, how he should teach and admonish people of every kind, and how he should keep humble."
+  license: CC0
+  path: /static/books/the-pastoral-rule
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-pastoral-rule
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-pastoral-rule/the-pastoral-rule.html
+    - type: whatsNew
+      label: What's New?
+      sources:
+        - name: Compare
+          url: /static/books/the-pastoral-rule/the-pastoral-rule-whats-new.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-pastoral-rule/the-pastoral-rule.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-pastoral-rule/the-pastoral-rule.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-pastoral-rule/print-ready.zip

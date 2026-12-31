@@ -1,0 +1,115 @@
+# Quotes from this book, for quote cards and /quotes/. See docs/QUOTES-SPEC.md.
+# status: candidate (not yet reviewed) | approved (on the site) | rejected (never shown, never re-proposed)
+# text is verbatim from our edition; scripts/quotes/verify.py checks it against the Read Online HTML.
+- id: owen-yea-as-your-great-trouble
+  text: Yea as your great trouble is, about the Fathers love, so you can no way more trouble or burden him, than by your unkindness in not believing of it.
+  author: john-owen
+  book: communion-with-god
+  chapter: Our Communion with the Father Is in Love
+  anchor: part-1-chapter-03-h1
+  topics: [love, faith]
+  scripture: ['John 16:27']
+  words: 29
+  status: candidate
+  featured: false
+  background: {dark: forest-21.jpg, light: light-39.jpg, solid: burgundy}
+  added: '2026-12-31'
+  tone: solid
+- id: owen-love-god-like-himself-equal
+  text: 'The love of God is like himself, equal, constant, not capable of augmentation, or diminution: Our love is like ourselves, unequal, increasing, waning, growing, declining.'
+  author: john-owen
+  book: communion-with-god
+  chapter: Wherein His Love and Ours Agree, and Wherein They Differ
+  anchor: part-1-chapter-03-h1
+  topics: [love, assurance]
+  scripture: []
+  words: 25
+  status: candidate
+  featured: false
+  background: {dark: forest-16.jpg, light: light-40.jpg, solid: navy}
+  added: '2026-12-31'
+  tone: dark
+- id: owen-our-father-will-not-always
+  text: 'Our Father will not always chide, lest we be cast down; he doth not always smile, lest we be full and neglect him: but yet still his love in itself is the same.'
+  author: john-owen
+  book: communion-with-god
+  chapter: Wherein His Love and Ours Agree, and Wherein They Differ
+  anchor: part-1-chapter-03-h1
+  topics: [love, assurance]
+  scripture: ['Psalm 103:9']
+  words: 33
+  status: candidate
+  featured: false
+  background: {dark: forest-33.jpg, light: light-41.jpg, solid: violet}
+  added: '2026-12-31'
+  tone: solid
+- id: owen-so-much-as-we-see
+  text: So much as we see of the love of God, so much shall we delight in him, and no more.
+  author: john-owen
+  book: communion-with-god
+  chapter: Chapter IV
+  anchor: part-1-chapter-04-h1
+  topics: [love, joy, knowing-god]
+  scripture: []
+  words: 20
+  status: candidate
+  featured: false
+  background: {dark: forest-18.jpg, light: light-43.jpg, solid: teal}
+  added: '2026-12-31'
+  tone: dark
+- id: owen-christ-only-way-to-throne
+  text: Christ only is the way to the throne of grace, none comes to God but by him.
+  author: john-owen
+  book: communion-with-god
+  chapter: Christ’s Delight in His Saints
+  anchor: part-2-chapter-04-h1
+  topics: [christ, prayer]
+  scripture: ['John 14:6']
+  words: 17
+  status: candidate
+  featured: false
+  background: {dark: sky-15.jpg, light: light-50.jpg, solid: rust}
+  added: '2026-12-31'
+  tone: light
+- id: owen-for-soul-to-know-its
+  text: For a soul to know its wants, its infirmities, is a heavenly discovery.
+  author: john-owen
+  book: communion-with-god
+  chapter: Christ’s Delight in His Saints
+  anchor: part-2-chapter-04-h1
+  topics: [prayer, self-examination, holy-spirit]
+  scripture: ['Romans 8:26']
+  words: 13
+  status: candidate
+  featured: false
+  background: {dark: forest-22.jpg, light: light-44.jpg, solid: evergreen}
+  added: '2026-12-31'
+  tone: solid
+- id: owen-despising-all-things-for-christ
+  text: A despising of all things for Christ, is the very first lesson of the Gospel.
+  author: john-owen
+  book: communion-with-god
+  chapter: The Saints’ Valuation of Christ
+  anchor: part-2-chapter-05-h1
+  topics: [christ, world]
+  scripture: ['Hebrews 11:26']
+  words: 15
+  status: candidate
+  featured: false
+  background: {dark: sky-35.jpg, light: light-52.jpg, solid: burgundy}
+  added: '2026-12-31'
+  tone: light
+- id: owen-sense-pardon-takes-away-horror
+  text: Sense of pardon takes away the horror and fear, but not a due sense of the guilt of sin.
+  author: john-owen
+  book: communion-with-god
+  chapter: What Is Required on the Part of Believers
+  anchor: part-2-chapter-08-h1
+  topics: [forgiveness, sin]
+  scripture: ['Psalm 51:3']
+  words: 19
+  status: candidate
+  featured: false
+  background: {dark: road-05.jpg, light: light-49.jpg, solid: navy}
+  added: '2026-12-31'
+  tone: dark

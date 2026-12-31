@@ -3,8 +3,8 @@
     "the-1689-baptist-confession-of-faith": {
       "book": "1689-baptist-confession/1689-baptist-confession",
       "version": "v2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-1689-baptist-confession-of-faith.pdf": "dfb42d37a71544f84b84ce2a3cf3d8223b6e087a67f2e57a017ede91cb4f1204",
         "the-1689-baptist-confession-of-faith.epub": "a458bdb40d030adbb6d70010128191eb8aa56f1df5d69cce97ad457f6ad77386",
@@ -18,14 +18,14 @@
     },
     "the-anatomy-of-simon-magus": {
       "book": "anonymous/the-anatomy-of-simon-magus",
-      "version": "v7",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v7.1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-anatomy-of-simon-magus.pdf": "7cfc2a1ab5c058df3648ae0c60857c37db93953193ec6d6022f472823e48ff2b",
-        "the-anatomy-of-simon-magus.epub": "e6b768806ab21f2dad6d0ffdd3a3818bfada33c018f03eaaee59375102541c0b",
+        "the-anatomy-of-simon-magus.epub": "8922c0cc98e36d6ac31d5b37d03bda18ef4ed89f31bbf1648faf285ad0f872c3",
         "print-ready.zip": "218ee22619a3aee5736c826074941dbb660393bfe39ede4033983eea2a616955",
-        "the-anatomy-of-simon-magus.html": "1301f5d4e6df70d5b25bc97091b123d2031f7e03520762d962864e01472b78c2",
+        "the-anatomy-of-simon-magus.html": "1e53b80bd0de01da6ea9b05db0026db2c02e392407b200911a82206b0a08b4db",
         "the-anatomy-of-simon-magus-whats-new.html": "d628695443dd23492aa45b7e70909db04c61acb38e2373c8e4612be2acfcec30",
         "cover.jpg": "44e32dcfa01101066bb24bdf0b16acf4fa65a9e2f1979574b00f4d281f0a36e5",
         "back-cover.jpg": "e6924037f38f9ff9fbffd8b9d489077f7fedd5659c86bad0f2b030ff55a396e4",
@@ -35,8 +35,8 @@
     "all-of-grace": {
       "book": "charles-spurgeon/all-of-grace",
       "version": "v17",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "all-of-grace.pdf": "ef855e111b3483b202daf2c8ca5c2b050271de45f9d08de3d14d1736e598df51",
         "all-of-grace.epub": "fa2f2e2c2ccc53220bc75ed0c231efa243cab0e311ff2f46d137104ba4612d94",
@@ -51,8 +51,8 @@
     "grace-abounding": {
       "book": "john-bunyan/grace-abounding",
       "version": "v3.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "grace-abounding.pdf": "e98763692365a0abfa309506aefe4a97a8d13628d19ba103fae699a919ba6d25",
         "grace-abounding.epub": "003149a9ecac38431fbb2ede9bb33e2996e160e9c1134c829f7f65b5ae9b8010",
@@ -67,8 +67,8 @@
     "the-pilgrims-progress": {
       "book": "john-bunyan/the-pilgrims-progress",
       "version": "v17",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-pilgrims-progress.pdf": "8f3283d4b396c67e40118305ca2c057b0c3bbb8c92310147401ea9b0c9ade898",
         "the-pilgrims-progress.epub": "36e645cccb78cde6fece53f01c8110e0d3a92c4fae797230762fd502d24a6187",
@@ -83,8 +83,8 @@
     "of-temptation": {
       "book": "john-owen/of-temptation",
       "version": "v3.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "of-temptation.pdf": "2a3a56c0338d896473cbc155392652f7670ee9cb54e5404b5103404bd475fccf",
         "of-temptation.epub": "21d021065e84b58ce34ee28e88a7e30f3dcd637fbf39a1e4bb4ba6b8b75d3352",
@@ -99,8 +99,8 @@
     "the-death-of-death": {
       "book": "john-owen/the-death-of-death",
       "version": "v4",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-death-of-death.pdf": "b84b147d1e67be3dc333f79a5b959afd828b13d55815eb8a0e2ad24b7c9be5bf",
         "the-death-of-death.epub": "6c191e09b7fb4a7dd2c9e8b6c01eedff170aca84354512b8b4a6fa6789f176b0",
@@ -115,8 +115,8 @@
     "the-mortification-of-sin": {
       "book": "john-owen/the-mortification-of-sin",
       "version": "v4.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-mortification-of-sin.pdf": "9037aaa19bb69d6d9f7ce02be8717473ddbf4b69801be99f8dc20d87ef9ca766",
         "the-mortification-of-sin.epub": "7c8b0e243b0913152bb3a3dbf675fc93ad385eb1d4b76c7b62c10722695b26d9",
@@ -131,8 +131,8 @@
     "sinners-in-the-hands-of-an-angry-god": {
       "book": "jonathan-edwards/sinners-in-the-hands-of-an-angry-god",
       "version": "v10",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "sinners-in-the-hands-of-an-angry-god.pdf": "3465e08c126f3cfa4ce9bc1206f72b91cee1b7c26d7581e8f473b7dda1cc200b",
         "sinners-in-the-hands-of-an-angry-god.epub": "7ae18be8c6f1549058bf9f3de2da9348f1bab8c4b8f9b62b9133fc12d330c146",
@@ -147,8 +147,8 @@
     "the-glorious-feast-of-the-gospel": {
       "book": "richard-sibbes/the-glorious-feast-of-the-gospel",
       "version": "v16.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-glorious-feast-of-the-gospel.pdf": "f5299131f65ba608fd58c42e352095e0f96ea98fb4be69162339e461cf9b5c01",
         "the-glorious-feast-of-the-gospel.epub": "7816d5dd75865b0f668394d4ca791f91b2c1c7c70d8f39ac652b7d6fd8b477ae",
@@ -163,8 +163,8 @@
     "the-crook-in-the-lot": {
       "book": "thomas-boston/the-crook-in-the-lot",
       "version": "v3",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-crook-in-the-lot.pdf": "cb63505cbd17afcd3a9f5880f06306b26b6bd1f444477331b9d297233996f33e",
         "the-crook-in-the-lot.epub": "23065408e1f2ecb94c236ed8db4bf08473be837366096e3718616226563dcf1c",
@@ -179,8 +179,8 @@
     "precious-remedies-against-satans-devices": {
       "book": "thomas-brooks/precious-remedies-against-satans-devices",
       "version": "v3.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "precious-remedies-against-satans-devices.pdf": "fd2dbccc156d1ce79070f15a781833c1bc31c9af7755e515e13aacad0802982c",
         "precious-remedies-against-satans-devices.epub": "16e78bcd5f9465df622adaabc0448a78e07a576f1f7e9ff4b20a00523ae7ec30",
@@ -195,8 +195,8 @@
     "the-secret-key-of-heaven": {
       "book": "thomas-brooks/the-secret-key-of-heaven",
       "version": "v9.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-secret-key-of-heaven.pdf": "cc9474c5fe892a23b267c5d1a9608ad32f4a328681a115f9184bb180ac78ecc0",
         "the-secret-key-of-heaven.epub": "d33fa4c9e655d364d8a02514dfb852286def6710374e4216e546d931e8fdee6d",
@@ -211,8 +211,8 @@
     "a-divine-cordial": {
       "book": "thomas-watson/a-divine-cordial",
       "version": "v3",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "a-divine-cordial.pdf": "398bab299b42f83e5a567eec07d72ba9e5434dbb2ee4a501957b5b5d19ca9696",
         "a-divine-cordial.epub": "13fea76f2b8e0983f6c07ac02b501d2ab5d88c8f39b14f7773ec975b5b576bd5",
@@ -227,8 +227,8 @@
     "domestical-duties-volume-1": {
       "book": "william-gouge/domestical-duties",
       "version": "v4.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "domestical-duties-volume-1.pdf": "c8d2e65a6fbc21593b9749d938893f59e7fa0a5329b72748fff24a307fa18c3f",
         "domestical-duties-volume-1.epub": "3d7f516f22a383f77f5efdeb3ed9bd4c037eaf2a42cf3d3986c3a94217f452c3",
@@ -243,8 +243,8 @@
     "domestical-duties-volume-2": {
       "book": "william-gouge/domestical-duties",
       "version": "v4.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "domestical-duties-volume-2.pdf": "3de8d28d0d30f64efc10c1f553b3a8639e9622a160c6d74922fdc3cd0fe375f8",
         "domestical-duties-volume-2.epub": "63fffde5b6a3830bb22f4b7e1598c806b031ca891732c4e8761549416f574dff",
@@ -259,8 +259,8 @@
     "domestical-duties-volume-3": {
       "book": "william-gouge/domestical-duties",
       "version": "v4.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "domestical-duties-volume-3.pdf": "430d842f1041d9f8923a9b611c046c4826650524b57ba7504ae5a24d65042a25",
         "domestical-duties-volume-3.epub": "e50e498759ed30ed31c0203c33f8d2afccdcab16ff1975bebd4201275fd182ba",
@@ -275,8 +275,8 @@
     "domestical-duties-volume-4": {
       "book": "william-gouge/domestical-duties",
       "version": "v4.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "domestical-duties-volume-4.pdf": "3aa704706d0f1ac8cd00c738bb663913cedc97740e808eb3f487f0559b00a193",
         "domestical-duties-volume-4.epub": "38a905cae72d5412595942e8df329830be9eacdede0b13e364c57456c493f933",
@@ -291,8 +291,8 @@
     "christian-economy": {
       "book": "william-perkins/christian-economy",
       "version": "v5",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "christian-economy.pdf": "6e08cbeef4c936985188bc6440a71c80e377f65771ec8d05ada3bd1436e9910b",
         "christian-economy.epub": "467722638654a5e3dde937d4c2f43b27a57a36084b3108d8d2d4e3cffcbdca3a",
@@ -307,8 +307,8 @@
     "indwelling-sin": {
       "book": "john-owen/indwelling-sin",
       "version": "v3.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "indwelling-sin.pdf": "63bd64f550a727a7b9d2ec6014e554546cba0ef75047db4f79a5f42dd85d9a8d",
         "indwelling-sin.epub": "62753e277a23cffda82b4a78ddb74ff47dc3b74afa3ecd42edc6095b7c18ea81",
@@ -336,8 +336,8 @@
     "all-of-grace-modern": {
       "book": "charles-spurgeon/all-of-grace",
       "version": "v2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "all-of-grace-modern.pdf": "7086840ed9f82aa0382d1f6c97482305c5caca69e159f6698f604e5633727e7f",
         "all-of-grace-modern.epub": "d64e443d62e4bc435ec8fb03137af69f18bb285359561af86dad1d3d8398ec82",
@@ -351,8 +351,8 @@
     "grace-abounding-modern": {
       "book": "john-bunyan/grace-abounding",
       "version": "v2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "grace-abounding-modern.pdf": "1e0ee8a1b5c70df4d9d20b5691f94e8fced161d0796afc5d2e0593b95f1f8629",
         "grace-abounding-modern.epub": "f3d3736482bb648c6ff7b24ad936311b74f0954aab14a6c0eccdf3c91176ee12",
@@ -366,8 +366,8 @@
     "the-pilgrims-progress-modern": {
       "book": "john-bunyan/the-pilgrims-progress",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-pilgrims-progress-modern.pdf": "112a2327e189b6fb1f5fcb9f2b77f6ea58e139a2f1d4199438dea562ee939578",
         "the-pilgrims-progress-modern.epub": "b32ee99c3ad92b2595bac4247927d411194a21c87115acaf03f1260c363068c6",
@@ -381,8 +381,8 @@
     "indwelling-sin-modern": {
       "book": "john-owen/indwelling-sin",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "indwelling-sin-modern.pdf": "dfa6280d1a97c8c68116fc44620694e6844367c4f708dd46fec964bb2a26fcfe",
         "indwelling-sin-modern.epub": "918befa475e7003970983187ce8ff79fe3cbb1766a366b7ef99c561d6e5fed98",
@@ -396,8 +396,8 @@
     "of-temptation-modern": {
       "book": "john-owen/of-temptation",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "of-temptation-modern.pdf": "6c0093d3e42db9c0d696140ab67cd6b2574094cee3146fc31a2a2cbbe8cffaad",
         "of-temptation-modern.epub": "5d15662f3cb591a0f1a81626f65e59d32d609069ca0885b10aaef6063c36b11b",
@@ -411,8 +411,8 @@
     "the-mortification-of-sin-modern": {
       "book": "john-owen/the-mortification-of-sin",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-mortification-of-sin-modern.pdf": "a10df1595bd66e5bb5eecf908ea0b8859528631799b833b7790804a6e640b1d4",
         "the-mortification-of-sin-modern.epub": "917482e4b698a9a91c4a60c694d447b422d2f6831d5b8afb8c8f848d285399d2",
@@ -426,8 +426,8 @@
     "religious-affections": {
       "book": "jonathan-edwards/religious-affections",
       "version": "v1.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "religious-affections.pdf": "517f3332b92b2023d51ffda950b0f5b10003161383299abe6b62f6fca0b5cbe9",
         "religious-affections.epub": "024f6ea330589360796d13662041a16f12c2a425159e1d25384853e6460fc2be",
@@ -442,8 +442,8 @@
     "religious-affections-modern": {
       "book": "jonathan-edwards/religious-affections",
       "version": "v2.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "religious-affections-modern.pdf": "da1b211a9792e25e34fb6bc410ef1b057512ea93e5c54b69949a8a6dc5c27ef1",
         "religious-affections-modern.epub": "77dd19314f2b016586c913c61a69c113957ebc32fd6c7967cf6f830751c36817",
@@ -457,8 +457,8 @@
     "sinners-in-the-hands-of-an-angry-god-modern": {
       "book": "jonathan-edwards/sinners-in-the-hands-of-an-angry-god",
       "version": "v2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "sinners-in-the-hands-of-an-angry-god-modern.pdf": "ddbe6cb0d84b8ce4804e364e94d2eb19d986afdca0bd3986d784006cc6beae7d",
         "sinners-in-the-hands-of-an-angry-god-modern.epub": "a0b8c5cd7bb2b04acf3f7bb3119d24a098196febd896ca92ef58f04b9a2ae0b4",
@@ -472,8 +472,8 @@
     "the-glorious-feast-of-the-gospel-modern": {
       "book": "richard-sibbes/the-glorious-feast-of-the-gospel",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-glorious-feast-of-the-gospel-modern.pdf": "2028381d8cf20b22e63937a89426cd406bd8ffc7a53289a9a059a84cd74d963e",
         "the-glorious-feast-of-the-gospel-modern.epub": "09c9702c16f765bd18bd44d1019da5680d6d216b443e08189cde2a9c967337c8",
@@ -487,8 +487,8 @@
     "the-crook-in-the-lot-modern": {
       "book": "thomas-boston/the-crook-in-the-lot",
       "version": "v2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-crook-in-the-lot-modern.pdf": "69e061e308c82a35d0940607f9d83e81794cf4098d7e8b173a3cf9da82c1630c",
         "the-crook-in-the-lot-modern.epub": "3382e094beb03c8d0ae30059c565480e22ec828d080e4461283f9332804d2ad7",
@@ -502,8 +502,8 @@
     "precious-remedies-against-satans-devices-modern": {
       "book": "thomas-brooks/precious-remedies-against-satans-devices",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "precious-remedies-against-satans-devices-modern.pdf": "6272ca5d133ff6db27bce8ab2d675d5d69fb302862150df7a1fea99a61edcc7f",
         "precious-remedies-against-satans-devices-modern.epub": "c14b794b82ea053ab4828694c70a6afb8f50175c9f3c7f4d839130c7fc130384",
@@ -517,8 +517,8 @@
     "the-secret-key-of-heaven-modern": {
       "book": "thomas-brooks/the-secret-key-of-heaven",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-secret-key-of-heaven-modern.pdf": "fcdcd985195ffa7e291bea28b093380c7714f50b3e64d86ced3f91a0a93e7a43",
         "the-secret-key-of-heaven-modern.epub": "5dbb3e3251e212bbf38dcf8825f3922127dc0b2e3757eecab861c2ae7f82574e",
@@ -532,8 +532,8 @@
     "the-surest-way-of-thriving": {
       "book": "thomas-gouge/the-surest-way-of-thriving",
       "version": "v2.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-surest-way-of-thriving.pdf": "5d70b3cbc84dd006c565c2c7d81c5f1ccd2ec7fa429a8ff310c0b0c9ce48d4c8",
         "the-surest-way-of-thriving.epub": "6e4c49533be9164cbc9fb75911c850b1948aca31ce42f5a6a28d3bdbed5d6189",
@@ -548,8 +548,8 @@
     "the-surest-way-of-thriving-modern": {
       "book": "thomas-gouge/the-surest-way-of-thriving",
       "version": "v2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-surest-way-of-thriving-modern.pdf": "31f8c651db2cfac7bf9a04f711379dac2f2834eda235c8e978f7da18b26c2e03",
         "the-surest-way-of-thriving-modern.epub": "4d987c6560f3065a0ce2d6bd0631663c191fe5f82e6d3c5c89e5643f49aba589",
@@ -563,8 +563,8 @@
     "a-divine-cordial-modern": {
       "book": "thomas-watson/a-divine-cordial",
       "version": "v2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "a-divine-cordial-modern.pdf": "9e50caac0ddba1bec3d389489f477cfbfa97d8fb83b07572c0e4efdac625f949",
         "a-divine-cordial-modern.epub": "7978b84d6b4e11b9a715b4991d661ed468eb9fffc2b6b7347c9f7146246b623b",
@@ -578,8 +578,8 @@
     "domestical-duties-modern-volume-1": {
       "book": "william-gouge/domestical-duties",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "domestical-duties-modern-volume-1.pdf": "88e9b453e4022c232533754ab3fb00797f52f1106f5e21d8c4e9a0ad9c3f8728",
         "domestical-duties-modern-volume-1.epub": "f4957c97bd6e7827162b351d6044287519ef7c9c2ea0ebd9f42bf2a0e27e175f",
@@ -593,8 +593,8 @@
     "domestical-duties-modern-volume-2": {
       "book": "william-gouge/domestical-duties",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "domestical-duties-modern-volume-2.pdf": "5f85ab2e090525020e30f62f8ef726bd186558625786809ff6765f8ee4f7e012",
         "domestical-duties-modern-volume-2.epub": "40c6b3ee4076101722d173aacaa5e04a02c1b61c6bc5f7862673754a399594ba",
@@ -608,8 +608,8 @@
     "domestical-duties-modern-volume-3": {
       "book": "william-gouge/domestical-duties",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "domestical-duties-modern-volume-3.pdf": "c3fee83ac82e404108a2416c1a1aa3ca190d3d4016f0a0846efa89a058bf399e",
         "domestical-duties-modern-volume-3.epub": "379d362036f570ce01a32c12800addac05d639826fc198c51e2d45f2c4a0823e",
@@ -623,8 +623,8 @@
     "domestical-duties-modern-volume-4": {
       "book": "william-gouge/domestical-duties",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "domestical-duties-modern-volume-4.pdf": "3d09efada49499118baab35ac6fc325845e2bdeddb558cc4812e110a152e0bbe",
         "domestical-duties-modern-volume-4.epub": "c5c5d291ef883e0f33f4e59a015cb4a816d76aa6395530c56abe24831e6f0cfd",
@@ -638,8 +638,8 @@
     "christian-economy-modern": {
       "book": "william-perkins/christian-economy",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "christian-economy-modern.pdf": "7f17023988d8eefa7e5e431f8e9efc1e7aaf8899501bd1a644909389328c44f3",
         "christian-economy-modern.epub": "afa7e2e8030a5cb410b283de81cb7147319b1bed4f5090cf9c87054dda39459e",
@@ -652,96 +652,96 @@
     },
     "institutes-of-the-christian-religion-volume-1": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1.2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-volume-1.pdf": "29ca67e3ff3441b4b685508bc1c65ba2b6b93a542e1a18685b9d1a6752ecee9c",
-        "institutes-of-the-christian-religion-volume-1.epub": "8724cb9515dc1d2bd690dd96e5c97d569ff618f73c831dc696d7592b3367d9f5",
-        "print-ready.zip": "76722e817fb0d01c23f445696013f4690f7065a3263cf9406c1a66edcf830349",
-        "institutes-of-the-christian-religion-volume-1.html": "6993431b07bbb28c3eb54e4619c7d0c4b139e446505f4ff8aa21a646fc04867d",
+        "institutes-of-the-christian-religion-volume-1.pdf": "ae22c830c728e520c41ec3b280ebc046f3bdc7b4bed7e6ab22c6de0a00afcb30",
+        "institutes-of-the-christian-religion-volume-1.epub": "7f29b88a113388fb7fcc535b7c44eda0d83e13ba15c59436f639a33036b273b1",
+        "print-ready.zip": "369efcec749242d2c9673fc8bf2a5692144c0d6b01f20a6fc294e1980ae8fe6b",
+        "institutes-of-the-christian-religion-volume-1.html": "22faa6d7fe1585b25294fd405762b7959b6d945cdbc86ecfb8b68ef4b4452189",
         "institutes-of-the-christian-religion-volume-1-whats-new.html": "586ee065c68fcb818251bde938c0f14205e78566e45379dff89ecb87f338f680",
-        "cover.jpg": "f6915f60a7150143f967ae3b819ab23b5eaafd9b48d5bc6bfbf9e811562086e5",
+        "cover.jpg": "798856b4f74c8193d6ef7a3745410cf86cbabe5b8e0fbdfda8276b3fe1f21d09",
         "back-cover.jpg": "75ad5aae946b535b512939e69143376fa2d4e0d747de41ad4d0a9b5c9ee17e49",
         "spine.jpg": "3d34be72f31bb23d8dd3f12feed0a7d44e5e9ff5d2426e5b965f349ad32f55c7"
       }
     },
     "institutes-of-the-christian-religion-volume-2": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1.2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-volume-2.pdf": "db8264f8a2b74ddc61efdb03fe10deddc034cb0d59a911c3b4272b009cd803a0",
-        "institutes-of-the-christian-religion-volume-2.epub": "e3e546bfcb9597e90b38b6e19c8304d16f8dba3cd07cbc354d999f6099168a16",
-        "print-ready.zip": "931a7e3daa0a73d9ebc039a632d37cb0755281a87ca0731e2e7d4ecd3ef2d12b",
-        "institutes-of-the-christian-religion-volume-2.html": "dc931dacdacede0416a5af24dea275e9f44f4a86a7d19e8b7ec1c7882036c795",
+        "institutes-of-the-christian-religion-volume-2.pdf": "05bfd50561ecfaacb992dea57d87ad9883df95928054bebbd907509c0730d7a5",
+        "institutes-of-the-christian-religion-volume-2.epub": "d90d52a4efc7d5dc1c480c90036212d2c950b155ddef09be2ed60267700ce470",
+        "print-ready.zip": "600ba27894bb1608d2cc0397fe0a513cd22604ca0434a608146bd74846f24a5f",
+        "institutes-of-the-christian-religion-volume-2.html": "61750499693713c3880831219605d70b195cf1b17260394ba27e38ae03cbec28",
         "institutes-of-the-christian-religion-volume-2-whats-new.html": "45c65063097330c6e1de1dfaf5824ae8eb33d228c056d144ac3f5b3e3cb24ed5",
-        "cover.jpg": "d57394028e406425921b9e8c7103261a8e38c840fb4082adaec14f69ae84a7e9",
+        "cover.jpg": "95392090eb999fef92769c3bd0b3a8ecd422c7c1e75c5aa067b50693f101c6b9",
         "back-cover.jpg": "27b732705e029dc8caf96d5ac5127362fd11a95faf4a393e7d203d7b8d0f20d0",
         "spine.jpg": "29b05571120d973d7124b6a4116353e976e1e6f2c3858c349869698842b87547"
       }
     },
     "institutes-of-the-christian-religion-volume-3": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1.2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-volume-3.pdf": "62ee7c21b306cdc77a536a34f739ad61cd0cec05176021612eb1cac3e6234685",
-        "institutes-of-the-christian-religion-volume-3.epub": "95ece226ccf9b1ad8ebd5a9dc0e1f385a53e2418ee653e0cb25d09b9af973eb6",
-        "print-ready.zip": "2326b75d9de655d215c8be98c464d735f01450ee3e1cfcfa956395ed0e370297",
-        "institutes-of-the-christian-religion-volume-3.html": "19345e7969f4aab71bb67f0ec697cd11b71daf4da317b117601cf184943d9c16",
+        "institutes-of-the-christian-religion-volume-3.pdf": "0a73912a4c0f01a701ce5c2be69d97dc92da80eb1aacd7be9553e113decf54bf",
+        "institutes-of-the-christian-religion-volume-3.epub": "fbae70ab8662550a99b94e7ad267e1baa41db6562f0f06e5ae26f2330878bb98",
+        "print-ready.zip": "ce90eee2ebd7ff6256e676939e709424dc648a4fa2078889b06e20b5dbfbf3fb",
+        "institutes-of-the-christian-religion-volume-3.html": "9737acb4f1bc09fbc788ae262832414b52e075843c635aacf915e24dff56ad8d",
         "institutes-of-the-christian-religion-volume-3-whats-new.html": "10b7860c050caeedd8f47d4f2d37d145a2210118d5f45a1377d4aad7084e2532",
-        "cover.jpg": "eaa82d8e31234e6690e833a8eabb8aa7a1a3411802889c6da209d8ae74ef8b38",
+        "cover.jpg": "891643d5fcff574dc3a003bf930cc1acd129f750841fae884ef27a29820aca7b",
         "back-cover.jpg": "8af495fa5fc0576746aad6432c8fe0cc15db4dd3685493aa77c2bf6ce1f82119",
         "spine.jpg": "6cd4b9929e156be6fa29a09816923ef5eab8b88d1f6bdbf2f204aa733b1c8e34"
       }
     },
     "institutes-of-the-christian-religion-volume-4": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1.2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-volume-4.pdf": "82202a570c5dae49c85ee3f1315050ae24f6cc2a5c887a4df012c4c11ec5c3c3",
-        "institutes-of-the-christian-religion-volume-4.epub": "7847ac2819bfced8a2eb5ef695a0c3dc01c097f80509e4041c3fb6396111f74e",
-        "print-ready.zip": "9e58694f357862ff7be3db74e5ecf84376e27f7cfcdc944099311f38f09caf05",
-        "institutes-of-the-christian-religion-volume-4.html": "b7a0cf148f5fad6ffd693adf594ed032136a2a87ae6829f1287b24a586c4ccf6",
+        "institutes-of-the-christian-religion-volume-4.pdf": "2eebe362b99826f1a57f80242cf9bbb1aa0937a636b12169a655879fe1cd0b05",
+        "institutes-of-the-christian-religion-volume-4.epub": "6433b76821b4c602393696907d699fdc677c8dfcf7e8208cbf517aec330f4e5a",
+        "print-ready.zip": "724caa722c3e0d208b48c93a35524865eabc780d2bb0b790ed52fd54c38fddeb",
+        "institutes-of-the-christian-religion-volume-4.html": "edef53cb688ce29caf83890ffbc6cf7c7522d424749ac954273d2ebd68955649",
         "institutes-of-the-christian-religion-volume-4-whats-new.html": "87a2ed07800fc232fd621c4f27749134ec9f66aa521b26e5ed58dc842e151c67",
-        "cover.jpg": "cb2118c724ab1f5cfa83b695a7ae621d921154b1baa8f0eb1ea073e3193e54f7",
+        "cover.jpg": "ca6fd0ca6a56ce20bb87013602741a7cd8130e36d56ad3d01940abaf4159f6b8",
         "back-cover.jpg": "80bfd2327b2dabbcac0e50c669b232cc4064c445afb554d2531c40e6de7f2051",
         "spine.jpg": "494ca37e06e3c448b0a7765d4b6cd380c4f580d9c15c71fd31c2c4f3170f9653"
       }
     },
     "institutes-of-the-christian-religion-volume-5": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1.2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-volume-5.pdf": "64773f9ec3e6848a317ed602d257f878acd71d9fdf77c32bc36f486e143f4042",
-        "institutes-of-the-christian-religion-volume-5.epub": "79dfd8fab12dfc0b0e7cdc20ec568ef7fa82643268cfbfff40c4c64d03da5018",
-        "print-ready.zip": "e670ae20a731a878781e1ddf5ad8c164561d57614da020dbb49ab2de2053e3cd",
-        "institutes-of-the-christian-religion-volume-5.html": "4716796001e970fdc7ec21c0318a82cc668cd1b4bf466c860c47b64812c0e8e2",
+        "institutes-of-the-christian-religion-volume-5.pdf": "816bd6a182ef3f42c8c7851c25d5d5b975f7a43ec55cc6719c52b8054166e3c1",
+        "institutes-of-the-christian-religion-volume-5.epub": "33a8c0b402b41f795eb52b5e5f598a4815e7acf4c34fc17d8787e4d90cd94a9b",
+        "print-ready.zip": "6f2cf5e90ed485a67e457f86cc73c467b619b8206caa13f18efbf8d3d31a4203",
+        "institutes-of-the-christian-religion-volume-5.html": "c110e0f637fe245bdbbb665ea80465b2dc8c0142e4f30b024b84d74be9a6324d",
         "institutes-of-the-christian-religion-volume-5-whats-new.html": "d9902b6d99bf6bd42e8589011dab1f3e992e43082abfc175fbc0c78dd3c29f8e",
-        "cover.jpg": "4b30609672b66eb0329fa3079fda40eac10060165dd9a5f577c3cdca0fd2c505",
+        "cover.jpg": "298d545aaa517c020fb3c65e3ea52c2144e7f3d1b07c81d116bb03b24152fd4e",
         "back-cover.jpg": "dd32d34edb3cefe4ddba61bd6592cbdab657ddf4ea65e0004c211fb78fe2bb6d",
         "spine.jpg": "976c550eaa9f67cc43ec40c1188c947f10b10c6fad2d51b2e0299770254f645d"
       }
     },
     "institutes-of-the-christian-religion-volume-6": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1.2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-volume-6.pdf": "80e442fa48635816686870353d30ad1ea0b3bde18b29ad099eec8196cd319744",
-        "institutes-of-the-christian-religion-volume-6.epub": "cd85c5bfe4fd503e712758e0b5f79f1c1f1402a42fae1704f1e1a269c4a4a438",
-        "print-ready.zip": "11e6ad97bbf6718ffaea5f56a53bbdb1d374477560b233b4be1d5d00747ea68d",
-        "institutes-of-the-christian-religion-volume-6.html": "ecea18356245d2df5c1657198999ec28af0bb35642dea16e71e82e18f1d90836",
+        "institutes-of-the-christian-religion-volume-6.pdf": "1ae6aedaa7c30af3083a866faa33ecf5ce113c012fe2fde6efb13e6f9b7c2e21",
+        "institutes-of-the-christian-religion-volume-6.epub": "5e9eac8af304ab6dd448747d5b87f01ac8f280f695bd14710c2ce1c524210d64",
+        "print-ready.zip": "280111dd52cf5c83c2755056c0cf30b70950d5e4c1f8142cc070e9b68cfd834b",
+        "institutes-of-the-christian-religion-volume-6.html": "14a7d6e5a461162b6acb5b50a0044dbde3d673ec32307e9d2e0df71c911b1242",
         "institutes-of-the-christian-religion-volume-6-whats-new.html": "94581ab7d39727b78f7e6fcdd5aaa683609efe5497613c80ebf54c8ebad2e202",
-        "cover.jpg": "c2fde1c558aa452659d52f9e0eb55e87807cda3786937e0bc8928de443f90972",
+        "cover.jpg": "eacdd1a5cda19a0cb7c62be41f57c68e408f73fcf5b9e6866f079584f9879eb3",
         "back-cover.jpg": "40e8f2de54d231d1d652a10e7c47ce435d4cbedbda07e052489ac6eb144da101",
         "spine.jpg": "d4eac51bfcbed4ff6773962a92ff45202529cc725c6fd2b3b362e2cf89a8967c"
       }
@@ -749,8 +749,8 @@
     "the-gospel-ministers-maintenance-vindicated": {
       "book": "benjamin-keach/the-gospel-ministers-maintenance-vindicated",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-gospel-ministers-maintenance-vindicated.pdf": "f694d755492ae26a0ba1448057ecd0a7f95966797a2566a93e9cfa13b4d62aad",
         "the-gospel-ministers-maintenance-vindicated.epub": "5d9e36310d3537cffd462d2b4a6eeb330a530c38d3ccaf387e8985b608acf4ea",
@@ -765,8 +765,8 @@
     "the-gospel-ministers-maintenance-vindicated-modern": {
       "book": "benjamin-keach/the-gospel-ministers-maintenance-vindicated",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-gospel-ministers-maintenance-vindicated-modern.pdf": "292f31297083fce38bdc9f69c0218f8d53b4bf4ffbe47add5d2ff04966d9e959",
         "the-gospel-ministers-maintenance-vindicated-modern.epub": "cc7d4b27f03db28e90cd2b9c2636a9323171f59ec2e30cc0baa580229ab17537",
@@ -780,8 +780,8 @@
     "the-resurrection-of-the-dead": {
       "book": "john-bunyan/the-resurrection-of-the-dead",
       "version": "v1.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-resurrection-of-the-dead.pdf": "30a53e32760fa3e69170a5acc673ef7c0d72867715eb75c2e99aaaffb6e8e128",
         "the-resurrection-of-the-dead.epub": "df0f3e3bb43e003caed9875b2ad0c499016671f2393d373e1575f1a2fa23ccd0",
@@ -796,8 +796,8 @@
     "the-resurrection-of-the-dead-modern": {
       "book": "john-bunyan/the-resurrection-of-the-dead",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-resurrection-of-the-dead-modern.pdf": "c6a75fdc9821ee660fefd45c8c591f727cc48c1435df86037ee922e519edc88d",
         "the-resurrection-of-the-dead-modern.epub": "babc76fb5a3f33f69fdea4115cf717dee363ab32b09ff79438dab391e371fc41",
@@ -810,90 +810,90 @@
     },
     "institutes-of-the-christian-religion-modern-volume-1": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-modern-volume-1.pdf": "1678377a0f0580303afdd1a7766cb79605df0124fa05e96f1ad79485b14be59b",
-        "institutes-of-the-christian-religion-modern-volume-1.epub": "3e928cfe064510f3e8e18f2036084eb194dd6bdb9b993877f21389d4ec842699",
-        "print-ready.zip": "caf7240fd1c16b207c45751f6185a32d9e94e200add0bbff13592289e1a80af2",
-        "institutes-of-the-christian-religion-modern-volume-1.html": "8788c619c66d9003b30b46eb4f466868c6e6e17fd8caf09fbee7d0780297afa0",
-        "cover.jpg": "407563a8ac0fca6355dc9337418bcb07ab82b084c6e27fdb8a6b6ff2b764eb27",
+        "institutes-of-the-christian-religion-modern-volume-1.pdf": "9409057b150c7df2b6f731e7138be904bd09ddb0a4a059c1e8ef9150114cbb8b",
+        "institutes-of-the-christian-religion-modern-volume-1.epub": "6c7ed8aa8d6b8c81f3a1c29d352d4f7c9a8796ffd9b039096c0f5913f5460125",
+        "print-ready.zip": "80446198aad076d589cddcd69cd4abc2b211fc2329f6987d94635cc261011b41",
+        "institutes-of-the-christian-religion-modern-volume-1.html": "6a343f79f5310fb6026406719b3be08b8041b54e4dc6882ff4b67387922793ab",
+        "cover.jpg": "51de2c87167eb70bd2b20e7f11a45e291596fc8a098bd5fc2b9101947a061f78",
         "back-cover.jpg": "9733c6cf01b14f7ea8edfbeb9911d1dc44067c8096f6fdf7eab2a8a9ce79e8bb",
         "spine.jpg": "89e0f62b0d52bdb62d768a2a41e90577434c647cc549dc93a1f3e9c309d89570"
       }
     },
     "institutes-of-the-christian-religion-modern-volume-2": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-modern-volume-2.pdf": "c5a21d4b6aeda8a32e37efd8c266051776d2f5ab25b90eb02a42dbecc2aa6bdd",
-        "institutes-of-the-christian-religion-modern-volume-2.epub": "d96e2cb5488f33dae24242c10c9f964b25cfb08a96c3200e01a173e4b661da06",
-        "print-ready.zip": "ed9bc284221ebd99bf6525c27a7e9287277e93cee42a59c221e7d1868388a0ff",
-        "institutes-of-the-christian-religion-modern-volume-2.html": "79a30213272fba63feb429e30728f1285aadf804827e1ad8343b315f657a1ad9",
-        "cover.jpg": "f47e48de3c08b786b448f7c4f88f0aa6f1422fb95c4c11d9f29b621f5090492e",
+        "institutes-of-the-christian-religion-modern-volume-2.pdf": "bf65eda2f12187dd5cc4460756ae438daf5cb907e41bbf619b256c8e99426477",
+        "institutes-of-the-christian-religion-modern-volume-2.epub": "cbe725ea8242410e066f03b91002d1abf49d89c6381924017648adfc1c909bd4",
+        "print-ready.zip": "e9efa2d570be75ab57565dea9b6c8c27fdb108fcf395055acc7c0a5480c66d2d",
+        "institutes-of-the-christian-religion-modern-volume-2.html": "49610879d404d92f9e013e82cb133c2f95a8fff46dea1bc3f10838c42c8bd64b",
+        "cover.jpg": "7694a6eb131102415c6000598f01fc19631633a64897f5f2c34c9f435eb9c509",
         "back-cover.jpg": "ffc564e5c6010fd7d11022ea11680cfeac0e3cec7632a0010ba0aff6a2b50a04",
         "spine.jpg": "00a0ab25c115e1c3c9ae001903d828dd043ff40f39ccfcde04aa758371cac309"
       }
     },
     "institutes-of-the-christian-religion-modern-volume-3": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-modern-volume-3.pdf": "5aeae02f352a26e5b2bab95ab153e93f140d6668a9f26c079a9612a2b0a7103d",
-        "institutes-of-the-christian-religion-modern-volume-3.epub": "ac16454af23c1a69444e86b27dbb649bef784ce237bb8c058c5001d13a2695bf",
-        "print-ready.zip": "1699013d1195fa433fc29e0a8e0195726d6f67685ac3df15beb6f18c89792a74",
-        "institutes-of-the-christian-religion-modern-volume-3.html": "1d59ba2fdb8dc033e019398b50ba67720e3a85c6373dd183919b3c0b59da6bb5",
-        "cover.jpg": "da0ce004fc69a7f8a11a2f67e177f83a55800e38d2dff3bf86615bdf75627873",
+        "institutes-of-the-christian-religion-modern-volume-3.pdf": "7ce2c6a922da59afecaca3807bad8427ecb4c4064f95a41f2d87a02f7860b584",
+        "institutes-of-the-christian-religion-modern-volume-3.epub": "cbef9e878ac09f7ec444d3712b35c2c25aa6ea5ed40aaf1e7d040c7cb244d434",
+        "print-ready.zip": "ff7549c880b8dc45606ee8f5a20c67ffcd9e881733627880749bc49aee29c99a",
+        "institutes-of-the-christian-religion-modern-volume-3.html": "45d3f9daf13952aa1d3933360a4fcdf3fa49131c1029b10c5dfd2d5406fd2cb2",
+        "cover.jpg": "d255eab14e9dcc9f4a5df6d827d0210a9e073377c0241019e71fcbd796191954",
         "back-cover.jpg": "fffe3b06b11769d6cc3890bf4aff7df31bb2bcf4188e66c1a1fe3157e5a69e14",
         "spine.jpg": "8b978edf26995bf6cd730f2d385a3183dba62a1df5bded49d3cc0444bd3e02e5"
       }
     },
     "institutes-of-the-christian-religion-modern-volume-4": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-modern-volume-4.pdf": "346be0c43178c3fa849a0443ca6df5c7eb9c08f4e561f5aa57a961555ea2cd7f",
-        "institutes-of-the-christian-religion-modern-volume-4.epub": "67460abb6b11daab873af2e302e039fc6652fda6d39cc925d5d56638412088c1",
-        "print-ready.zip": "cfea85ed18b15cd0debeaca278d9067667e163d92b95cdcebf12231d4dab0251",
-        "institutes-of-the-christian-religion-modern-volume-4.html": "be7916369c461aa2ce3cdcee28a777115c41f5f9531f2b7bc63a8f347b5d1373",
-        "cover.jpg": "2fc043b5d83999f73745c02be324146411e6a63d6eb4984239315bee50c7e5d8",
+        "institutes-of-the-christian-religion-modern-volume-4.pdf": "de8d26c7733990022f9d56c01ec10b203152f5aa91020b65cb42d62d5d602e48",
+        "institutes-of-the-christian-religion-modern-volume-4.epub": "f2333ea9abe37eff4c81f7d2edaa28fa456a636adca5410bc15d3ecd4cab7c49",
+        "print-ready.zip": "2a898298f82d231b8886325d118f31541e3bb1dba9d5ef5327478ef3441f879a",
+        "institutes-of-the-christian-religion-modern-volume-4.html": "12a3f3b15551fc08a47f5956c8173f2a97a5df0bb02843a21aff30d311999dd1",
+        "cover.jpg": "1876180a4fa4031a51e950c3ffafa3ac30fa7556357d878d447f2c65b441bdb8",
         "back-cover.jpg": "2e5f3948a0bb8cb8f58ea67bf772eca4776ede84115abc319c7012db99c98da9",
         "spine.jpg": "fdcef15cfc66790d256482a304b1184c9ab3784b5405c97f684cd4eac6d7f0f3"
       }
     },
     "institutes-of-the-christian-religion-modern-volume-5": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-modern-volume-5.pdf": "534fc5e4dc7874b3d5b71cd538b29a2204ddda00528d8a7aa741413c5259d0b5",
-        "institutes-of-the-christian-religion-modern-volume-5.epub": "2f41344c40498b11aac2005611aed9deb53f3c9177c968f37f0d42c35a87e5b0",
-        "print-ready.zip": "601156af4e261313ec720c011f5df277f4c8964d4088b64ae3bb52044adea3aa",
-        "institutes-of-the-christian-religion-modern-volume-5.html": "a10e92fe0ce4e5ccdba47e248a6ac7c28662498d4468802839cd053251a1d357",
-        "cover.jpg": "9e10564174bc34f7047223d22f87f54cb224caaf645e53738ff38b12c77f56b3",
+        "institutes-of-the-christian-religion-modern-volume-5.pdf": "bdc8f7da2e356f851eada39f7a118d173cca806e5d85d8c7b49cfb42eecd3396",
+        "institutes-of-the-christian-religion-modern-volume-5.epub": "45917d3a51f40283c9814ce70b280e5776fdd5d3cd19ca90b05165c3bba4826c",
+        "print-ready.zip": "a91ca885580487ec41dc76da9a8f99028644b39cfd606c68903b1d73dfef100a",
+        "institutes-of-the-christian-religion-modern-volume-5.html": "78e406419670edef77ef78b1b27d3fc26b76834ac52caf802a8792000fd9a434",
+        "cover.jpg": "025b39a69f728fb6ce3ad910f1f537bc2c8e28f2f59d01e39e2d2337ad2eeecd",
         "back-cover.jpg": "8daeae80b6164798f8b9f3b047d278329eab6f57e3520b6964172741b492e8e7",
         "spine.jpg": "98ac6d7341f0542d4a42301017f453068989f367b1245eddcf7a2c1b4255eb4c"
       }
     },
     "institutes-of-the-christian-religion-modern-volume-6": {
       "book": "john-calvin/institutes-of-the-christian-religion",
-      "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "version": "v2",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
-        "institutes-of-the-christian-religion-modern-volume-6.pdf": "67196d33b302c17ef76c5f1410f5d7f7bc7eea6c20387c5c6fab73a4bc8bc70f",
-        "institutes-of-the-christian-religion-modern-volume-6.epub": "f7beb7e154800266000b0c55576511a8594f70b05148547f00059e005484e595",
-        "print-ready.zip": "afa95aff9d615b4b897ceda5ccacc266d974ec32e8bcf171bf989779f07cf1ad",
-        "institutes-of-the-christian-religion-modern-volume-6.html": "e80dbf8ff62031939c6fd8a4aa908a241a3afea9525676a0b14cc7158c29b815",
-        "cover.jpg": "5f65d37373715016583144e4a7f8281e6cd3ba8f13cdf6380be3f76418dd6084",
+        "institutes-of-the-christian-religion-modern-volume-6.pdf": "08c6f83eebf6b9e1c6731f94d151e4329cbd250e79df9e75ab865931c3b2dfed",
+        "institutes-of-the-christian-religion-modern-volume-6.epub": "75f000a67d0ec36aa2f61fb1d654691c2a919ff2458c7e08c637343a15750313",
+        "print-ready.zip": "5df9867c4c77790aa48e9a1c906bd82033e5e4bb965de8ec939e7bcd55e15027",
+        "institutes-of-the-christian-religion-modern-volume-6.html": "6841009570360351652aee2d79225b71a4a6302152e81b41b95fb288d564fd53",
+        "cover.jpg": "d1e1ddf1b608fc6915eb6e933f4a29ede13cdeabad4fdc2917202b65269fa11b",
         "back-cover.jpg": "f7f84334184c98d8f272cb948ce58da818a50ff157698aa4a7bb6b1d027ce0bd",
         "spine.jpg": "5ed1c397c5863cd51feb129f44be385f077373e25b5df209073dd666d4670042"
       }
@@ -901,8 +901,8 @@
     "the-death-of-death-modern": {
       "book": "john-owen/the-death-of-death",
       "version": "v2",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-death-of-death-modern.pdf": "c7fdeb49c6cdc6907d92669616937c25319f8cf7a866c88112ebc20283180cc0",
         "the-death-of-death-modern.epub": "0a60dbc5a68f7a0c5fbbf1c6ad55a67980d75fdaa1e0e24aa37c78594b85fbdc",
@@ -916,8 +916,8 @@
     "a-surprising-work-of-god": {
       "book": "jonathan-edwards/a-surprising-work-of-god",
       "version": "v1.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "a-surprising-work-of-god.pdf": "110551d3bda0a5832e7aa654716d79192fc3b1ba50482f3915566351c664e3fb",
         "a-surprising-work-of-god.epub": "8bad357f54ae465567a0366b6f6cfc5e3937c4191954dcf041d9512ba6eb9454",
@@ -932,8 +932,8 @@
     "a-surprising-work-of-god-modern": {
       "book": "jonathan-edwards/a-surprising-work-of-god",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "a-surprising-work-of-god-modern.pdf": "ac5018d635532aa1dc598288b941c7947532660d80466e4d7520ea7ffa53d7e1",
         "a-surprising-work-of-god-modern.epub": "c469ede61c7c8c8441440aec97c32935a25c1f6c2b69c3a6e2736a793f45c5df",
@@ -947,8 +947,8 @@
     "the-bruised-reed": {
       "book": "richard-sibbes/the-bruised-reed",
       "version": "v2.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-bruised-reed.pdf": "228aef53b163dae0b8ba461cb20641c82f23c65a3e14d62bde5a48ee4b2501eb",
         "the-bruised-reed.epub": "e14a45ab24049093c6f12b24c363f96a7331f9ba610109bddbd087d75f7356e0",
@@ -963,8 +963,8 @@
     "the-bruised-reed-modern": {
       "book": "richard-sibbes/the-bruised-reed",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-bruised-reed-modern.pdf": "03c3bf7cbaac134fcec5e8d0ac47b150889441260c425cfe696b8783865de093",
         "the-bruised-reed-modern.epub": "160536608507cff7809b69324558d9accde72b77ee619100ebe3e3abd1d0e1c5",
@@ -978,8 +978,8 @@
     "morning-by-morning": {
       "book": "charles-spurgeon/morning-and-evening",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "morning-by-morning.pdf": "201031ec061f5a2f14aba0d095ecbbeceb489ab43b9e64ae3324db707c73a981",
         "print-ready.zip": "1c8d0c73f027ad842fff7b7b3d9753c790b46b1ad6fc65f871159a95556edcf3",
@@ -991,8 +991,8 @@
     "evening-by-evening": {
       "book": "charles-spurgeon/morning-and-evening",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "evening-by-evening.pdf": "3b5e05cd24cb61bd181bd1b1727400860512c6c529eeb241f9a0304525c3bb71",
         "print-ready.zip": "dc1d39a08ced0f607e4f61b8d8c66c6d63b8c25e398e7bbc4b427b174ef1ad73",
@@ -1004,8 +1004,8 @@
     "morning-by-morning-modern": {
       "book": "charles-spurgeon/morning-and-evening",
       "version": "v1.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "morning-by-morning-modern.pdf": "72de6b8e33e9ae53860619af9f7e064fdc2818821b92120a697e5b878b15fc47",
         "print-ready.zip": "73b3c138d80b6d3130a3e0186eaefba667bf76ec63b2e9e92deb052a8827ee42",
@@ -1017,8 +1017,8 @@
     "evening-by-evening-modern": {
       "book": "charles-spurgeon/morning-and-evening",
       "version": "v1.1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "evening-by-evening-modern.pdf": "dbb91a718b7f3181913d77333cccd82dee2418f799d31d27fc65575b35682f54",
         "print-ready.zip": "aa4641eeb65413233bd9a1fa6ddad7429cc0bda430151ecf18ea412ff6d8dad3",
@@ -1030,8 +1030,8 @@
     "hus-on-simony-modern": {
       "book": "jan-hus/hus-on-simony",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "hus-on-simony-modern.pdf": "8491f1a90852865a7024f683eec2302e53562ba992fc474e4b64a3d91d5a358b",
         "hus-on-simony-modern.epub": "9d964ec2ca507e4cecffe4d2f8a31a4993d9691a7ec47dad3cfe38deccc37c9b",
@@ -1045,8 +1045,8 @@
     "the-seventh-day-sabbath": {
       "book": "john-bunyan/the-seventh-day-sabbath",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-seventh-day-sabbath.pdf": "e9a82499abddfab9687ebdc7692bdf3a23e0f93bc7ab4801564a4df8daf9b5f0",
         "the-seventh-day-sabbath.epub": "73a5515bbe3b60c20f4fac9a8cc58d1104c5c230ed7416b449b2a0824ba61733",
@@ -1061,8 +1061,8 @@
     "the-seventh-day-sabbath-modern": {
       "book": "john-bunyan/the-seventh-day-sabbath",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-seventh-day-sabbath-modern.pdf": "5a4c60589de975dd4453872e5313d8575e2f0d974601054acf5bcbc5cd6cc336",
         "the-seventh-day-sabbath-modern.epub": "8e51cd0935ca676ec7f30550193bc8e1335d4cbb9f78a0aebddcd1bbd896b3c7",
@@ -1076,8 +1076,8 @@
     "a-day-of-sacred-rest": {
       "book": "john-owen/a-day-of-sacred-rest",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "a-day-of-sacred-rest.pdf": "4ce12984441cb4f995cb68ecf06b271ddb984daaaa1d0e65c978e2682824ab33",
         "a-day-of-sacred-rest.epub": "99904e480a2b3e5a2845c7ad2e98032e4aefde6886de00ccbe5af82f916d952e",
@@ -1092,8 +1092,8 @@
     "a-day-of-sacred-rest-modern": {
       "book": "john-owen/a-day-of-sacred-rest",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "a-day-of-sacred-rest-modern.pdf": "22a9f1e9d300a80843c395f3b9669d7466ca1f3d831e0880a7c8eb72d55b84af",
         "a-day-of-sacred-rest-modern.epub": "a2aa77a713843fbfdde5aa9bb51bba55b361f35fa681ea28050d77c0c639ffae",
@@ -1107,8 +1107,8 @@
     "wyclif-on-simony-modern": {
       "book": "john-wyclif/wyclif-on-simony",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "wyclif-on-simony-modern.pdf": "38edc690c4a3ed72ae836ed85ef6b948007f0700a305437dab1ad47ac82717b7",
         "wyclif-on-simony-modern.epub": "60e69218c5fe6a1c552917a74ed478e7e8ddd01aea15a11d7b60f09b6adb6dec",
@@ -1122,8 +1122,8 @@
     "lex-rex": {
       "book": "samuel-rutherford/lex-rex",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "lex-rex.pdf": "3d253c9a569c24c99623dbf87754bd3fe2eaf63c303172e862aa72316f943531",
         "lex-rex.epub": "b9f605d30a1d9c9ddfd6093f27de8f81a9352455be0467fc88f1dbf373431d84",
@@ -1138,8 +1138,8 @@
     "lex-rex-modern": {
       "book": "samuel-rutherford/lex-rex",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "lex-rex-modern.pdf": "7b284e6cc3a1813e66dedfa8da8426078bc05f20c2b0f1d996f43e7be8044244",
         "lex-rex-modern.epub": "8db5aa22210f65ea4c0435a4e32a003ee079956fd829ff5a501e17a7547037c5",
@@ -1153,8 +1153,8 @@
     "the-young-mans-guide": {
       "book": "thomas-gouge/the-young-mans-guide",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-young-mans-guide.pdf": "1e6bfd2f0f4566afbf52e0fcb990b6fbacaf895062445e37d620c8d0ebbb9701",
         "the-young-mans-guide.epub": "4e7eb73b461f91c9c8125b69bca1175470f5a7a782e89fae804ff0dad75febe3",
@@ -1169,8 +1169,8 @@
     "the-young-mans-guide-modern": {
       "book": "thomas-gouge/the-young-mans-guide",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-young-mans-guide-modern.pdf": "8cf930b2c839e7de11dc03480578d9e62cbb8b87e00eed1149fc8dc24a76d8c7",
         "the-young-mans-guide-modern.epub": "58fc3e6a67e30f6541a768d8c96c6676bd9243a910bffe3ef815b671abe3c5c7",
@@ -1184,8 +1184,8 @@
     "theses-sabbaticae": {
       "book": "thomas-shepard/theses-sabbaticae",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "theses-sabbaticae.pdf": "112e045f7e37826efb012673c9214794ec8b703edb9c8884fd9ab08ea81dc30b",
         "theses-sabbaticae.epub": "8ff22365d1835e302f4ea651b2f643be9f4bf874b19cb0a75a8a30be1a2083d6",
@@ -1200,8 +1200,8 @@
     "theses-sabbaticae-modern": {
       "book": "thomas-shepard/theses-sabbaticae",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "theses-sabbaticae-modern.pdf": "33b6e7bcbae870d0f578fc0e1ead916733403762cf85f03194974d84d1148268",
         "theses-sabbaticae-modern.epub": "8e3a76767a3516a6156fe7017b77b2509352b1267f738cb7207323f1563bd12e",
@@ -1215,8 +1215,8 @@
     "the-sabbaths-sanctification": {
       "book": "william-gouge/the-sabbaths-sanctification",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-sabbaths-sanctification.pdf": "a1ce3ebf965263a2001d7684c917823fd4ccf27c5277b8bdc656cfc1dc1bae97",
         "the-sabbaths-sanctification.epub": "a9dc036c4066e8ebb9280afb3d18948688061f3d643c430e7c02aa1b35a558ad",
@@ -1231,8 +1231,8 @@
     "the-sabbaths-sanctification-modern": {
       "book": "william-gouge/the-sabbaths-sanctification",
       "version": "v1",
-      "release": "2026.12.26",
-      "synced": "2026-12-29",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
       "files": {
         "the-sabbaths-sanctification-modern.pdf": "f43cd0072fde9a1f8609de272f634162564954df7a2d351da5209c403dcf140d",
         "the-sabbaths-sanctification-modern.epub": "e2ddbcdac7b68704b605b6f40a22841d93fbaf796f651758668bb777571499f0",
@@ -1242,7 +1242,192 @@
         "back-cover.jpg": "14058acd66edfaaa1196ab8d7cecbb4c4afd7d1a11c6d8eced3128b36e458b67",
         "spine.jpg": "1c28b198ad87bd8fee0efe457957db98b088b7a63402772be534bd1b9c89c406"
       }
+    },
+    "the-apostolic-fathers": {
+      "book": "apostolic-fathers/the-apostolic-fathers",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "the-apostolic-fathers.pdf": "497d019602a1a0a2da1ec55095c6ba479aa2ba30c79b79d1155217c6d0fe696a",
+        "the-apostolic-fathers.epub": "c0f7ac488e57058a673b57d000ac9429585068205fe6e50dfe3abb37dd938333",
+        "print-ready.zip": "35e2047cfb3968661b50a904162abc6f14d5d76dff132883b5892c0e7dd65d9f",
+        "the-apostolic-fathers.html": "46b8edb0fa2ef6d2feda9f9bc630b3b3fe788212058798ba27b9cd75f6742754",
+        "the-apostolic-fathers-whats-new.html": "188bf79f4c0e37d3fc062ccc3170c88d1e17bc3a8e4c21da83a017a18ef8ed17",
+        "cover.jpg": "9e4dd974189f72243e47e1f7ec7f562d2a8da7bb3cd0deeb118b91757082a9f5",
+        "back-cover.jpg": "16fad54e680f33bffe8f6cedaa02f3711c32f3b438790582813d08c4dabc57af",
+        "spine.jpg": "21e09a283d51607516f4c86ded6df4dac8af2908992cabe112afc64850ca8da8"
+      }
+    },
+    "the-apostolic-fathers-modern": {
+      "book": "apostolic-fathers/the-apostolic-fathers",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "the-apostolic-fathers-modern.pdf": "ae1cbdb247104181b44ac2a6b9d80ef14bcf9fe6a027b7c0e84bf17b12c4f000",
+        "the-apostolic-fathers-modern.epub": "804cf0f8b4dd111a4d00df8b4ec720d1ac3f9158f71cbcdd06395283f872229d",
+        "print-ready.zip": "8d3d8c4883c509d8bedfd3f3a8bcf4672f78f328d475cbe21518f96ebbf111e0",
+        "the-apostolic-fathers-modern.html": "e0c3108d9e4844b05fab774cb20da7bb9f47522aa08d85e1116d3414114b6582",
+        "cover.jpg": "4e62bea34ce7ce873478ff47af2399f3570ed3434f52e0f33d96446dc7b37974",
+        "back-cover.jpg": "516cb5f701fb9862779d459a209958f74e30d687a8c48d0eb52ddc84c98a5a9c",
+        "spine.jpg": "0326803aacfe92f403ea54ac1a6d65bb40d08d930a128dc85d7c46668384b3f4"
+      }
+    },
+    "on-the-incarnation": {
+      "book": "athanasius/on-the-incarnation",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "on-the-incarnation.pdf": "8bc1b0ed6bb68bd4e649b1e0bcf9afe8a669224afda01add986b1547443aa36b",
+        "on-the-incarnation.epub": "7c0dbd45c93dc9796b06eef03c33016adcdf83980788e7c88c31f0bc6e92683a",
+        "print-ready.zip": "2f521ed3ed1aea4604b3ebb8d65168b98e69b1be77adff8bbba85ac827b43e32",
+        "on-the-incarnation.html": "ca2336a546a5a6e1017553f6ebc744ec19d2734e644588500270bfe74a16ec40",
+        "on-the-incarnation-whats-new.html": "c7758d1768e7122f213005133ef31b07c4a339df4128f1dd92da6b646fa61551",
+        "cover.jpg": "36e1a0d8a20470379fc1017fc44d339a84ac9e03fd034e70e0f0a18155d35ded",
+        "back-cover.jpg": "4912757e1262a100049c90595760b396165e2628e1dd2e56567f229d50abf776",
+        "spine.jpg": "937298cb54fbb676584e3251275c0a4760f711468b95f7d15a6454eb0e59726f"
+      }
+    },
+    "on-the-incarnation-modern": {
+      "book": "athanasius/on-the-incarnation",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "on-the-incarnation-modern.pdf": "a0fe34acc07d2152bb60770bbd403c8f651e9e8fbbc67ab4611c4201410d7ee6",
+        "on-the-incarnation-modern.epub": "1ba54ed994ab2970a8133ef6a0b9ce4c75c918263f84f2ee5bcc0d7c83530973",
+        "print-ready.zip": "ad36d7c74b1624850e4c8da3dc23f5a67ab48bdbe36c23a9edaa46ce52eb1fa9",
+        "on-the-incarnation-modern.html": "e9af6dd504c59a863a9b0e379de84b850308a80b9b07831b8bcd2e22fe386ecf",
+        "cover.jpg": "f8ffa469dca7926fed009b5d328594990fb8f1a0fdfc8cff56fb1a04bd79d889",
+        "back-cover.jpg": "94a41ee176d62f4bb78e8d103fb99f275181ca3c845f53324043142692b78428",
+        "spine.jpg": "86d2cfe14e78cb48cdf8197984029fe896b8f8b637e10c64418acb9f6c0e613e"
+      }
+    },
+    "homilies-on-first-john-modern": {
+      "book": "augustine/homilies-on-first-john",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "homilies-on-first-john-modern.pdf": "c8feffe482b40d57cd31b4d1db5e063e4d642be92587ddc8b429d30a49e1baa3",
+        "homilies-on-first-john-modern.epub": "3ce26fb083d53d2596d4ab7f10c8777df56266133a35e2fd521063079af10bbd",
+        "print-ready.zip": "77de6e81054491ad0186813c98401422fe664c40c29bc3f525766f4b0f66c7d8",
+        "homilies-on-first-john-modern.html": "36f80d683cf4849275b8a2741445c521945f015163595ae782ff7278188248cd",
+        "cover.jpg": "d46ccf7de71e621380a8f0e6fc321986e22fc7a67c6273e6c5a0dc96a1b89cc3",
+        "back-cover.jpg": "a25d01aa2807c1d605a0b7c28999422bee60a0089b7d58f1a1171677365ccb48",
+        "spine.jpg": "be81ca377d935d141c55ace2415036ad089b31c7ab188bb449150f86b788b27a"
+      }
+    },
+    "homilies-on-the-songs-of-ascents-modern": {
+      "book": "augustine/homilies-on-the-songs-of-ascents",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "homilies-on-the-songs-of-ascents-modern.pdf": "513c46105c5f31a0cb9e351d10f150b2fc87a3991ba131e21623b2aed33749bf",
+        "homilies-on-the-songs-of-ascents-modern.epub": "c4c7ae54b130ef2da8644dfe7e6eb890923685eb3df2a3e617edad411b2e2df4",
+        "print-ready.zip": "b1292287d037511b00130787e5cda13449ec63c9d89b703593704fdec1ad6873",
+        "homilies-on-the-songs-of-ascents-modern.html": "8efd7018416f004e4c6f57cce1a3d328683863d524de48ec675cf34567608f19",
+        "cover.jpg": "2da105a84fb327ed37ef82423ae81e285998aee7e81e76724d9b85b10dbcd8b5",
+        "back-cover.jpg": "c647bb4998c82f3cc7eeaf52ab03b57b6766b57e6a7b6d3883d8a4b313f89521",
+        "spine.jpg": "672a417878668312b94a09a710dd22ff25640a7ffaf9f54bd2f9bc9194bab65c"
+      }
+    },
+    "on-simony": {
+      "book": "gregory-the-great/on-simony",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "on-simony.pdf": "f925f68d8c31d688cee8ef782ecbc682cb48b026443927c5153ae50f5e3967af",
+        "on-simony.epub": "2e1d02512689076ba67fc49b15d92320e89e8213c1f36919a0e40bf4298d5d4d",
+        "print-ready.zip": "2931db68449930ae365b0864db2a2bdc1f94bb84194761e8877a47747f5c6895",
+        "on-simony.html": "23833754a59591f5aece7fb588fd68d3d0bbb71d03597008ffc9e9eae2baf5c7",
+        "on-simony-whats-new.html": "a00d56e62a0836ef083637af16ec79fdb8e33f40a636b392bf2adb45f5ae358a",
+        "cover.jpg": "f0c8f9c06178a3acc90b1fa3e1eb6ee336353c246beb4887a40f51b4a03fff8a",
+        "back-cover.jpg": "c7e7b6d5ac35f0cbdedf7879d6f0497b01afae1e2779c9fbaf5f070f9e0a0932",
+        "spine.jpg": "70976d8ad57dbee8788b36a885ba17c66217560ad96935ee6dd2cfc62206ef9f"
+      }
+    },
+    "on-simony-modern": {
+      "book": "gregory-the-great/on-simony",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "on-simony-modern.pdf": "4337a9adec65bc51371cc0ffc1a20585e579ee6e8c3ea891dbe0fbe9acf82b4b",
+        "on-simony-modern.epub": "1404ba0c4d3062104905db9a9d0f793ab64dee8a4c72a05e9b3f904f0c47fc14",
+        "print-ready.zip": "3db4582783ba4e922ef0f454ff1668b2aa9e6b613697ef1bd9d507490a242a70",
+        "on-simony-modern.html": "d2862f37984ce88a553010d6dcb7f8b21b8c6c9769efa1c35a1c32327af7b4bf",
+        "cover.jpg": "01f297e98d37bb5ec782c7b2d134b0b850457e666a1dc86cf3642ce39a3041b7",
+        "back-cover.jpg": "77c65a87b85ec4bce0cd2bba2b02891c7bbf44deafbbdd569e6c7722d71e8b80",
+        "spine.jpg": "0af2a2033bd32e3d98aea195d0f88402820bc39de27c824daf9c7ceab682fb78"
+      }
+    },
+    "the-pastoral-rule": {
+      "book": "gregory-the-great/the-pastoral-rule",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "the-pastoral-rule.pdf": "387ff5bf384f3c7216b95c527cf1967fbe89bd872e0b80c9f5b485c4980969e0",
+        "the-pastoral-rule.epub": "37ebef9ad1fb848ada8d74acb2bb682857076d0c0ae2edbfddf3e19f23e200b0",
+        "print-ready.zip": "8c326c63bb6ad5989eec6ad6b536ad63af9f7fa6a75a6f3a0a261d43a5c8f7ca",
+        "the-pastoral-rule.html": "f7066a631c84d160467189fd72ade317c9cb0732322f4c13259fb185a346c349",
+        "the-pastoral-rule-whats-new.html": "c1b35f1d36ec66b6541fb39416080f369f0b6c64b48ab40c0900bfe76702d2e2",
+        "cover.jpg": "5177a98a83577b8482e48d3349b98271c38f1d38edd026d9338e7872ccc76fd0",
+        "back-cover.jpg": "c36a4e8997b7e71c8009a4dd35e08ef84d262f35415314759b5cbec01a8991bb",
+        "spine.jpg": "62825ea3871871a859b5388aad1e5a34d75c397d592f4de4155df49f010bb979"
+      }
+    },
+    "the-pastoral-rule-modern": {
+      "book": "gregory-the-great/the-pastoral-rule",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "the-pastoral-rule-modern.pdf": "f435e7de4144348743ed8fe365cbb1f09e21da8af0ad2a535648fd9963eb10b2",
+        "the-pastoral-rule-modern.epub": "c866ef2ff3bd86b270dccb20990ddb7123fe6fbc21fccef9bdb08b74fcf9d952",
+        "print-ready.zip": "fd11aefc424dc371dae0c6baa41246d6f479a54b274c852e5fe85f021f125692",
+        "the-pastoral-rule-modern.html": "7dc993e972686bc34d29b66b5ef6c4ec6905316aac190953f6ba3efe36f93ec2",
+        "cover.jpg": "c4939e20f18bafb84c68988212a294c7b4155ee4ec7fb5152859c1ff3f8b549c",
+        "back-cover.jpg": "3fc695d3a1fe8d1e2860253236e246117936a4efd17dd324f26a865fde661f4b",
+        "spine.jpg": "1b9fb05b22dec069115286f3f88b2805e43a03cf538c4e73fe7ba23e22bef276"
+      }
+    },
+    "communion-with-god": {
+      "book": "john-owen/communion-with-god",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "communion-with-god.pdf": "41d61093f9c50bff0052c7fd9ce9d25e2b6ad3bebe9defa2f0efde40db8438c5",
+        "communion-with-god.epub": "d0e761fc21a8eeed520366f549f83b1946936560c9b8ba4b6bb2a8f94801fa77",
+        "print-ready.zip": "00fb9e822ed2739bfcfd63ed094b6fd096559227d2ba89dc053781d151b44833",
+        "communion-with-god.html": "18867ee7bc15678f1dc56fd4490b6dee56a4cc32b9fa2dc724726a0189264b24",
+        "communion-with-god-whats-new.html": "d6589418cb25c1898ad56e981caa425e6f5657f17e46d8bc26c1546760000750",
+        "cover.jpg": "0a030af72452aedfbe99d62dfd619064687786ab8f388a3589df36da1a6f67a3",
+        "back-cover.jpg": "64d7b9da47c273b93926cb3fae6b6f39579dba0ea1f93c7f8276c058ca6f05f8",
+        "spine.jpg": "72afae364b29d059e231bd84a354480fe76d06dcf1e42afaba477bd4c5898af5"
+      }
+    },
+    "communion-with-god-modern": {
+      "book": "john-owen/communion-with-god",
+      "version": "v1",
+      "release": "2026.12.29",
+      "synced": "2026-12-31",
+      "files": {
+        "communion-with-god-modern.pdf": "08691987560382b38f0dd1e33c27be8b49fc9565bfe59b0beec45d479fdb25d6",
+        "communion-with-god-modern.epub": "9fc74cc6199071111cbb7150b9070719c127b95e1823c98c1b2068dda499afec",
+        "print-ready.zip": "bdeaec2b17dcdbc88c4a77b8f69565252c107ae430ea4d5fba9ae8c1db919f94",
+        "communion-with-god-modern.html": "1207af7f553ce704ab82454001eace8b3f8b1ca0f9771ec6796c1e78697d5401",
+        "cover.jpg": "39d880ab7654fd913e90f29b71a9b60ed8efd64b573a11e059495163fc493a0c",
+        "back-cover.jpg": "a9c851f59c1e8140eca17a148c1489d616a8a42df809d977afbb4207315e9190",
+        "spine.jpg": "762a5c977dfa95c84c193ad535c2eeb14b69a91779085a3c248d1eec54d6f508"
+      }
     }
   },
-  "release": "2026.12.26"
+  "release": "2026.12.29"
 }

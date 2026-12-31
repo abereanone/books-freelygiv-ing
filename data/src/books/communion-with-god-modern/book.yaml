@@ -1,0 +1,45 @@
+- title: Communion with God (Modern English)
+  sortTitle: Communion with God (Modern English)
+  credits:
+    - person: john-owen
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1657
+  addedDate: 2026-12-31
+  pages: 446
+  tags:
+    - modernized
+  description: |-
+    Owen on 1 John 1:3, “Truly our fellowship is with the Father, and with his Son Jesus Christ”: how believers hold communion with each person of the Trinity distinctly, with the Father in love, with the Son in grace, and with the Holy Spirit in consolation. Much of it opens the Song of Songs as the love between Christ and his church.
+
+    The 1657 Oxford first printing.
+  license: CC0
+  path: /static/books/communion-with-god-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: communion-with-god
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/communion-with-god-modern/communion-with-god-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/communion-with-god-modern/communion-with-god-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/communion-with-god-modern/communion-with-god-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/communion-with-god-modern/print-ready.zip

@@ -1,0 +1,43 @@
+- title: Homilies on the Songs of Ascents (Modern English)
+  sortTitle: Homilies on the Songs of Ascents (Modern English)
+  hidden: true
+  credits:
+    - person: augustine
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 407
+  addedDate: 2026-12-31
+  pages: 296
+  tags:
+    - modernized
+  description: "Fifteen sermons on Psalms 120 to 134, the songs that pilgrims sang, preached to ordinary people in North Africa and newly translated from Augustine's Latin. For him they are the songs of everyone on the way home to God: we go up, he says, not with our feet but by loving."
+  license: CC0
+  path: /static/books/homilies-on-the-songs-of-ascents-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: homilies-on-the-songs-of-ascents
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/homilies-on-the-songs-of-ascents-modern/homilies-on-the-songs-of-ascents-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/homilies-on-the-songs-of-ascents-modern/homilies-on-the-songs-of-ascents-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/homilies-on-the-songs-of-ascents-modern/homilies-on-the-songs-of-ascents-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/homilies-on-the-songs-of-ascents-modern/print-ready.zip

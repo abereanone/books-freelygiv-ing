@@ -1,0 +1,48 @@
+- title: Against the Heathen and On the Incarnation
+  sortTitle: Against the Heathen and On the Incarnation
+  hidden: true
+  credits:
+    - name: Athanasius
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1892
+  addedDate: 2026-12-31
+  pages: 192
+  tags:
+    - classic
+  description: "Athanasius's two early books in the English of Archibald Robertson as printed in 1892, with his introductions and notes: Against the Heathen, on idols, the soul and the God whom creation shows, and On the Incarnation of the Word, on why God the Word became man, died on the cross and rose."
+  license: CC0
+  path: /static/books/on-the-incarnation
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: on-the-incarnation
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/on-the-incarnation/on-the-incarnation.html
+    - type: whatsNew
+      label: What's New?
+      sources:
+        - name: Compare
+          url: /static/books/on-the-incarnation/on-the-incarnation-whats-new.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/on-the-incarnation/on-the-incarnation.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/on-the-incarnation/on-the-incarnation.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/on-the-incarnation/print-ready.zip

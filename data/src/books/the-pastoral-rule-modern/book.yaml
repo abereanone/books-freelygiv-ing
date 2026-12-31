@@ -1,0 +1,43 @@
+- title: The Pastoral Rule (Modern English)
+  sortTitle: Pastoral Rule (Modern English)
+  hidden: true
+  credits:
+    - name: Gregory the Great
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1895
+  addedDate: 2026-12-31
+  pages: 231
+  tags:
+    - modernized
+  description: "Gregory the Great's book on the care of souls, written about 591 and read by pastors ever since, in plain modern English: who should come to the office of a pastor, how he should live, how he should teach and admonish people of every kind, the joyful and the sad, the proud and the fainthearted, and how he should keep humble. James Barmby's translation of 1895, modernized and corrected from the Latin."
+  license: CC0
+  path: /static/books/the-pastoral-rule-modern
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: the-pastoral-rule
+  version: modern
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/the-pastoral-rule-modern/the-pastoral-rule-modern.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-pastoral-rule-modern/the-pastoral-rule-modern.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-pastoral-rule-modern/the-pastoral-rule-modern.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/the-pastoral-rule-modern/print-ready.zip

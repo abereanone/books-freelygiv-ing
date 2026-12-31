@@ -1,0 +1,50 @@
+- title: Communion with God
+  sortTitle: Communion with God
+  credits:
+    - person: john-owen
+      role: author
+    - person: courtney-hicks
+      prepared: true
+  year: 1657
+  addedDate: 2026-12-31
+  pages: 428
+  tags:
+    - classic
+  description: |-
+    Owen on 1 John 1:3, “Truly our fellowship is with the Father, and with his Son Jesus Christ”: how believers hold communion with each person of the Trinity distinctly, with the Father in love, with the Son in grace, and with the Holy Spirit in consolation. Much of it opens the Song of Songs as the love between Christ and his church.
+
+    The 1657 Oxford first printing.
+  license: CC0
+  path: /static/books/communion-with-god
+  cover: cover.jpg
+  backCover: back-cover.jpg
+  spine: spine.jpg
+  set: communion-with-god
+  version: classic
+  audio: not-ready
+  mediaTypes:
+    - type: htmlBook
+      label: Read Online
+      sources:
+        - name: Read
+          url: /static/books/communion-with-god/communion-with-god.html
+    - type: whatsNew
+      label: What's New?
+      sources:
+        - name: Compare
+          url: /static/books/communion-with-god/communion-with-god-whats-new.html
+    - type: eBook
+      label: eBook
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/communion-with-god/communion-with-god.epub
+    - type: pdfBook
+      label: PDF
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/communion-with-god/communion-with-god.pdf
+    - type: printReady
+      label: Print Ready
+      sources:
+        - name: Download
+          url: https://files.books.freelygiv.ing/communion-with-god/print-ready.zip
