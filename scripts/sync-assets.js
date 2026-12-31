@@ -14,6 +14,7 @@ import {
 import { join, extname, dirname } from "path";
 import { fileURLToPath } from "url";
 import { parse } from "yaml";
+import sharp from "sharp"; // comes with astro
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_SRC = join(__dirname, "../data/src");
@@ -67,6 +68,31 @@ function withBackLink(html) {
   const i = html.toLowerCase().lastIndexOf("</body>");
   if (i === -1) return html + BACK_LINK; // no </body> to hook onto; append and let the parser cope
   return html.slice(0, i) + BACK_LINK + html.slice(i);
+}
+
+/**
+ * Small copies of the covers for the book cards (Library, People, Recently Added), which show
+ * them 80 px tall (150 px in the list style). 300 px tall keeps them sharp on phone screens.
+ * The list with their sizes goes to cover-thumbs.json; coverThumb() in src/lib/data.js reads it.
+ */
+const THUMB_HEIGHT = 300;
+const coverThumbs = {};
+
+function coverFile(bookDir) {
+  try {
+    return parse(readFileSync(join(bookDir, "book.yaml"), "utf8"))?.[0]?.cover;
+  } catch {
+    return undefined;
+  }
+}
+
+async function makeThumb(src, dest, key) {
+  if (!existsSync(dest) || statSync(dest).mtimeMs < statSync(src).mtimeMs) {
+    mkdirSync(dirname(dest), { recursive: true });
+    await sharp(src).resize({ height: THUMB_HEIGHT, withoutEnlargement: true }).webp({ quality: 80 }).toFile(dest);
+  }
+  const { width, height } = await sharp(dest).metadata();
+  coverThumbs[key] = { width, height };
 }
 
 /**
@@ -156,7 +182,13 @@ if (existsSync(BOOKS_SRC)) {
       }
       copied++;
     }
+
+    const cover = coverFile(bookDir);
+    if (cover && existsSync(join(contentDir, cover))) {
+      await makeThumb(join(contentDir, cover), join(destDir, "cover-thumb.webp"), bookSlug);
+    }
   }
+  writeFileSync(join(PUBLIC, "static", "books", "cover-thumbs.json"), JSON.stringify(coverThumbs));
 }
 
 console.log(`[sync-assets] synced ${copied} items from books-data → public/`);

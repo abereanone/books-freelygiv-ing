@@ -37,6 +37,7 @@ const moreBook = pick((x) => x.book === q.book, 4, skip);
   canonical={pageUrl}
   ogImageAlt={`${q.text} (${q.authorName})`}
 >
+  <h1 class="visually-hidden">{short}</h1>
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb small">
       <li class="breadcrumb-item"><a href="/quotes/">Quote Cards</a></li>

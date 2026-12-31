@@ -1,5 +1,5 @@
 ---
-import { bookAuthorSlug, bookSlugFromPath, personName, LANGUAGES } from '../lib/data.js';
+import { bookAuthorSlug, bookSlugFromPath, coverThumb, personName, LANGUAGES } from '../lib/data.js';
 
 interface Props {
   book: any;
@@ -15,6 +15,7 @@ const gridAuthors = firstAuthorOnly ? (book.authors || []).slice(0, 1) : (book.a
 const authorSlug = bookAuthorSlug(book);
 const bookSlug   = bookSlugFromPath(book.path);
 const href       = `/books/${authorSlug}/${bookSlug}/`;
+const thumb      = coverThumb(book);
 const tags       = (book.tags || []).join(',');
 const types      = (book.mediaTypes || []).map((m: any) => m.type).join(',');
 const lang       = book.lang ?? 'en';
@@ -33,7 +34,10 @@ const addedDateTooltip = showAddedDateTooltip && addedDate
   <div class="book-grid-item card card-hover position-relative" data-tags={tags} data-types={types} data-lang={lang} title={addedDateTooltip}>
     <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem;">
       <img
-        src={`${book.path}/${book.cover}`}
+        src={thumb.src}
+        width={thumb.width}
+        height={thumb.height}
+        loading="lazy"
         class="rounded flex-shrink-0"
         style="max-height:80px;width:auto;"
         alt={`${book.title} cover`}
@@ -64,9 +68,12 @@ const addedDateTooltip = showAddedDateTooltip && addedDate
     <div class="row g-0">
       <div class="col-auto">
         <img
-          src={`${book.path}/${book.cover}`}
+          src={thumb.src}
+          width={thumb.width}
+          height={thumb.height}
+          loading="lazy"
           class="rounded me-3"
-          style={compact ? "max-height: 80px" : "max-height: 150px"}
+          style={compact ? "max-height: 80px; width: auto" : "max-height: 150px; width: auto"}
           alt={`${book.title} cover`}
         />
       </div>

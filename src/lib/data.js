@@ -242,6 +242,17 @@ function withVideo(book) {
   });
 }
 
+let coverThumbs;
+/** The small cover for a book card ({ src, width, height }), made by scripts/sync-assets.js; the full cover if there is none. */
+export function coverThumb(book) {
+  if (!coverThumbs) {
+    const f = join(process.cwd(), "public/static/books/cover-thumbs.json");
+    coverThumbs = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
+  }
+  const size = coverThumbs[bookSlugFromPath(book.path)];
+  return size ? { src: `${book.path}/cover-thumb.webp`, ...size } : { src: `${book.path}/${book.cover}` };
+}
+
 export function getBooks() {
   const peopleBySlug = personBySlug(readPeople());
 

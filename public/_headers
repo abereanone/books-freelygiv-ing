@@ -17,3 +17,12 @@
 # gets a new name: safe to keep for a year.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Bootstrap and Normalize are outside libraries, changed only by an upgrade: a month. After an
+# upgrade, add ?v=<version> to their links in Base.astro. The site's own css/js stays uncached.
+/css/bootstrap.min.css
+  Cache-Control: public, max-age=2592000
+/css/normalize.min.css
+  Cache-Control: public, max-age=2592000
+/js/bootstrap.bundle.min.js
+  Cache-Control: public, max-age=2592000
