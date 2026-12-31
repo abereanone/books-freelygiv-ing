@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 46790.88,
+ "duration": 46810.86,
  "chapters": [
   {
    "n": 1,
@@ -1067,9 +1067,9 @@
    "n": 133,
    "title": "Psalm 119",
    "file": "psa-119.mp3",
-   "duration": 1040.72,
-   "bytes": 8326310,
-   "hash": "fbc1a37ee2"
+   "duration": 1060.7,
+   "bytes": 8486180,
+   "hash": "cbdfbc5aab"
   },
   {
    "n": 134,
