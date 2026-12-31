@@ -317,7 +317,8 @@ def from_bsb(only: list | None = None) -> list:
                 from .speech import HEBREW_LETTERS
                 for i, name in enumerate(HEBREW_LETTERS):
                     blocks.append({"kind": "h", "text": HEBREW_LETTERS[name] + "."})
-                    blocks.append({"kind": "p", "text": " ".join(v["text"] for v in ch[i * 8:i * 8 + 8])})
+                    blocks.append({"kind": "p", "text": " ".join(v["text"] for v in ch[i * 8:i * 8 + 8]),
+                                   "gap": 1.6})   # 0.6 before the next letter was too short (Michael 2026-12-30)
                 text = None
             chapters.append({
                 "title": title,

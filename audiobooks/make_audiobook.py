@@ -111,6 +111,8 @@ def segments_for(book: dict, chapters: set, prepared: dict | None = None, cast_c
             for pi, piece in enumerate(pieces):
                 segs.append({"id": f"{ci + 1}.{bi + 1}.{pi + 1}", "chapter": ci, "kind": b["kind"],
                              "text": piece, "cont": pi < len(pieces) - 1})
+            if b.get("gap"):
+                segs[-1]["gap"] = b["gap"]
         speech.LEXICON = base_lex
     return segs
 

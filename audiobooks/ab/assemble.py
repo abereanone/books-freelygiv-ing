@@ -76,6 +76,23 @@ def tidy(a: np.ndarray) -> np.ndarray:
     return a
 
 
+def drop_end_click(a: np.ndarray) -> np.ndarray:
+    """v3 sometimes leaves a click in the last few hundredths of a second, after the silence that follows the words
+    ("Psalm 119", "Daleth"; Michael 2026-12-30). Cut it, keeping the silence. Speech that runs to the end is untouched."""
+    w = int(0.01 * RATE)
+    n = len(a) // w
+    if n < 30:
+        return a
+    tail = a[len(a) - n * w:]
+    quiet = np.sqrt(np.mean(tail.reshape(-1, w) ** 2, axis=1)) < 10 ** (-65 / 20)
+    k = 0
+    while k <= 8 and not quiet[n - 1 - k]:
+        k += 1
+    if not 0 < k <= 8 or not quiet[n - k - 20:n - k].all():      # at most 80 ms, after at least 0.2 s of silence
+        return a
+    return a[:len(a) - (k + 2) * w]                              # and the 20 ms in which it builds up
+
+
 FADE_END = 0.08   # seconds
 
 
@@ -97,13 +114,15 @@ def chapter_wav(segs: list, out: Path) -> list:
         a = read_wav(Path(s["wav"]))
         if cast:                                     # a dramatized chapter: every segment levelled alike
             a = tidy(a)
-        a = fade_end(a)
+        a = fade_end(drop_end_click(a))
         timeline.append((round(t, 3), round(t + len(a) / RATE, 3), s["id"]))
         parts.append(a)
         t += len(a) / RATE
         gap = PAUSE["end"] if i == len(segs) - 1 else PAUSE[s["kind"]] if not s.get("cont") else 0.25
         if s.get("cast") and s.get("cont") and i + 1 < len(segs):
             gap = CAST_GAP["same" if segs[i + 1].get("voice") == s.get("voice") else "turn"]
+        if s.get("gap") and i < len(segs) - 1:      # a pause of its own (Psalm 119, before each Hebrew letter)
+            gap = s["gap"]
         parts.append(np.zeros(int(gap * RATE), dtype=np.float32))
         t += gap
     write_wav(out, np.concatenate(parts) if parts else np.zeros(RATE, dtype=np.float32))
