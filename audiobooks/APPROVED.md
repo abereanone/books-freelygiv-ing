@@ -212,3 +212,8 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 10: 2027-01-01, Josh
 - 13: 2027-01-01, Josh
 - 14: 2027-01-01, Josh
+
+## James (BSB)
+- 1: 2027-01-01, Josh
+- 2: 2027-01-01, Josh
+- 4: 2027-01-01, Josh
