@@ -5,7 +5,7 @@
  "lang": "en",
  "source": "bsb",
  "engine": "elevenlabs|eleven_v3|ZdXJeo3TwcwO3wHMBwGV|{\"similarity_boost\": 0.75, \"speed\": 1.0, \"stability\": 0.0}",
- "duration": 46810.86,
+ "duration": 46810.7,
  "chapters": [
   {
    "n": 1,
@@ -2163,9 +2163,9 @@
    "n": 270,
    "title": "Zechariah 1",
    "file": "zec-001.mp3",
-   "duration": 216.77,
-   "bytes": 1734885,
-   "hash": "ac00ce0484"
+   "duration": 217.03,
+   "bytes": 1736975,
+   "hash": "af8b0abce4"
   },
   {
    "n": 271,
@@ -2195,9 +2195,9 @@
    "n": 274,
    "title": "Zechariah 5",
    "file": "zec-005.mp3",
-   "duration": 115.44,
-   "bytes": 924253,
-   "hash": "6264087f80"
+   "duration": 115.86,
+   "bytes": 927597,
+   "hash": "443036450c"
   },
   {
    "n": 275,
@@ -2211,17 +2211,17 @@
    "n": 276,
    "title": "Zechariah 7",
    "file": "zec-007.mp3",
-   "duration": 123.24,
-   "bytes": 986529,
-   "hash": "c02470c432"
+   "duration": 123.09,
+   "bytes": 985484,
+   "hash": "0da6598e2f"
   },
   {
    "n": 277,
    "title": "Zechariah 8",
    "file": "zec-008.mp3",
-   "duration": 243.98,
-   "bytes": 1952433,
-   "hash": "be327a6984"
+   "duration": 243.12,
+   "bytes": 1945537,
+   "hash": "f8a546f4e3"
   },
   {
    "n": 278,
@@ -2243,17 +2243,17 @@
    "n": 280,
    "title": "Zechariah 11",
    "file": "zec-011.mp3",
-   "duration": 196.72,
-   "bytes": 1574391,
-   "hash": "71b8902b9a"
+   "duration": 197.08,
+   "bytes": 1577317,
+   "hash": "793b8437af"
   },
   {
    "n": 281,
    "title": "Zechariah 12",
    "file": "zec-012.mp3",
-   "duration": 159.5,
-   "bytes": 1276595,
-   "hash": "b6c470c756"
+   "duration": 159.31,
+   "bytes": 1275132,
+   "hash": "c276086acf"
   },
   {
    "n": 282,
