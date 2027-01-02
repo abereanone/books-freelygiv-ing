@@ -14,10 +14,10 @@ function chapters() {
   if (byChapter) return byChapter;
   byChapter = new Map();
   const verses = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'bible', 'bible-tooltips-verses.json'), 'utf-8')).verses;
-  for (const [k, t] of Object.entries(verses) as [string, string][]) {
+  for (const [k, t] of Object.entries(verses) as [string, string | { text: string }][]) {
     const [ch, v] = k.split(':');
     if (!byChapter.has(ch)) byChapter.set(ch, []);
-    byChapter.get(ch)!.push([+v, t]);
+    byChapter.get(ch)!.push([+v, typeof t === 'string' ? t : t.text]);   // a verse with its own version label is { text, version }
   }
   byChapter.forEach((vs) => vs.sort((a, b) => a[0] - b[0]));
   return byChapter;
