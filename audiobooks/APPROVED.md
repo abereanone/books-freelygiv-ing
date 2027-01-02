@@ -171,6 +171,7 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 1: 2026-12-27, Michael
 
 ## Haggai (BSB)
+- 2: 2027-01-01, Josh
 
 ## Malachi (BSB)
 - 1: 2026-12-27, Josh
@@ -187,7 +188,10 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 7: 2026-12-27, Josh
 - 8: 2026-12-27, Josh
 - 9: 2026-12-27, Josh
+- 10: 2027-01-01, Josh
 - 11: 2026-12-27, Josh
+- 12: 2027-01-01, Josh
+- 13: 2027-01-01, Josh
 
 ## Joel (BSB)
 - 1: 2026-12-29, Michael
@@ -198,3 +202,13 @@ Chapters approved by ear. Approvals on review.freelygiv.ing are added by `review
 - 1: 2026-12-29, Michael
 - 2: 2026-12-29, Michael
 - 3: 2026-12-29, Michael
+
+## Zechariah (BSB)
+- 2: 2027-01-01, Josh
+- 3: 2027-01-01, Josh
+- 4: 2027-01-01, Josh
+- 6: 2027-01-01, Josh
+- 9: 2027-01-01, Josh
+- 10: 2027-01-01, Josh
+- 13: 2027-01-01, Josh
+- 14: 2027-01-01, Josh
